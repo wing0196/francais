@@ -702,13 +702,73 @@
       return [...DEFAULT_COURSES, ...(me().customCourses || [])];
     }
 
-    function speak(text, customRate) {
+    // Cache the voices exposed by the phone/browser. On Android Chrome the
+    // voice list may arrive after the page has loaded, so refresh it on
+    // voiceschanged instead of assuming it is immediately available.
+    let availableSpeechVoices = [];
+
+    function refreshSpeechVoices() {
       if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      availableSpeechVoices = window.speechSynthesis.getVoices() || [];
+    }
+
+    if ("speechSynthesis" in window) {
+      refreshSpeechVoices();
+      window.speechSynthesis.addEventListener("voiceschanged", refreshSpeechVoices);
+    }
+
+    function getFrenchFranceVoice() {
+      refreshSpeechVoices();
+
+      // Prefer an exact French (France) voice. Never deliberately select
+      // Chinese, English, or another non-French voice as a fallback.
+      const exactFrench = availableSpeechVoices.filter(
+        voice => (voice.lang || "").toLowerCase().replace("_", "-") === "fr-fr"
+      );
+
+      if (!exactFrench.length) {
+        return availableSpeechVoices.find(
+          voice => (voice.lang || "").toLowerCase().replace("_", "-").startsWith("fr-")
+        ) || availableSpeechVoices.find(
+          voice => (voice.lang || "").toLowerCase() === "fr"
+        ) || null;
+      }
+
+      // Prefer a locally available voice when several fr-FR voices exist.
+      return exactFrench.find(voice => voice.localService) || exactFrench[0];
+    }
+
+    function speak(text, customRate) {
+      if (!("speechSynthesis" in window)) {
+        alert("当前浏览器不支持语音朗读。");
+        return;
+      }
+
+      const content = String(text || "").trim();
+      if (!content) return;
+
+      const synth = window.speechSynthesis;
+      synth.cancel();
+
+      const u = new SpeechSynthesisUtterance(content);
       u.lang = "fr-FR";
       u.rate = customRate || Number(me().rate) || 1.0;
-      window.speechSynthesis.speak(u);
+
+      const frenchVoice = getFrenchFranceVoice();
+      if (frenchVoice) {
+        u.voice = frenchVoice;
+        u.lang = frenchVoice.lang || "fr-FR";
+        console.info("[French TTS] Selected voice:", frenchVoice.name, frenchVoice.lang);
+      } else {
+        // Keep the requested locale. Do not assign an unrelated voice.
+        console.warn("[French TTS] No French voice exposed by this browser; using fr-FR locale fallback.");
+      }
+
+      u.onerror = event => {
+        console.error("[French TTS] Speech error:", event.error);
+      };
+
+      synth.speak(u);
     }
 
     function addHistory(action, moduleTab, targetId) {
@@ -1403,7 +1463,14 @@ ${mod.rule}`;
     document.getElementById("rateEasyBtn").onclick = () => handleVocabRating("easy");
 
     document.getElementById("readNewsBtn").onclick = () => {
-      speak((me().todayNews || DEFAULT_NEWS_TEXT).split("\n")[1] || DEFAULT_NEWS_TEXT);
+      const newsText = me().todayNews || DEFAULT_NEWS_TEXT;
+      const lines = newsText.split(/\\r?\\n/);
+      const frenchLine = lines.find(line =>
+        /[A-Za-zÀ-ÿ]/.test(line) && !/中文译文|核心时事短语/.test(line)
+      ) || newsText;
+      // Remove a Chinese section label such as “短篇精读：” before speaking.
+      const frenchOnly = frenchLine.replace(/^[^A-Za-zÀ-ÿ]*/, "").trim();
+      speak(frenchOnly || DEFAULT_NEWS_TEXT);
     };
     document.getElementById("refreshNewsBtn").onclick = async () => {
       const box = document.getElementById("newsContentBox");
