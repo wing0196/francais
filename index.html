@@ -3,2379 +3,1435 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>法语 DELF A2 & 图解词书 · AI 私教学习中心</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
-          },
-          colors: {
-            bleuFrance: {
-              50: '#EFF6FF',
-              100: '#DBEAFE',
-              600: '#1D4ED8',
-              700: '#1E40AF',
-              800: '#1E3A8A',
-              900: '#172554'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>法语全能学习工作台 · 云端同步版</title>
   <style>
-    /* 3D 翻转闪卡样式 */
-    .perspective-1000 {
-      perspective: 1000px;
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #162032;
+      --muted: #5b687c;
+      --primary: #1d4ed8;
+      --primary-soft: #e8efff;
+      --ok: #15803d;
+      --warn: #b45309;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+      --radius: 14px;
     }
-    .transform-style-3d {
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
-    .is-flipped {
-      transform: rotateY(180deg);
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
     }
-    .backface-hidden {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+    .topbar {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .rotate-y-180 {
-      transform: rotateY(180deg);
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    /* 自测遮盖模式 */
-    .blind-blur {
-      filter: blur(5px);
-      user-select: none;
-      transition: filter 0.2s ease, opacity 0.2s ease;
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
     }
-    .blind-blur:hover,
-    .blind-revealed {
-      filter: blur(0);
-      user-select: auto;
+    .sync-pill {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .sync-pill.ok {
+      background: #f0fdf4;
+      color: var(--ok);
+      border-color: #bbf7d0;
+    }
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    select, input, button, textarea {
+      font: inherit;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      background: #fff;
+      color: var(--text);
+    }
+    button {
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.92; }
+    button.secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    button.small {
+      padding: 5px 10px;
+      font-size: 13px;
+    }
+    nav {
+      max-width: 1020px;
+      margin: 8px auto 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    nav button {
+      white-space: nowrap;
+      background: var(--bg);
+      color: var(--muted);
+      border-color: transparent;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+    nav button.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    main {
+      max-width: 1020px;
+      margin: 16px auto 48px;
+      padding: 0 14px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .grid-words {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .roadmap-step {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fafcff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .course-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .course-card.selected {
+      border-color: var(--primary);
+      background: #f8faff;
+    }
+    .scene-svg-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+    .word-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafcff;
+    }
+    .fr { font-weight: 700; font-size: 15px; color: var(--primary); }
+    .ipa { font-size: 12px; color: var(--muted); }
+    .zh { margin-top: 4px; font-size: 14px; }
+    .hide-zh .zh { visibility: hidden; }
+    .token-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .token-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .msg {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .option-btn.right { border-color: var(--ok); background: #f0fdf4; }
+    .option-btn.wrong { border-color: var(--danger); background: #fef2f2; }
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 680px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-bleuFrance-100 selection:text-bleuFrance-900">
-
-  <!-- 顶部导航栏与当前学习者档案切换 -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90 shadow-2xs">
-    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2.5">
-      <!-- 第一行：品牌标志 + 当前学习者切换/邀请按钮 -->
-      <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="navigateTo('textbook')" class="flex items-center gap-2.5 text-left group">
-          <div class="w-9 h-9 rounded-xl bg-bleuFrance-800 text-white font-extrabold flex items-center justify-center shadow-sm group-hover:bg-bleuFrance-700 transition">
-            FR
-          </div>
-          <div>
-            <div class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
-              Français A2 &amp; 图解词书
-            </div>
-            <div class="text-[11px] text-slate-500 hidden sm:block">
-              每日新课 · 因材施教 · 多人独立档案
-            </div>
-          </div>
-        </button>
-
-        <!-- 当前档案芯片 & 切换/分享档案入口 -->
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="openProfileModal('switch')"
-            class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200/90 transition text-left">
-            <span id="header-user-avatar" class="text-base leading-none">🦊</span>
-            <div class="leading-tight">
-              <div id="header-user-name" class="text-xs font-bold text-slate-800 max-w-[84px] sm:max-w-[130px] truncate">
-                默认学员
-              </div>
-              <div id="header-user-day" class="text-[10px] text-bleuFrance-700 font-semibold">
-                学习第 1 天
-              </div>
-            </div>
-            <span class="text-[10px] text-slate-400">▾</span>
-          </button>
-
-          <button type="button" onclick="openProfileModal('share')"
-            title="生成分享邀请链接/档案码，让朋友或家人用自己的进度学习"
-            class="px-2.5 py-1.5 rounded-xl bg-bleuFrance-50 hover:bg-bleuFrance-100 text-bleuFrance-800 border border-blue-200/80 text-xs font-semibold transition flex items-center gap-1">
-            <span>🔗</span>
-            <span class="hidden sm:inline">分享给好友</span>
-          </button>
-        </div>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand-group">
+        <div class="brand">🇫🇷 法语全能学习台</div>
+        <span id="headerSyncStatus" class="sync-pill">本地存储模式</span>
       </div>
-
-      <!-- 第二行：主功能标签导航 -->
-      <nav aria-label="主导航" class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto gap-1">
-        <button id="nav-textbook" type="button" onclick="navigateTo('textbook')"
-          class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shrink-0">
-          <span>📖</span>
-          <span>图解词书 <span class="hidden md:inline text-xs opacity-75">Day 2</span></span>
-        </button>
-        <button id="nav-practice" type="button" onclick="navigateTo('practice')"
-          class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shrink-0">
-          <span>✍️</span>
-          <span>自适应刷题</span>
-        </button>
-        <button id="nav-vocab" type="button" onclick="navigateTo('vocab')"
-          class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shrink-0">
-          <span>🗂️</span>
-          <span>词汇闪卡</span>
-        </button>
-        <button id="nav-coach" type="button" onclick="navigateTo('coach')"
-          class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shrink-0">
-          <span>🧠</span>
-          <span>AI 私教与每日新课</span>
-        </button>
-        <button id="nav-settings" type="button" onclick="navigateTo('settings')"
-          class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shrink-0">
-          <span>⚙️</span>
-          <span>设置与档案</span>
-        </button>
-      </nav>
+      <div class="user-bar">
+        <select id="userSelect" aria-label="切换学习者档案"></select>
+        <button class="secondary small" id="addUserBtn">+ 新建档案</button>
+        <button class="secondary small" id="pullSyncTopBtn">☁️ 拉取云端</button>
+      </div>
     </div>
+    <nav id="navBar">
+      <button data-tab="home" class="active">🏠 总览与路线</button>
+      <button data-tab="courses">📖 选课与场景</button>
+      <button data-tab="speaking">🗣️ 口语听力</button>
+      <button data-tab="vocab">🧠 语境生词</button>
+      <button data-tab="grammar">📐 核心语法</button>
+      <button data-tab="news">📰 每日时事</button>
+      <button data-tab="history">🕒 学习历史</button>
+      <button data-tab="settings">⚙️ 设置与同步</button>
+    </nav>
   </header>
 
-  <!-- 轻提示 Toast -->
-  <div id="toast"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-[90vw] text-center">
-  </div>
-
-  <!-- 主内容区 -->
-  <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
-
-    <!-- ==================== 1. 图解词书 (#textbook) · Day 2 休闲活动 ==================== -->
-    <section id="view-textbook" class="space-y-6">
-      <!-- 教材顶部栏 -->
-      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-semibold text-bleuFrance-800 bg-bleuFrance-50 px-2.5 py-1 rounded-lg border border-blue-100">
-            <span>📚《好快！10天背完3000法语单词》</span>
-            <span>·</span>
-            <span>Day 2 休闲活动 · 第 27 页</span>
-            <span>·</span>
-            <span>共 16 词</span>
-          </div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900">互动图解词书：足球、竞赛与运动词汇</h1>
-          <p class="text-xs sm:text-sm text-slate-500">
-            点击矢量插画标记点或右侧词卡听法语发音；开启“看图自测”遮盖中文，点击词条即可单独揭晓。
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button id="btn-tb-blind" type="button" onclick="toggleTextbookBlindMode()"
-            class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
-            <span id="tb-blind-icon">👁️</span>
-            <span id="tb-blind-text">看图自测：遮盖中文</span>
-          </button>
-          <button type="button" onclick="playAllTextbookWords()"
-            class="px-3.5 py-2 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
-            <span>🔊</span>
-            <span>朗读本页 16 词</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 场景一：le football 足球运动 -->
-      <div class="bg-white rounded-3xl p-4 sm:p-7 border border-slate-200/90 shadow-xs space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div class="flex items-center gap-3">
-            <span class="px-3.5 py-1.5 rounded-xl bg-bleuFrance-800 text-white font-bold text-base sm:text-lg shadow-xs">
-              le football
-            </span>
-            <div>
-              <div class="text-xs font-mono text-slate-400">[lə futbol]</div>
-              <div class="text-sm font-semibold text-slate-700 tb-zh-meaning">
-                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-xs mr-1">名</span>
-                足球运动
-              </div>
-            </div>
-          </div>
-          <button type="button" onclick="speakFrench('le football')"
-            class="px-3 py-1.5 rounded-xl bg-bleuFrance-50 hover:bg-bleuFrance-100 text-bleuFrance-800 text-xs font-semibold transition">
-            🔊 朗读 le football
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- 左侧：第27页上半部互动插画 -->
-          <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-200/80 select-none">
-            <svg viewBox="0 0 420 265" class="w-full h-auto" role="img" aria-label="足球运动互动插画">
-              <ellipse cx="210" cy="238" rx="188" ry="15" fill="#E2E8F0" />
-
-              <!-- 1. 球门 les buts -->
-              <g onclick="selectTextbookWord('tb_buts')" class="cursor-pointer group">
-                <rect x="38" y="52" width="122" height="84" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8" />
-                <path d="M58 52 V136 M78 52 V136 M98 52 V136 M118 52 V136 M138 52 V136 M38 73 H160 M38 94 H160 M38 115 H160"
-                  stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2" />
-                <circle cx="99" cy="40" r="11" fill="#1E3A8A" class="group-hover:fill-blue-600 transition" />
-                <text x="99" y="44" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">1</text>
-              </g>
-
-              <!-- 2. 守门员 le gardien de but -->
-              <g onclick="selectTextbookWord('tb_gardien')" class="cursor-pointer group">
-                <circle cx="99" cy="90" r="10" fill="#FDE68A" stroke="#1E293B" stroke-width="2" />
-                <path d="M82 106 Q99 100 116 106 L120 128 H78 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2" />
-                <path d="M82 108 L65 94 M116 108 L133 94" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
-                <circle cx="26" cy="94" r="11" fill="#1E3A8A" class="group-hover:fill-blue-600 transition" />
-                <text x="26" y="98" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">2</text>
-              </g>
-
-              <!-- 3. 得分动作 marquer un point -->
-              <g onclick="selectTextbookWord('tb_marquer')" class="cursor-pointer group">
-                <path d="M166 182 Q132 135 124 112" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-dasharray="5 4" />
-                <polygon points="122,106 119,116 129,114" fill="#EF4444" />
-                <circle cx="152" cy="146" r="11" fill="#DC2626" class="group-hover:fill-red-500 transition" />
-                <text x="152" y="150" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">3</text>
-              </g>
-
-              <!-- 4. 球员 le joueur / la joueuse -->
-              <g onclick="selectTextbookWord('tb_joueur')" class="cursor-pointer group">
-                <circle cx="290" cy="82" r="24" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5" />
-                <path d="M266 78 Q274 52 300 56 Q318 60 314 80 Q302 68 290 72 Q278 66 266 78 Z" fill="#1E293B" />
-                <circle cx="282" cy="82" r="2.2" fill="#1E293B" />
-                <circle cx="297" cy="82" r="2.2" fill="#1E293B" />
-                <path d="M285 92 Q290 97 296 92" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" />
-                <path d="M268 108 L312 108 L318 150 L262 150 Z" fill="#DBEAFE" stroke="#1E293B" stroke-width="2.5" />
-                <path d="M262 150 L318 150 L314 178 L290 178 L287 166 L283 178 L260 178 Z" fill="#1E3A8A" stroke="#1E293B" stroke-width="2.5" />
-                <path d="M268 112 L244 130 M312 112 L338 128" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
-                <circle cx="350" cy="72" r="11" fill="#1E3A8A" class="group-hover:fill-blue-600 transition" />
-                <text x="350" y="76" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">4</text>
-              </g>
-
-              <!-- 5. 袜子 les chaussettes -->
-              <g onclick="selectTextbookWord('tb_chaussettes')" class="cursor-pointer group">
-                <rect x="264" y="179" width="16" height="36" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" />
-                <line x1="264" y1="187" x2="280" y2="187" stroke="#EF4444" stroke-width="3" />
-                <path d="M256 215 H282 V225 H250 Q250 215 256 215 Z" fill="#1E293B" />
-                <circle cx="234" cy="194" r="11" fill="#1E3A8A" class="group-hover:fill-blue-600 transition" />
-                <text x="234" y="198" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">5</text>
-              </g>
-
-              <!-- 6. 踢 le coup de pied -->
-              <g onclick="selectTextbookWord('tb_coup')" class="cursor-pointer group">
-                <path d="M296 179 L318 208 L304 218 L286 188 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" />
-                <path d="M222 210 Q236 202 246 214" fill="none" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round" />
-                <circle cx="346" cy="208" r="11" fill="#1E3A8A" class="group-hover:fill-blue-600 transition" />
-                <text x="346" y="212" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">6</text>
-              </g>
-
-              <!-- 7. 足球 le ballon de football -->
-              <g onclick="selectTextbookWord('tb_ballon')" class="cursor-pointer group">
-                <circle cx="192" cy="204" r="25" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" />
-                <polygon points="192,192 202,199 198,211 186,211 182,199" fill="#1E293B" />
-                <line x1="192" y1="192" x2="192" y2="179" stroke="#1E293B" stroke-width="2" />
-                <line x1="202" y1="199" x2="215" y2="194" stroke="#1E293B" stroke-width="2" />
-                <line x1="182" y1="199" x2="169" y2="194" stroke="#1E293B" stroke-width="2" />
-                <circle cx="148" cy="210" r="11" fill="#1E3A8A" class="group-hover:fill-blue-600 transition" />
-                <text x="148" y="214" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">7</text>
-              </g>
-            </svg>
-            <div class="text-center text-[11px] text-slate-400 mt-1">点击图上标记 1–7 听发音并高亮对应词条</div>
-          </div>
-
-          <!-- 右侧：足球词条卡片 -->
-          <div id="tb-list-football" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-        </div>
-      </div>
-
-      <!-- 场景二：la compétition 竞赛 -->
-      <div class="bg-white rounded-3xl p-4 sm:p-7 border border-slate-200/90 shadow-xs space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div class="flex items-center gap-3">
-            <span class="px-3.5 py-1.5 rounded-xl bg-bleuFrance-800 text-white font-bold text-base sm:text-lg shadow-xs">
-              la compétition
-            </span>
-            <div>
-              <div class="text-xs font-mono text-slate-400">[la kɔ̃petisjɔ̃]</div>
-              <div class="text-sm font-semibold text-slate-700 tb-zh-meaning">
-                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-xs mr-1">名</span>
-                竞赛
-              </div>
-            </div>
-          </div>
-          <button type="button" onclick="speakFrench('la compétition')"
-            class="px-3 py-1.5 rounded-xl bg-bleuFrance-50 hover:bg-bleuFrance-100 text-bleuFrance-800 text-xs font-semibold transition">
-            🔊 朗读 la compétition
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- 左侧：第27页下半部互动插画（4名穿11、2、5、7号球衣的队友） -->
-          <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-200/80 select-none">
-            <svg viewBox="0 0 420 238" class="w-full h-auto" role="img" aria-label="竞赛与队友互动插画">
-              <ellipse cx="210" cy="216" rx="175" ry="13" fill="#E2E8F0" />
-
-              <!-- 8. 团队 l'équipe -->
-              <g onclick="selectTextbookWord('tb_equipe')" class="cursor-pointer group">
-                <rect x="64" y="24" width="292" height="188" rx="18" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="6 4" />
-                <circle cx="344" cy="36" r="11" fill="#1E3A8A" class="group-hover:fill-blue-600 transition" />
-                <text x="344" y="40" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">8</text>
-              </g>
-
-              <!-- 4位队友 -->
-              <g>
-                <circle cx="112" cy="64" r="17" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.2" />
-                <path d="M95 60 Q112 43 129 60" fill="#1E293B" />
-                <rect x="88" y="83" width="48" height="56" rx="6" fill="#EFF6FF" stroke="#1E293B" stroke-width="2.2" />
-                <rect x="92" y="139" width="40" height="28" fill="#1E3A8A" stroke="#1E293B" stroke-width="2.2" />
-                <line x1="102" y1="167" x2="102" y2="204" stroke="#1E293B" stroke-width="3" />
-                <line x1="122" y1="167" x2="122" y2="204" stroke="#1E293B" stroke-width="3" />
-              </g>
-
-              <g>
-                <circle cx="176" cy="62" r="17" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.2" />
-                <path d="M159 58 Q176 41 193 58" fill="#1E293B" />
-                <rect x="152" y="81" width="48" height="58" rx="6" fill="#DBEAFE" stroke="#1E293B" stroke-width="2.2" />
-                <rect x="156" y="139" width="40" height="28" fill="#1E3A8A" stroke="#1E293B" stroke-width="2.2" />
-                <line x1="166" y1="167" x2="166" y2="204" stroke="#1E293B" stroke-width="3" />
-                <line x1="186" y1="167" x2="186" y2="204" stroke="#1E293B" stroke-width="3" />
-              </g>
-
-              <g>
-                <circle cx="242" cy="60" r="18" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.2" />
-                <path d="M224 56 Q242 39 260 56" fill="#1E293B" />
-                <rect x="217" y="80" width="50" height="59" rx="6" fill="#EFF6FF" stroke="#1E293B" stroke-width="2.2" />
-                <rect x="222" y="139" width="40" height="28" fill="#1E3A8A" stroke="#1E293B" stroke-width="2.2" />
-                <line x1="232" y1="167" x2="232" y2="204" stroke="#1E293B" stroke-width="3" />
-                <line x1="252" y1="167" x2="252" y2="204" stroke="#1E293B" stroke-width="3" />
-              </g>
-
-              <!-- 9. 队友 le coéquipier -->
-              <g onclick="selectTextbookWord('tb_coequipier')" class="cursor-pointer group">
-                <circle cx="308" cy="64" r="17" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.2" />
-                <path d="M291 60 Q308 43 325 60" fill="#1E293B" />
-                <rect x="284" y="83" width="48" height="56" rx="6" fill="#DBEAFE" stroke="#1E293B" stroke-width="2.2" />
-                <rect x="288" y="139" width="40" height="28" fill="#1E3A8A" stroke="#1E293B" stroke-width="2.2" />
-                <line x1="298" y1="167" x2="298" y2="204" stroke="#1E293B" stroke-width="3" />
-                <line x1="318" y1="167" x2="318" y2="204" stroke="#1E293B" stroke-width="3" />
-                <circle cx="348" cy="112" r="11" fill="#1E3A8A" class="group-hover:fill-blue-600 transition" />
-                <text x="348" y="116" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">9</text>
-              </g>
-
-              <!-- 10. 背号 le numéro -->
-              <g onclick="selectTextbookWord('tb_numero')" class="cursor-pointer group">
-                <text x="112" y="118" text-anchor="middle" font-size="19" font-weight="800" fill="#1E3A8A">11</text>
-                <text x="176" y="118" text-anchor="middle" font-size="19" font-weight="800" fill="#1E3A8A">2</text>
-                <text x="242" y="118" text-anchor="middle" font-size="19" font-weight="800" fill="#1E3A8A">5</text>
-                <text x="308" y="118" text-anchor="middle" font-size="19" font-weight="800" fill="#1E3A8A">7</text>
-                <circle cx="52" cy="112" r="11" fill="#1E3A8A" class="group-hover:fill-blue-600 transition" />
-                <text x="52" y="116" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">10</text>
-              </g>
-            </svg>
-            <div class="text-center text-[11px] text-slate-400 mt-1">点击图上标记 8–10 或球衣背号听发音</div>
-          </div>
-
-          <!-- 右侧：竞赛词条卡片 -->
-          <div id="tb-list-competition" class="lg:col-span-6 grid grid-cols-1 gap-2.5"></div>
-        </div>
-      </div>
-
-      <!-- 场景三：左侧页边缘词汇（含 le sport, faire du sport, lancer, la balle au prisonnier, le participant） -->
-      <div class="bg-white rounded-3xl p-4 sm:p-7 border border-slate-200/90 shadow-xs space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+  <main>
+    <section id="home" class="panel active">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-top:0;">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">左侧页延伸词汇 · 休闲运动与躲避球</h2>
-            <p class="text-xs text-slate-500">收录第 26–27 页左侧边缘词条（le sport、faire du sport、lancer、la balle au prisonnier、le participant）</p>
+            <h2 style="margin:0;font-size:19px;">欢迎回来，<span id="homeUserName">学习者</span></h2>
+            <div class="muted">按程度选择学习档位，系统自动为你规划起步顺序与下一步入口。</div>
           </div>
-          <span class="text-xs font-medium text-slate-400">Day 2 延伸词条</span>
-        </div>
-        <div id="tb-list-leftpage" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. 自适应刷题 (#practice) ==================== -->
-    <section id="view-practice" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <div class="bg-bleuFrance-50 text-bleuFrance-800 px-3.5 py-2 rounded-xl border border-blue-100">
-            <div class="text-[11px] uppercase tracking-wider font-semibold text-blue-600">本次得分</div>
-            <div class="text-lg font-bold"><span id="score-correct">0</span> / <span id="score-total">0</span></div>
-          </div>
-          <div>
-            <h1 class="text-base sm:text-lg font-bold text-slate-900">DELF A2 &amp; Day 2 自适应题库</h1>
-            <p class="text-xs sm:text-sm text-slate-500">系统会自动提高你过往答错或标记薄弱题目的出现权重</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="category-filter" onchange="startNewSession()"
-            class="bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-bleuFrance-600">
-            <option value="all">全部题型（自适应排序）</option>
-            <option value="Day2-Sport">Day 2 休闲活动 · 足球与竞赛</option>
-            <option value="Grammaire">语法专项 (Grammaire)</option>
-            <option value="Communication">情景对话 (Communication)</option>
-            <option value="Vocabulaire">核心词汇 (Vocabulaire)</option>
-          </select>
-          <button type="button" onclick="startNewSession()"
-            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition">
-            🔄 换一组题
-          </button>
-        </div>
-      </div>
-
-      <!-- 题目卡片 -->
-      <div id="question-card" class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-xs space-y-6">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="q-category-badge" class="px-2.5 py-1 rounded-lg font-semibold bg-bleuFrance-50 text-bleuFrance-800 border border-blue-100">
-              分类
-            </span>
-            <span id="q-weak-badge" class="hidden px-2.5 py-1 rounded-lg font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-              🎯 重点强化题
-            </span>
-            <span id="q-progress-text" class="text-slate-400 font-medium">第 1 / 6 题</span>
-          </div>
-          <button type="button" onclick="speakCurrentQuestion()"
-            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-bleuFrance-50 hover:text-bleuFrance-800 text-slate-700 font-medium transition flex items-center gap-1.5">
-            <span>🔊</span>
-            <span>朗读题目</span>
-          </button>
-        </div>
-
-        <div class="space-y-2">
-          <p id="q-context" class="text-xs sm:text-sm font-medium text-slate-400"></p>
-          <h2 id="q-prompt" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug"></h2>
-          <p id="q-hint" class="text-xs sm:text-sm text-slate-500 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/70"></p>
-        </div>
-
-        <div id="q-options" class="grid grid-cols-1 gap-3"></div>
-
-        <div id="q-feedback" class="hidden rounded-2xl p-4 sm:p-5 border space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div id="q-feedback-title" class="font-bold text-sm sm:text-base"></div>
-            <button type="button" onclick="speakFullSentence()"
-              class="text-xs px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white border border-slate-200 text-slate-700 font-medium transition">
-              🔊 听完整句
-            </button>
-          </div>
-          <p id="q-explanation-fr" class="text-xs sm:text-sm font-medium text-slate-700 italic"></p>
-          <p id="q-explanation-zh" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
-        </div>
-
-        <div class="pt-2 flex items-center justify-between border-t border-slate-100">
-          <span class="text-xs text-slate-400">提示：每道题都会计入当前学员档案的薄弱项统计</span>
-          <button id="btn-next-question" type="button" onclick="nextQuestion()" disabled
-            class="px-5 py-2.5 rounded-xl bg-bleuFrance-800 disabled:bg-slate-200 disabled:text-slate-400 hover:bg-bleuFrance-700 text-white text-sm font-semibold transition">
-            下一题 →
-          </button>
-        </div>
-      </div>
-
-      <!-- 本轮总结卡 -->
-      <div id="session-summary" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs text-center space-y-5">
-        <div class="text-4xl">🏅</div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">本轮自适应练习完成！</h2>
-        <p id="summary-text" class="text-sm sm:text-base text-slate-600 max-w-md mx-auto"></p>
-        <div class="flex flex-wrap justify-center gap-3 pt-2">
-          <button type="button" onclick="startNewSession()"
-            class="px-5 py-2.5 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-sm font-semibold transition">
-            再练一轮
-          </button>
-          <button type="button" onclick="navigateTo('coach')"
-            class="px-5 py-2.5 rounded-xl bg-bleuFrance-50 hover:bg-bleuFrance-100 text-bleuFrance-800 text-sm font-semibold transition">
-            查看 AI 私教诊断与计划 →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. 词汇闪卡 (#vocab) ==================== -->
-    <section id="view-vocab" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 class="text-base sm:text-lg font-bold text-slate-900">3D 翻转词汇闪卡</h1>
-          <p class="text-xs sm:text-sm text-slate-500">
-            当前学员已掌握 <strong id="vocab-mastered-count" class="text-emerald-600">0</strong> / <span id="vocab-total-count">0</span> 个词条
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="vocab-deck-filter" onchange="setVocabDeck(this.value)"
-            class="bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-1.5 font-medium">
-            <option value="all">全部词库 (26词)</option>
-            <option value="day2">Day 2 休闲活动 · 图解词书 (16词)</option>
-            <option value="delf">DELF A2 高频生活词库 (10词)</option>
-          </select>
-          <button id="filter-vocab-all" type="button" onclick="setVocabFilter('all')"
-            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition">全部</button>
-          <button id="filter-vocab-review" type="button" onclick="setVocabFilter('review')"
-            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition">待复习</button>
-          <button id="filter-vocab-mastered" type="button" onclick="setVocabFilter('mastered')"
-            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition">已掌握</button>
-        </div>
-      </div>
-
-      <div id="flashcard-stage" class="space-y-5">
-        <div class="perspective-1000 w-full max-w-xl mx-auto">
-          <div id="flashcard-inner" onclick="flipFlashcard()"
-            class="transform-style-3d relative w-full min-h-[290px] sm:min-h-[320px] cursor-pointer">
-            <!-- 正面 -->
-            <div class="backface-hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col justify-between min-h-[290px] sm:min-h-[320px]">
-              <div class="flex items-center justify-between gap-2">
-                <span id="fc-topic" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-bleuFrance-50 text-bleuFrance-800"></span>
-                <span id="fc-pos" class="text-xs font-medium text-slate-400"></span>
-              </div>
-
-              <div class="text-center space-y-2 my-auto py-4">
-                <div id="fc-word" class="text-2xl sm:text-4xl font-extrabold text-slate-900"></div>
-                <div id="fc-ipa" class="text-sm font-mono text-slate-400"></div>
-                <button type="button" onclick="event.stopPropagation(); speakCurrentFlashcard()"
-                  class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-bleuFrance-50 hover:bg-bleuFrance-100 text-bleuFrance-800 text-xs sm:text-sm font-semibold transition">
-                  <span>🔊</span>
-                  <span>朗读法语</span>
-                </button>
-              </div>
-
-              <div class="text-center text-xs text-slate-400">点击卡片翻转查看中文释义与例句</div>
-            </div>
-
-            <!-- 背面 -->
-            <div class="backface-hidden rotate-y-180 bg-bleuFrance-900 text-white rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between min-h-[290px] sm:min-h-[320px]">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-blue-200">释义与例句</span>
-                <span id="fc-status-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-white/15"></span>
-              </div>
-
-              <div class="space-y-4 my-auto py-2">
-                <div>
-                  <div class="text-xs text-blue-200 mb-0.5">中文释义</div>
-                  <div id="fc-meaning" class="text-xl sm:text-2xl font-bold"></div>
-                </div>
-                <div class="bg-white/10 rounded-2xl p-3.5 space-y-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] text-blue-200">法语例句</span>
-                    <button type="button" onclick="event.stopPropagation(); speakFlashcardExample()"
-                      class="text-xs px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 transition">
-                      🔊 听例句
-                    </button>
-                  </div>
-                  <p id="fc-example-fr" class="text-sm font-medium text-white"></p>
-                  <p id="fc-example-zh" class="text-xs text-blue-100"></p>
-                </div>
-              </div>
-
-              <div class="text-center text-xs text-blue-200">再次点击卡片翻回正面</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-xl mx-auto">
-          <button type="button" onclick="prevFlashcard()"
-            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
-            ← 上一张
-          </button>
-          <button id="btn-toggle-mastered" type="button" onclick="toggleCurrentMastered()"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition">
-            标记为已掌握
-          </button>
-          <button type="button" onclick="nextFlashcard()"
-            class="px-4 py-2.5 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-xs sm:text-sm font-semibold transition">
-            下一张 →
-          </button>
-        </div>
-        <div id="fc-counter" class="text-center text-xs text-slate-400"></div>
-      </div>
-
-      <div id="flashcard-empty" class="hidden bg-white rounded-3xl p-8 border border-slate-200 text-center space-y-3">
-        <div class="text-3xl">✨</div>
-        <div id="flashcard-empty-text" class="text-sm text-slate-600">当前筛选下没有词卡。</div>
-        <button type="button" onclick="setVocabFilter('all')"
-          class="px-4 py-2 rounded-xl bg-bleuFrance-800 text-white text-xs sm:text-sm font-semibold">
-          查看全部词卡
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 4. AI 私教、每日新课与因材施教 (#coach) ==================== -->
-    <section id="view-coach" class="hidden space-y-6">
-      <!-- 顶部学习进度观察与每日解锁状态 -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-xs space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div class="inline-flex items-center gap-2 text-xs font-semibold text-bleuFrance-800 bg-bleuFrance-50 px-2.5 py-1 rounded-lg border border-blue-100 mb-1.5">
-              <span>🧠 AI 私教中枢</span>
-              <span>·</span>
-              <span id="coach-mode-badge">内置智能演示引擎（可在“设置”填入 AI 密钥启用实时大模型）</span>
-            </div>
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900">
-              <span id="coach-user-label">当前学员</span> 的进度观察、每日新课与因材施教计划
-            </h1>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="advanceStudyDay()"
-              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
-              ⏭️ 模拟进入下一天（解锁新课）
-            </button>
-            <button id="btn-generate-ai-pack" type="button" onclick="generateDailyAIContent()"
-              class="px-4 py-2 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
-              <span>✨</span>
-              <span>生成今日新对话 &amp; 私教点评</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 4 项学习指标卡片 -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70">
-            <div class="text-[11px] text-slate-500">已解锁课程天数</div>
-            <div id="metric-days" class="text-xl font-extrabold text-slate-900 mt-0.5">Day 1 / 10</div>
-          </div>
-          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70">
-            <div class="text-[11px] text-slate-500">答题准确率</div>
-            <div id="metric-accuracy" class="text-xl font-extrabold text-bleuFrance-800 mt-0.5">0%</div>
-          </div>
-          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70">
-            <div class="text-[11px] text-slate-500">词汇掌握度</div>
-            <div id="metric-vocab" class="text-xl font-extrabold text-emerald-600 mt-0.5">0 / 26</div>
-          </div>
-          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70">
-            <div class="text-[11px] text-slate-500">错题/薄弱记录</div>
-            <div id="metric-weak" class="text-xl font-extrabold text-amber-600 mt-0.5">0 项</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 两栏：AI 私教诊断总结 & 因材施教每日任务 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 私教总结与薄弱项诊断 -->
-        <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">📋 私教进度总结与薄弱点诊断</h2>
-            <span id="coach-updated-time" class="text-[11px] text-slate-400"></span>
-          </div>
-          <div id="coach-summary-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
-            <!-- 动态渲染 -->
-          </div>
-          <div class="space-y-2">
-            <div class="text-xs font-bold text-slate-700">🎯 重点薄弱词条 / 知识点（自动优先进入刷题）</div>
-            <div id="coach-weak-list" class="flex flex-wrap gap-2">
-              <!-- 动态渲染 -->
-            </div>
-          </div>
-        </div>
-
-        <!-- 因材施教：今日定制学习任务 -->
-        <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs space-y-4">
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">🧭 因材施教 · 今日专属学习任务</h2>
-          <div id="coach-plan-list" class="space-y-2.5">
-            <!-- 动态渲染 -->
-          </div>
-        </div>
-      </div>
-
-      <!-- 每日新内容：法语情景对话与互动微测验 -->
-      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-xs space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div>
-            <div class="text-xs font-semibold text-bleuFrance-700">每日新内容解锁</div>
-            <h2 id="daily-lesson-title" class="text-lg sm:text-xl font-bold text-slate-900"></h2>
-          </div>
-          <button type="button" onclick="speakDailyDialogue()"
-            class="px-3.5 py-2 rounded-xl bg-bleuFrance-50 hover:bg-bleuFrance-100 text-bleuFrance-800 text-xs sm:text-sm font-semibold transition">
-            🔊 朗读今日法语对话
-          </button>
-        </div>
-
-        <div id="daily-dialogue-lines" class="space-y-3">
-          <!-- 动态渲染对话台词 -->
-        </div>
-
-        <!-- 今日对话理解小测验 -->
-        <div id="daily-mini-quiz" class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-3">
-          <div class="text-xs font-bold text-bleuFrance-800 uppercase tracking-wider">今日对话理解微测验</div>
-          <p id="daily-quiz-question" class="text-sm sm:text-base font-bold text-slate-900"></p>
-          <div id="daily-quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-          <div id="daily-quiz-result" class="hidden text-xs sm:text-sm font-medium pt-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. 设置与多用户档案管理 (#settings) ==================== -->
-    <section id="view-settings" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-xs">
-        <h1 class="text-lg sm:text-xl font-bold text-slate-900">Paramètres · 学习偏好、AI 密钥与多用户档案</h1>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          每个学习者档案拥有独立的做题记录、词汇掌握度、每日解锁天数与 AI 诊断报告。
-        </p>
-      </div>
-
-      <!-- 多用户档案管理卡片 -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">👥 家庭与好友独立档案管理</h2>
-            <p class="text-xs text-slate-500">切换不同学员，或创建新档案并生成分享链接，让朋友/家人在手机上各自记录进度</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openProfileModal('create')"
-              class="px-3.5 py-2 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-xs sm:text-sm font-semibold transition">
-              + 新建学习者档案
-            </button>
-            <button type="button" onclick="openProfileModal('share')"
-              class="px-3.5 py-2 rounded-xl bg-bleuFrance-50 hover:bg-bleuFrance-100 text-bleuFrance-800 border border-blue-200 text-xs sm:text-sm font-semibold transition">
-              🔗 分享当前档案链接
-            </button>
-          </div>
-        </div>
-
-        <div id="settings-profiles-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <!-- 动态渲染所有档案 -->
-        </div>
-      </div>
-
-      <!-- 语音与刷题偏好设置 -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs space-y-5">
-        <h2 class="text-base sm:text-lg font-bold text-slate-900">🔊 法语语音与刷题沉浸设置</h2>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-          <div>
-            <div class="font-semibold text-sm text-slate-900">法语朗读语速 (Vitesse fr-FR)</div>
-            <div class="text-xs text-slate-500">调整图解词书、例句、题目与每日对话的发音速度</div>
-          </div>
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80 self-start sm:self-auto">
-            <button id="rate-0.7" type="button" onclick="setSpeechRate(0.7)"
-              class="rate-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">0.7x 慢速</button>
-            <button id="rate-1" type="button" onclick="setSpeechRate(1.0)"
-              class="rate-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">1.0x 标准</button>
-            <button id="rate-1.2" type="button" onclick="setSpeechRate(1.2)"
-              class="rate-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">1.2x 较快</button>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-4">
-          <div>
-            <div class="font-semibold text-sm text-slate-900">刷题沉浸模式（隐藏中文提示）</div>
-            <div class="text-xs text-slate-500">开启后做题时隐藏中文翻译提示，锻炼纯法语理解能力</div>
-          </div>
-          <button id="toggle-immersive" type="button" onclick="toggleImmersiveMode()"
-            class="w-12 h-7 rounded-full transition-colors p-1 flex items-center bg-slate-300 shrink-0">
-            <span id="toggle-immersive-knob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform translate-x-0"></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- AI 接口与密钥配置（支持 Gemini / OpenAI 兼容接口） -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">🤖 AI 密钥与每日实时内容接口配置</h2>
-            <p class="text-xs text-slate-500">
-              填入密钥后，可在“AI 私教与每日新课”中实时生成全新的法语对话、测验与个性化点评；留空则使用内置智能离线引擎。
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">AI 服务商类型</label>
-            <select id="ai-provider" onchange="updateAISettingsFromForm()"
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800">
-              <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
-              <option value="openai">OpenAI / 兼容接口 (gpt-4o-mini)</option>
+          <label>当前程度档位：
+            <select id="levelSelect">
+              <option value="L1">L1 零基础 · 认词与音标起步</option>
+              <option value="L2">L2 基础进阶 · 口语跟读与语法</option>
+              <option value="L3">L3 时事综合 · 短篇精读与实战</option>
             </select>
-          </div>
+          </label>
+        </div>
 
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-num" id="statMastered">0</div>
+            <div class="muted">已熟记生词</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statSpeaking">0</div>
+            <div class="muted">口语跟读次数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statAccuracy">0%</div>
+            <div class="muted">练习正确率</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statCompletedCourses">0</div>
+            <div class="muted">已完成课程</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:17px;">🧭 进阶导航路线（<span id="roadmapLevelBadge" class="badge">L1</span>）</h3>
+        <div class="grid-2" id="roadmapSteps"></div>
+        <div class="row" style="margin-top:14px;">
+          <button id="goRecommendedBtn">👉 立即进入推荐起点</button>
+          <button class="secondary" data-jump="courses">查看全部场景课（含看医生）</button>
+          <button class="secondary" data-jump="news">打开今日时事微课</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="panel">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:18px;">✨ 网页内直接生成新场景模拟课</h2>
+        <div class="muted">无需去 GitHub 后台改代码。输入你想练的场景（如“去药店买药”、“办理酒店入住”），直接在网页里生成专属词汇与对话课。</div>
+        <div class="row">
+          <input id="customSceneInput" type="text" placeholder="输入新场景，例如：去药店买药 / 租房看房" style="flex:1;min-width:220px;" />
+          <button id="genSceneBtn">生成新模拟课</button>
+        </div>
+        <div id="genSceneStatus" class="muted" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:17px;">📚 选课中心（点击课程进入学习与复习）</h3>
+        <div class="grid-2" id="courseCatalog"></div>
+      </div>
+
+      <div class="card" id="activeCourseCard">
+        <div class="row" style="justify-content:space-between;margin-top:0;">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">自定义 Base URL（可选，OpenAI 兼容接口用）</label>
-            <input id="ai-base-url" type="text" placeholder="默认留空，如 https://api.openai.com/v1"
-              onchange="updateAISettingsFromForm()"
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800" />
+            <h3 id="activeCourseTitle" style="margin:0;font-size:18px;">当前课程</h3>
+            <div id="activeCourseDesc" class="muted"></div>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <button class="secondary small" id="toggleCourseZhBtn">遮盖中文：关</button>
+            <button class="small" id="completeCourseBtn">✓ 标记本课已学并记入历史</button>
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">API Key（保存在当前学员档案的浏览器本地）</label>
-          <div class="flex gap-2">
-            <input id="ai-api-key" type="password" placeholder="粘贴你的 Gemini 或 OpenAI API Key..."
-              onchange="updateAISettingsFromForm()"
-              class="flex-grow bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800" />
-            <button type="button" onclick="toggleApiKeyVisibility()"
-              class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
-              显示/隐藏
-            </button>
+        <div id="sceneDiagramBox" class="scene-svg-wrap"></div>
+        <div class="grid-words" id="courseWordsGrid"></div>
+        <div id="courseDialogueBox" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <section id="speaking" class="panel">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-top:0;">
+          <div>
+            <h2 style="margin:0;font-size:18px;">🗣️ 口语听力与逐词点读工作室</h2>
+            <div class="muted">先听整句或点单个法语词听音，再按“跟读练习”练口语节奏。</div>
           </div>
+          <button class="secondary small" id="nextSpeakingBtn">换一句口语</button>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <button type="button" onclick="testAIConnection()"
-            class="px-4 py-2 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-xs sm:text-sm font-semibold transition">
-            保存并测试 AI 连接
-          </button>
-          <button type="button" onclick="resetCurrentProfileProgress()"
-            class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition">
-            重置当前学员学习进度
-          </button>
+        <div class="msg" style="background:#f8faff;">
+          <div class="muted">点击下方任意单词可单独听音与看释义：</div>
+          <div id="speakingTokens" class="row" style="margin-top:8px;"></div>
+          <div id="speakingZh" style="margin-top:10px;font-weight:600;"></div>
         </div>
+
+        <div class="row">
+          <button class="small" id="playNormalBtn">🔊 正常语速朗读</button>
+          <button class="secondary small" id="playSlowBtn">🐢 0.75x 慢速听</button>
+          <button class="secondary small" id="recordShadowBtn">🎤 录音跟读自测</button>
+          <button class="secondary small" id="markSpokenBtn">✓ 记录本次跟读</button>
+        </div>
+        <div id="speakingFeedback" class="msg" style="display:none;"></div>
+      </div>
+    </section>
+
+    <section id="vocab" class="panel">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-top:0;">
+          <div>
+            <h2 style="margin:0;font-size:18px;">🧠 语境生词识别卡</h2>
+            <div class="muted">在真实句子中识别目标词，先试着猜意思，再点“显示释义”与掌握程度。</div>
+          </div>
+          <button class="secondary small" id="nextVocabBtn">下一张词卡</button>
+        </div>
+
+        <div class="msg">
+          <div class="muted">例句语境：</div>
+          <div id="vocabContextFr" style="font-size:16px;font-weight:700;color:var(--primary);margin-top:4px;"></div>
+          <div id="vocabContextZh" class="muted" style="margin-top:4px;"></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+          <div>目标词：<strong id="vocabTargetFr" style="font-size:18px;"></strong> <span id="vocabTargetIpa" class="muted"></span></div>
+          <div id="vocabAnswerArea" style="display:none;margin-top:8px;font-weight:600;color:var(--ok);"></div>
+        </div>
+
+        <div class="row">
+          <button class="secondary small" id="revealVocabBtn">👁 显示释义与发音</button>
+          <button class="small" style="background:var(--danger);border-color:var(--danger);" id="rateHardBtn">不认识（优先再练）</button>
+          <button class="small" style="background:var(--warn);border-color:var(--warn);" id="rateFuzzyBtn">有点模糊</button>
+          <button class="small" style="background:var(--ok);border-color:var(--ok);" id="rateEasyBtn">已熟练识别</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="grammar" class="panel">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px;">📐 法语核心语法速查与练习</h2>
+        <div class="row" id="grammarTabs" style="margin-top:4px;"></div>
+        <div id="grammarRuleBox" class="msg"></div>
+        <div id="grammarQuizBox" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section id="news" class="panel">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-top:0;">
+          <div>
+            <h2 style="margin:0;font-size:18px;">📰 每日时事法语短课</h2>
+            <div id="newsSourceBadge" class="muted">状态检查中...</div>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <button class="secondary small" id="readNewsBtn">🔊 朗读短讯</button>
+            <button class="small" id="refreshNewsBtn">🔄 生成/更新今日时事</button>
+          </div>
+        </div>
+        <div id="newsContentBox" class="msg"></div>
+      </div>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-top:0;">
+          <div>
+            <h2 style="margin:0;font-size:18px;">🕒 学习历史记录与回炉复习</h2>
+            <div class="muted">自动记录你学过的课程、跟读与测验；点击“重新复习”可直接跳回对应模块。</div>
+          </div>
+          <button class="secondary small" id="clearHistoryBtn">清空当前档案历史</button>
+        </div>
+        <div id="historyListBox" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section id="settings" class="panel">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:18px;">☁️ Firebase Realtime Database 多设备自动同步</h2>
+        <div class="muted">
+          在手机和电脑上填写相同的 <strong>Database URL</strong> 与 <strong>同步档案码</strong>，即可跨设备同步进度、错题、历史记录与自建课程。
+          <br />安全说明：<strong>AI API Key 不会上传到 Firebase</strong>，仅保存在当前设备浏览器本地。
+        </div>
+        <div class="row">
+          <input id="firebaseUrlInput" type="text" placeholder="Firebase URL，如 https://xxx-default-rtdb.firebaseio.com" style="flex:1;min-width:260px;" />
+          <input id="syncCodeInput" type="text" placeholder="同步档案码，如 marie-fr-2026" style="width:200px;" />
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="autoSyncCheckbox" /> 做题/学完课程时自动推送到云端</label>
+        </div>
+        <div class="row">
+          <button class="small" id="saveSyncBtn">💾 保存同步配置并推送</button>
+          <button class="secondary small" id="pullSyncBtn">⬇️ 立即拉取并合并云端进度</button>
+        </div>
+        <div id="syncFeedback" class="msg" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px;">🔑 AI 接口与朗读设置（仅存本机）</h2>
+        <div class="row">
+          <label>AI 接口：
+            <select id="aiProviderSelect">
+              <option value="gemini">Gemini</option>
+              <option value="openai">OpenAI 兼容接口</option>
+            </select>
+          </label>
+          <label>朗读语速：
+            <select id="speechRateSelect">
+              <option value="0.75">0.75x</option>
+              <option value="0.9">0.9x</option>
+              <option value="1.0" selected>1.0x</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <input id="aiKeyInput" type="password" placeholder="输入你的 AI API Key（留空则使用丰富内置内容）" style="flex:1;min-width:240px;" />
+          <button class="small" id="saveAiBtn">保存 AI 设置</button>
+        </div>
+        <div id="aiFeedback" class="muted" style="margin-top:8px;"></div>
       </div>
     </section>
   </main>
 
-  <!-- 多用户档案切换 / 新建 / 分享弹窗 -->
-  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-xl space-y-5">
-      <div class="flex items-center justify-between">
-        <h3 id="profile-modal-title" class="text-base sm:text-lg font-bold text-slate-900">学员档案</h3>
-        <button type="button" onclick="closeProfileModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
-      </div>
-
-      <!-- 模式 A：切换或新建档案 -->
-      <div id="modal-tab-switch" class="space-y-4">
-        <div class="text-xs font-semibold text-slate-500">选择已有学员档案（进度彼此独立）：</div>
-        <div id="modal-profile-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
-
-        <div class="pt-3 border-t border-slate-100 space-y-3">
-          <div class="text-xs font-bold text-slate-800">或为朋友 / 家人创建新档案：</div>
-          <div class="flex items-center gap-2">
-            <select id="new-profile-avatar" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-base">
-              <option value="🦊">🦊</option>
-              <option value="🐼">🐼</option>
-              <option value="🦉">🦉</option>
-              <option value="🥐">🥐</option>
-              <option value="🗼">🗼</option>
-              <option value="🌟">🌟</option>
-            </select>
-            <input id="new-profile-name" type="text" placeholder="输入昵称，例如：妈妈 / 小林"
-              class="flex-grow bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm" />
-            <button type="button" onclick="createNewProfile()"
-              class="px-3.5 py-2 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-xs sm:text-sm font-semibold shrink-0">
-              创建并切换
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 模式 B：分享邀请链接给好友/家人 -->
-      <div id="modal-tab-share" class="hidden space-y-4">
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          把下面的专属邀请链接发给朋友或家人。对方在手机浏览器打开后，会自动建立或进入独立档案，拥有自己的刷题记录、掌握词库与 AI 私教计划，不会覆盖你的进度。
-        </p>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">为受邀者预设档案昵称（可选）</label>
-          <input id="share-invite-name" type="text" placeholder="例如：Claire" oninput="refreshInviteLink()"
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">专属分享链接</label>
-          <div class="flex gap-2">
-            <input id="share-invite-url" type="text" readonly
-              class="flex-grow bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-700 font-mono" />
-            <button type="button" onclick="copyInviteLink()"
-              class="px-3.5 py-2 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-xs font-semibold shrink-0">
-              复制链接
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 页脚 -->
-  <footer class="border-t border-slate-200/80 bg-white py-4 px-4 text-center text-xs text-slate-400">
-    法语 DELF A2 &amp;《好快！10天背完3000法语单词》互动学习中心 · 支持 GitHub Pages 静态托管与多学员独立进度
-  </footer>
-
   <script>
-    // ==================== 1. 教材《好快！10天背完3000法语单词》Day 2 (Page 27) 完整 16 词 ====================
-    const TEXTBOOK_DAY2_ITEMS = [
+    const DAY2_WORDS = [
+      { fr: "le football", ipa: "[lə futbol]", zh: "足球运动", exFr: "Ils jouent au football sur le terrain.", exZh: "他们在球场上踢足球。" },
+      { fr: "le gardien de but", ipa: "[lə ɡaʁ.djɛ̃ də byt]", zh: "守门员", exFr: "Le gardien de but arrête le ballon.", exZh: "守门员扑住了球。" },
+      { fr: "les buts", ipa: "[le byt]", zh: "球门 / 进球", exFr: "Le ballon passe entre les buts.", exZh: "球从球门之间穿过去了。" },
+      { fr: "marquer un point", ipa: "[maʁ.ke œ̃ pwɛ̃]", zh: "得分", exFr: "Notre équipe va marquer un point.", exZh: "我们队快要得分了。" },
+      { fr: "le joueur / la joueuse", ipa: "[lə ʒwaʁ / la ʒøz]", zh: "球员、选手", exFr: "Chaque joueur porte un maillot.", exZh: "每位球员都穿着球衣。" },
+      { fr: "le coup de pied", ipa: "[lə ku də pje]", zh: "踢（一脚）", exFr: "Il donne un coup de pied dans le ballon.", exZh: "他踢了足球一脚。" },
+      { fr: "la compétition", ipa: "[la kɔ̃.pe.ti.sjɔ̃]", zh: "竞赛", exFr: "La compétition commence demain matin.", exZh: "比赛明天早上开始。" },
+      { fr: "l'équipe", ipa: "[le.kip]", zh: "团队、队伍", exFr: "L'équipe s'entraîne tous les jours.", exZh: "这支队伍每天训练。" },
+      { fr: "le coéquipier", ipa: "[lə ko.e.ki.pje]", zh: "队友", exFr: "Je passe le ballon à mon coéquipier.", exZh: "我把球传给我的队友。" },
+      { fr: "le numéro", ipa: "[lə ny.me.ʁo]", zh: "背号、数字", exFr: "Quel est ton numéro sur le maillot ?", exZh: "你球衣上的背号是多少？" },
+      { fr: "le sport", ipa: "[lə spɔʁ]", zh: "运动", exFr: "Le sport est bon pour la santé.", exZh: "运动对健康有益。" },
+      { fr: "lancer", ipa: "[lɑ̃.se]", zh: "投、扔", exFr: "Il va lancer le ballon vers l'avant.", exZh: "他要把球向前扔出。" },
+      { fr: "la balle au prisonnier", ipa: "[la bal o pʁi.zɔ.nje]", zh: "躲避球运动", exFr: "À l'école, on aime la balle au prisonnier.", exZh: "在学校里，大家喜欢玩躲避球。" },
+      { fr: "le participant", ipa: "[lə paʁ.ti.si.pɑ̃]", zh: "参赛者", exFr: "Chaque participant reçoit un badge.", exZh: "每位参赛者都会收到一个徽章。" },
+      { fr: "les chaussettes", ipa: "[le ʃo.sɛt]", zh: "袜子", exFr: "N'oublie pas tes chaussettes de sport.", exZh: "别忘了你的运动袜。" },
+      { fr: "le ballon de football", ipa: "[lə ba.lɔ̃ də futbol]", zh: "足球", exFr: "Le ballon de football est dans le sac.", exZh: "足球在包里。" }
+    ];
+
+    const DOCTOR_WORDS = [
+      { fr: "le médecin", ipa: "[lə med.sɛ̃]", zh: "医生", exFr: "Le médecin écoute votre respiration.", exZh: "医生正在听你的呼吸。" },
+      { fr: "le rendez-vous", ipa: "[lə ʁɑ̃.de.vu]", zh: "预约", exFr: "J'ai un rendez-vous à dix heures.", exZh: "我十点有一个预约。" },
+      { fr: "avoir mal à", ipa: "[a.vwaʁ mal a]", zh: "……疼 / 不舒服", exFr: "J'ai mal à la gorge depuis hier.", exZh: "我从昨天起就喉咙痛。" },
+      { fr: "la fièvre", ipa: "[la fjɛvʁ]", zh: "发烧", exFr: "J'ai un peu de fièvre ce matin.", exZh: "我今天早上有点发烧。" },
+      { fr: "les symptômes", ipa: "[le sɛ̃p.tom]", zh: "症状", exFr: "Décrivez vos symptômes, s'il vous plaît.", exZh: "请描述一下您的症状。" },
+      { fr: "l'ordonnance", ipa: "[lɔʁ.dɔ.nɑ̃s]", zh: "处方", exFr: "Voici votre ordonnance pour la pharmacie.", exZh: "这是您去药房取药的处方。" },
+      { fr: "la pharmacie", ipa: "[la faʁ.ma.si]", zh: "药店、药房", exFr: "La pharmacie est juste en face.", exZh: "药店就在对面。" },
+      { fr: "se reposer", ipa: "[sə ʁə.po.ze]", zh: "休息", exFr: "Vous devez vous reposer deux jours.", exZh: "您需要休息两天。" },
+      { fr: "le médicament", ipa: "[lə me.di.ka.mɑ̃]", zh: "药物", exFr: "Prenez ce médicament après le repas.", exZh: "饭后服用这种药。" },
+      { fr: "l'assurance maladie", ipa: "[la.sy.ʁɑ̃s ma.la.di]", zh: "医疗保险", exFr: "Avez-vous votre carte d'assurance maladie ?", exZh: "您带医保卡了吗？" }
+    ];
+
+    const DEFAULT_COURSES = [
       {
-        id: 'tb_football',
-        scene: 'football',
-        badge: '主题',
-        pos: '名',
-        word: 'le football',
-        ipa: '[lə futbol]',
-        meaning: '足球运动',
-        exampleFr: 'En France, le football est le sport le plus populaire.',
-        exampleZh: '在法国，足球是最受欢迎的运动。'
+        id: "day2-football",
+        level: "L1",
+        title: "Day 2 休闲活动 · 足球与竞赛（第27页）",
+        desc: "《好快！10天背完3000法语单词》Day 2 核心词汇、球场图解与短句认读。",
+        diagram: "football",
+        words: DAY2_WORDS,
+        dialogue: [
+          { speaker: "教练", fr: "L'équipe est prête pour la compétition ?", zh: "队伍准备好参加比赛了吗？" },
+          { speaker: "球员", fr: "Oui, le gardien de but et les joueurs sont là.", zh: "是的，守门员和球员们都在这里。" }
+        ]
       },
       {
-        id: 'tb_buts',
-        scene: 'football',
-        badge: '1',
-        pos: '名',
-        word: 'les buts',
-        ipa: '[le byt]',
-        meaning: '球门',
-        exampleFr: 'Le ballon est entré dans les buts !',
-        exampleZh: '球进了球门！'
+        id: "doctor-visit",
+        level: "L2",
+        title: "🏥 看医生预约与问诊（Chez le médecin）",
+        desc: "实用就医模拟课：预约挂号、说明症状、听懂医嘱与拿处方去药店。",
+        diagram: "doctor",
+        words: DOCTOR_WORDS,
+        dialogue: [
+          { speaker: "患者", fr: "Bonjour docteur, j'ai de la fièvre et mal à la gorge.", zh: "医生您好，我发烧而且喉咙痛。" },
+          { speaker: "医生", fr: "Je vous fais une ordonnance et reposez-vous bien.", zh: "我给您开张处方，请好好休息。" }
+        ]
       },
       {
-        id: 'tb_gardien',
-        scene: 'football',
-        badge: '2',
-        pos: '名',
-        word: 'le gardien de but',
-        ipa: '[lə ɡaʁdjɛ̃ də byt]',
-        meaning: '守门员',
-        exampleFr: 'Le gardien de but a arrêté le ballon avec ses mains.',
-        exampleZh: '守门员用手扑出了足球。'
-      },
-      {
-        id: 'tb_marquer',
-        scene: 'football',
-        badge: '3',
-        pos: '短语',
-        word: 'marquer un point',
-        ipa: '[maʁke œ̃ pwɛ̃]',
-        meaning: '得分',
-        exampleFr: 'Notre équipe a réussi à marquer un point avant la fin du match.',
-        exampleZh: '我们队在比赛结束前成功得了一分。'
-      },
-      {
-        id: 'tb_joueur',
-        scene: 'football',
-        badge: '4',
-        pos: '名',
-        word: 'le joueur / la joueuse',
-        ipa: '[lə ʒwœʁ / la ʒwøz]',
-        meaning: '球员、选手',
-        exampleFr: 'Ce jeune joueur court très vite sur le terrain.',
-        exampleZh: '这位年轻球员在球场上跑得非常快。'
-      },
-      {
-        id: 'tb_chaussettes',
-        scene: 'football',
-        badge: '5',
-        pos: '名',
-        word: 'les chaussettes',
-        ipa: '[le ʃosɛt]',
-        meaning: '袜子',
-        exampleFr: 'Les footballeurs portent de longues chaussettes.',
-        exampleZh: '足球运动员穿着长筒袜。'
-      },
-      {
-        id: 'tb_coup',
-        scene: 'football',
-        badge: '6',
-        pos: '名',
-        word: 'le coup de pied',
-        ipa: '[lə ku də pje]',
-        meaning: '踢',
-        exampleFr: 'Il a donné un grand coup de pied dans le ballon.',
-        exampleZh: '他用力踢了一脚球。'
-      },
-      {
-        id: 'tb_ballon',
-        scene: 'football',
-        badge: '7',
-        pos: '名',
-        word: 'le ballon de football',
-        ipa: '[lə balɔ̃ də futbol]',
-        meaning: '足球',
-        exampleFr: 'Les enfants jouent avec un ballon de football dans le parc.',
-        exampleZh: '孩子们在公园里踢足球。'
-      },
-      {
-        id: 'tb_competition',
-        scene: 'competition',
-        badge: '主题',
-        pos: '名',
-        word: 'la compétition',
-        ipa: '[la kɔ̃petisjɔ̃]',
-        meaning: '竞赛',
-        exampleFr: 'Ils s’entraînent tous les jours pour la compétition nationale.',
-        exampleZh: '他们为了全国竞赛每天都在训练。'
-      },
-      {
-        id: 'tb_equipe',
-        scene: 'competition',
-        badge: '8',
-        pos: '名',
-        word: 'l’équipe',
-        ipa: '[lekip]',
-        meaning: '队、团队',
-        exampleFr: 'L’équipe de France a gagné le match.',
-        exampleZh: '法国队赢得了这场比赛。'
-      },
-      {
-        id: 'tb_coequipier',
-        scene: 'competition',
-        badge: '9',
-        pos: '名',
-        word: 'le coéquipier',
-        ipa: '[lə koekipje]',
-        meaning: '队友',
-        exampleFr: 'Il passe le ballon à son coéquipier.',
-        exampleZh: '他把球传给了他的队友。'
-      },
-      {
-        id: 'tb_numero',
-        scene: 'competition',
-        badge: '10',
-        pos: '名',
-        word: 'le numéro',
-        ipa: '[lə nymeʁo]',
-        meaning: '背号、数字',
-        exampleFr: 'Quel est le numéro sur ton maillot ? — C’est le numéro 7.',
-        exampleZh: '你球衣上的背号是多少？——是7号。'
-      },
-      {
-        id: 'tb_sport',
-        scene: 'leftpage',
-        badge: '左页',
-        pos: '名',
-        word: 'le sport',
-        ipa: '[lə spɔʁ]',
-        meaning: '运动',
-        exampleFr: 'Le sport est bon pour la santé.',
-        exampleZh: '运动对健康有益。'
-      },
-      {
-        id: 'tb_faire_sport',
-        scene: 'leftpage',
-        badge: '左页',
-        pos: '短语',
-        word: 'faire du sport',
-        ipa: '[fɛʁ dy spɔʁ]',
-        meaning: '做运动',
-        exampleFr: 'Je fais du sport deux fois par semaine.',
-        exampleZh: '我每周做两次运动。'
-      },
-      {
-        id: 'tb_lancer',
-        scene: 'leftpage',
-        badge: '左页',
-        pos: '动',
-        word: 'lancer',
-        ipa: '[lɑ̃se]',
-        meaning: '投、扔',
-        exampleFr: 'Tu dois lancer la balle le plus loin possible.',
-        exampleZh: '你必须把球扔得尽可能远。'
-      },
-      {
-        id: 'tb_balle_prisonnier',
-        scene: 'leftpage',
-        badge: '左页',
-        pos: '名',
-        word: 'la balle au prisonnier',
-        ipa: '[la bal o pʁizɔnje]',
-        meaning: '躲避球运动',
-        exampleFr: 'À l’école, nous aimons jouer à la balle au prisonnier.',
-        exampleZh: '在学校里，我们喜欢玩躲避球。'
-      },
-      {
-        id: 'tb_participant',
-        scene: 'leftpage',
-        badge: '左页',
-        pos: '名',
-        word: 'le participant',
-        ipa: '[lə paʁtisipɑ̃]',
-        meaning: '参赛者',
-        exampleFr: 'Chaque participant reçoit un numéro avant la course.',
-        exampleZh: '每位参赛者在赛前都会领到一个号码牌。'
+        id: "cafe-order",
+        level: "L1",
+        title: "☕ 巴黎咖啡馆点餐（Au café）",
+        desc: "高频日常点餐词句，适合零基础到初级开口练习。",
+        diagram: "cafe",
+        words: [
+          { fr: "un café crème", ipa: "[œ̃ ka.fe kʁɛm]", zh: "牛奶咖啡", exFr: "Je voudrais un café crème, s'il vous plaît.", exZh: "请给我来一杯牛奶咖啡。" },
+          { fr: "l'addition", ipa: "[la.di.sjɔ̃]", zh: "账单、结账", exFr: "L'addition, s'il vous plaît.", exZh: "请结账。" },
+          { fr: "un croissant", ipa: "[œ̃ kʁwa.sɑ̃]", zh: "牛角面包", exFr: "Un croissant chaud avec le café.", exZh: "咖啡配一个热牛角面包。" },
+          { fr: "l'eau plate", ipa: "[lo plat]", zh: "矿泉水（非气泡水）", exFr: "Une carafe d'eau plate, merci.", exZh: "谢谢，来一壶白水。" }
+        ],
+        dialogue: [
+          { speaker: "顾客", fr: "Bonjour, je voudrais un café crème et un croissant.", zh: "您好，我想要一杯牛奶咖啡和一个牛角面包。" },
+          { speaker: "店员", fr: "Très bien, tout de suite !", zh: "好的，马上来！" }
+        ]
       }
     ];
 
-    // ==================== 2. 题库与词库 ====================
-    const QUESTION_BANK = [
+    const SPEAKING_LINES = [
+      { fr: "Bonjour docteur, j'ai mal à la tête depuis ce matin.", zh: "医生您好，我从今天早上开始就头痛。" },
+      { fr: "Il marque un but magnifique pour son équipe.", zh: "他为自己的球队打进了一粒漂亮的进球。" },
+      { fr: "Je voudrais réserver une table pour deux personnes.", zh: "我想预订一张两人的桌子。" },
+      { fr: "Pouvez-vous parler un peu plus lentement, s'il vous plaît ?", zh: "请问您能说得稍微慢一点吗？" }
+    ];
+
+    const GRAMMAR_MODULES = [
       {
-        id: 'q_day2_1',
-        category: 'Day2-Sport',
-        relatedWordIds: ['tb_gardien', 'tb_buts'],
-        context: '《Day 2 休闲活动 · 足球运动》场景词汇测试',
-        prompt: 'Dans un match de football, qui protège « les buts » avec ses mains ?',
-        hintZh: '在足球比赛中，谁负责用手守护“球门（les buts）”？',
-        options: ['le gardien de but', 'les chaussettes', 'le coup de pied', 'la balle au prisonnier'],
-        answerIndex: 0,
-        fullSentence: 'Le gardien de but protège les buts avec ses mains.',
-        explanationFr: 'Le gardien de but est le seul joueur autorisé à toucher le ballon avec les mains devant les buts.',
-        explanationZh: 'le gardien de but 意为“守门员”，负责在球门（les buts）前扑救来球。'
+        id: "articles",
+        title: "定冠词与缩合冠词（le / la / les / au / aux）",
+        rule: "法语名词有阳性（le/un）和阴性（la/une），复数用 les/des。à + le 缩合为 au，à + les 缩合为 aux（如 jouer au football 踢足球）。",
+        q: "“踢足球”在法语中通常表达为：",
+        options: ["jouer le football", "jouer au football", "jouer aux football"],
+        ans: 1,
+        explain: "à + le 缩合为 au，因此是 jouer au football。"
       },
       {
-        id: 'q_day2_2',
-        category: 'Day2-Sport',
-        relatedWordIds: ['tb_equipe', 'tb_numero'],
-        context: '《Day 2 休闲活动 · 竞赛》场景词汇测试',
-        prompt: 'Les joueurs d’une même ________ portent le même maillot avec un ________ différent dans le dos.',
-        hintZh: '同一支“队伍”的球员穿着相同的球衣，背后印有不同的“背号”。',
-        options: ['équipe / numéro', 'chaussette / sport', 'compétition / coup de pied', 'balle / participant'],
-        answerIndex: 0,
-        fullSentence: 'Les joueurs d’une même équipe portent le même maillot avec un numéro différent dans le dos.',
-        explanationFr: '« L’équipe » désigne le groupe de joueurs et « le numéro » est le chiffre inscrit sur le maillot.',
-        explanationZh: 'l’équipe 表示“队、团队”，le numéro 表示“背号、数字”。'
+        id: "avoir-mal",
+        title: "身体部位疼痛表达（avoir mal à + 冠词 + 部位）",
+        rule: "表示身体某处疼用 avoir mal à：单数阳性用 au（mal au dos），单数阴性用 à la（mal à la tête），元音开头用 à l'，复数用 aux。",
+        q: "“我喉咙痛（la gorge 阴性）”正确的说法是：",
+        options: ["J'ai mal au gorge.", "J'ai mal à la gorge.", "J'ai mal aux gorge."],
+        ans: 1,
+        explain: "gorge 为阴性单数，因此用 à la gorge。"
       },
       {
-        id: 'q_day2_3',
-        category: 'Day2-Sport',
-        relatedWordIds: ['tb_coup', 'tb_marquer'],
-        context: '《Day 2 休闲活动 · 动作与比赛》词汇搭配',
-        prompt: 'Il donne un grand ________ dans le ballon pour ________ !',
-        hintZh: '他用力“踢”了一脚球，试图为球队“得分”！',
-        options: [
-          'coup de pied / marquer un point',
-          'gardien de but / lancer',
-          'numéro / jouer',
-          'coéquipier / courir'
-        ],
-        answerIndex: 0,
-        fullSentence: 'Il donne un grand coup de pied dans le ballon pour marquer un point !',
-        explanationFr: '« Donner un coup de pied » signifie frapper avec le pied, et « marquer un point » signifie gagner un point dans le jeu.',
-        explanationZh: 'le coup de pied 意为“踢”，marquer un point 意为“得分”。'
-      },
-      {
-        id: 'q_day2_4',
-        category: 'Day2-Sport',
-        relatedWordIds: ['tb_balle_prisonnier', 'tb_lancer'],
-        context: '《Day 2 休闲活动》拓展词汇辨析',
-        prompt: 'Dans le jeu de « ________ », il faut ________ la balle pour toucher les joueurs de l’autre camp.',
-        hintZh: '在“躲避球运动”中，需要“投、扔”球来击中对方的球员。',
-        options: [
-          'la balle au prisonnier / lancer',
-          'le football / chaussettes',
-          'les buts / participant',
-          'l’équipe / numéro'
-        ],
-        answerIndex: 0,
-        fullSentence: 'Dans le jeu de la balle au prisonnier, il faut lancer la balle pour toucher les joueurs.',
-        explanationFr: '« La balle au prisonnier » est un jeu collectif où l’on doit « lancer » (jeter) la balle.',
-        explanationZh: 'la balle au prisonnier 是“躲避球运动”，动词 lancer 意为“投、扔”。'
-      },
-      {
-        id: 'q1',
-        category: 'Grammaire',
-        relatedWordIds: ['v2'],
-        context: '对话场景：谈论上周末的活动 (Passé composé 复合过去时)',
-        prompt: 'Hier soir, nous ________ au cinéma avec nos amis.',
-        hintZh: '昨晚，我们和朋友们一起去了电影院。（注意助动词 être 与主语的性数配合）',
-        options: ['avons allé', 'sommes allés', 'allons', 'étions allé'],
-        answerIndex: 1,
-        fullSentence: 'Hier soir, nous sommes allés au cinéma avec nos amis.',
-        explanationFr: 'Avec le verbe « aller », on utilise l’auxiliaire « être » au passé composé et on accorde le participe passé avec le sujet « nous ».',
-        explanationZh: '动词 aller 在复合过去时中使用助动词 être，并随主语 nous 加上 -s。'
-      },
-      {
-        id: 'q2',
-        category: 'Communication',
-        relatedWordIds: ['v8'],
-        context: '情景交际：在面包店购物 (À la boulangerie)',
-        prompt: 'Le boulanger : « Bonjour madame, vous désirez ? » — Vous répondez :',
-        hintZh: '面包师问：“您好女士，您需要点什么？”——你礼貌地回答想要两根法棍：',
-        options: [
-          'Je veux deux baguettes maintenant.',
-          'Je voudrais deux baguettes, s’il vous plaît.',
-          'Donnez-moi deux baguettes vite.',
-          'J’ai pris deux baguettes hier.'
-        ],
-        answerIndex: 1,
-        fullSentence: 'Je voudrais deux baguettes, s’il vous plaît.',
-        explanationFr: 'Pour demander poliment quelque chose dans un magasin en France, on utilise le conditionnel de politesse « Je voudrais... ».',
-        explanationZh: '法语点单/购物时使用条件式 « Je voudrais... » 表达礼貌请求。'
-      },
-      {
-        id: 'q3',
-        category: 'Grammaire',
-        relatedWordIds: ['v7'],
-        context: '语法结构：直接宾语人称代词 (Pronoms COD)',
-        prompt: '— Tu as lu ce livre ? — Oui, je ________ ai lu la semaine dernière.',
-        hintZh: '——你读过这本书了吗？——是的，我上周读过它了。（替代阳性单数名词 ce livre）',
-        options: ['le', 'l’', 'lui', 'en'],
-        answerIndex: 1,
-        fullSentence: 'Oui, je l’ai lu la semaine dernière.',
-        explanationFr: '« Ce livre » est un COD masculin singulier. Devant une voyelle (ai), « le » devient « l’ ».',
-        explanationZh: '阳性单数直接宾语代词 le 在元音 ai 前省音为 l’。'
-      },
-      {
-        id: 'q4',
-        category: 'Vocabulaire',
-        relatedWordIds: ['v1', 'v6'],
-        context: '日常健康与就医 (Chez le médecin)',
-        prompt: 'J’ai très mal à la gorge et j’ai de la fièvre. Je dois prendre ________ chez le médecin.',
-        hintZh: '我喉咙很痛而且发烧了。我必须向医生预约门诊。',
-        options: ['un billet', 'un rendez-vous', 'une commande', 'un abonnement'],
-        answerIndex: 1,
-        fullSentence: 'Je dois prendre un rendez-vous chez le médecin.',
-        explanationFr: '« Prendre rendez-vous » signifie fixer une heure de rencontre avec un médecin ou un service.',
-        explanationZh: 'prendre (un) rendez-vous 表示“预约”。'
+        id: "futur-proche",
+        title: "最近将来时（aller + 动词原形）",
+        rule: "表达即将发生或打算做的事，用 aller 的现在时变位 + 动词原形，例如：Je vais consulter un médecin（我要去看医生）。",
+        q: "“他要去休息”用最近将来时表达为：",
+        options: ["Il va se reposer.", "Il vais se reposer.", "Il aller se reposer."],
+        ans: 0,
+        explain: "il 对应的 aller 变位是 va，后面跟动词原形 se reposer。"
       }
     ];
 
-    const DAY2_FLASHCARDS = TEXTBOOK_DAY2_ITEMS.map(item => ({
-      id: item.id,
-      deck: 'day2',
-      topic: 'Day 2 休闲活动 · 教材P27',
-      pos: item.pos,
-      word: item.word,
-      ipa: item.ipa,
-      meaning: item.meaning,
-      exampleFr: item.exampleFr,
-      exampleZh: item.exampleZh
-    }));
+    const DEFAULT_NEWS_TEXT =
+`【今日法语时事短课 · Santé & Sport】
+短篇精读：Aujourd'hui à Paris, un nouveau programme encourage les jeunes à faire du sport et à consulter un médecin dès les premiers symptômes.
+中文译文：今天在巴黎，一项新计划鼓励年轻人参加体育运动，并在出现最初症状时及时就医。
 
-    const DELF_CORE_FLASHCARDS = [
-      { id: 'v1', deck: 'delf', topic: 'Santé 健康医疗', pos: 'nom f.', word: 'une ordonnance', ipa: '/y.n‿ɔʁ.dɔ.nɑ̃s/', meaning: '医生处方', exampleFr: 'Le pharmacien m’a demandé mon ordonnance.', exampleZh: '药剂师向我要了处方。' },
-      { id: 'v2', deck: 'delf', topic: 'Logement 住房生活', pos: 'nom m.', word: 'un déménagement', ipa: '/œ̃ de.me.naʒ.mɑ̃/', meaning: '搬家', exampleFr: 'Nous préparons notre déménagement samedi.', exampleZh: '我们周六搬家。' },
-      { id: 'v3', deck: 'delf', topic: 'Travail 职场工作', pos: 'nom m.', word: 'un entretien d’embauche', ipa: '/œ̃.n‿ɑ̃.tʁə.tjɛ̃ dɑ̃.boʃ/', meaning: '求职面试', exampleFr: 'J’ai un entretien d’embauche demain matin.', exampleZh: '我明天早上有面试。' },
-      { id: 'v4', deck: 'delf', topic: 'Transports 交通出行', pos: 'nom f.', word: 'une correspondance', ipa: '/y.n‿kɔ.ʁɛs.pɔ̃.dɑ̃s/', meaning: '换乘', exampleFr: 'Il y a une correspondance à Châtelet.', exampleZh: '需要在 Châtelet 换乘。' },
-      { id: 'v5', deck: 'delf', topic: 'Vie quotidienne 日常购物', pos: 'verbe', word: 'rembourser', ipa: '/ʁɑ̃.buʁ.se/', meaning: '退款、报销', exampleFr: 'Le magasin peut vous rembourser.', exampleZh: '商店可以给您退款。' },
-      { id: 'v6', deck: 'delf', topic: 'Loisirs 休闲文化', pos: 'nom m.', word: 'un abonnement', ipa: '/œ̃.n‿a.bɔn.mɑ̃/', meaning: '订阅、会员卡', exampleFr: 'J’ai pris un abonnement à la médiathèque.', exampleZh: '我办了多媒体图书馆会员卡。' },
-      { id: 'v7', deck: 'delf', topic: 'Administration 行政生活', pos: 'verbe', word: 'renseigner', ipa: '/ʁɑ̃.sɛ.ɲe/', meaning: '提供信息、咨询', exampleFr: 'Je voudrais me renseigner sur les horaires.', exampleZh: '我想咨询一下时间安排。' },
-      { id: 'v8', deck: 'delf', topic: 'Restaurant 餐饮美食', pos: 'nom f.', word: 'l’addition', ipa: '/la.di.sjɔ̃/', meaning: '账单', exampleFr: 'L’addition, s’il vous plaît !', exampleZh: '请结账！' }
-    ];
+核心时事短语：
+1. faire du sport（做运动）
+2. consulter un médecin（看医生 / 就诊）
+3. dès les premiers symptômes（一出现早期症状就……）`;
 
-    const VOCAB_BANK = [...DAY2_FLASHCARDS, ...DELF_CORE_FLASHCARDS];
+    const STORAGE_KEY = "fr_workbench_cloud_v2";
+    let state = loadState();
+    let selectedCourseId = DEFAULT_COURSES[0].id;
+    let courseHideZh = false;
+    let speakingIdx = 0;
+    let currentVocabCard = null;
+    let activeGrammarId = GRAMMAR_MODULES[0].id;
 
-    // 每日解锁课程预设（Day 1 ~ Day 5 完整对话与测验，后续天数自动循环或调用 AI 实时生成）
-    const DAILY_CURRICULUM_PACKS = [
-      {
-        day: 1,
-        title: 'Day 1 · 运动与周末邀约（融合教材 le football / l’équipe）',
-        lines: [
-          { speaker: 'Léa', fr: 'Salut Lucas ! Tu veux faire du sport ce samedi matin ?', zh: '卢卡斯你好！这周六早上你想去做运动吗？' },
-          { speaker: 'Lucas', fr: 'Oui, super idée ! Notre équipe a un match de football amical.', zh: '好啊，太棒了！我们队有一场友谊足球赛。' },
-          { speaker: 'Léa', fr: 'Quel est ton numéro sur le maillot cette année ?', zh: '你今年球衣上的背号是多少？' },
-          { speaker: 'Lucas', fr: 'J’ai le numéro 7, et mon coéquipier joue gardien de but.', zh: '我是7号，我的队友当守门员。' }
-        ],
-        quizQuestion: 'Lucas 在友谊赛中穿几号球衣？他的队友担任什么位置？',
-        quizOptions: ['7号；守门员 (gardien de but)', '11号；裁判', '5号；教练', '2号；观众'],
-        quizAnswer: 0,
-        quizExplain: '对话中 Lucas 提到 « J’ai le numéro 7 » 且队友担任 « gardien de but »。'
-      },
-      {
-        day: 2,
-        title: 'Day 2 · 竞赛准备与得分策略（la compétition / marquer un point）',
-        lines: [
-          { speaker: 'Chloé', fr: 'On s’entraîne bien pour la compétition de la semaine prochaine ?', zh: '我们为下周的竞赛训练得充分吗？' },
-          { speaker: 'Marc', fr: 'Oui, il faut lancer vite et chercher l’espace devant les buts.', zh: '是的，必须快速传球/投掷并寻找球门前的空档。' },
-          { speaker: 'Chloé', fr: 'Si on garde le ballon, on peut marquer un point dès le début !', zh: '如果我们控住球，一开始就能得分！' }
-        ],
-        quizQuestion: 'Chloé 认为控住球后球队可以做到什么？',
-        quizOptions: ['一开始就能得分 (marquer un point)', '取消比赛', '更换球场', '不用穿袜子'],
-        quizAnswer: 0,
-        quizExplain: '« marquer un point dès le début » 意为“从一开始就得分”。'
-      },
-      {
-        day: 3,
-        title: 'Day 3 · 预约看医生与购买药品（DELF A2 实用生活）',
-        lines: [
-          { speaker: 'Patient', fr: 'Bonjour docteur, je voudrais prendre rendez-vous, j’ai de la fièvre.', zh: '医生您好，我想预约看诊，我发烧了。' },
-          { speaker: 'Médecin', fr: 'Entrez. Je vais vous examiner et vous donner une ordonnance.', zh: '请进。我给您检查一下并开一张处方。' },
-          { speaker: 'Patient', fr: 'Merci beaucoup. Est-ce que la sécurité sociale va me rembourser ?', zh: '非常感谢。社保会给我报销吗？' }
-        ],
-        quizQuestion: '病人在看病后关心的问题是什么？',
-        quizOptions: ['费用是否能报销 (rembourser)', '车票怎么换乘', '如何搬家', '球衣号码'],
-        quizAnswer: 0,
-        quizExplain: '« rembourser » 在医疗与日常购物中指“退款/报销”。'
-      }
-    ];
-
-    // ==================== 3. 多用户档案存储与状态管理 ====================
-    const STORAGE_KEY_PROFILES = 'fr_a2_profiles_v1';
-    const STORAGE_KEY_ACTIVE_ID = 'fr_a2_active_profile_id_v1';
-
-    function createDefaultProfileData(id, name, avatar) {
+    function makeProfile(name) {
       return {
-        id,
         name,
-        avatar,
-        createdAt: new Date().toISOString().slice(0, 10),
-        studyDay: 1,
-        masteredVocabIds: [],
-        weakWordIds: [],
-        questionStats: {}, // { [qid]: { attempts, wrong } }
-        settings: {
-          speechRate: 1.0,
-          immersiveMode: false,
-          aiProvider: 'gemini',
-          aiApiKey: '',
-          aiBaseUrl: ''
-        },
-        aiPackByDay: {} // { [day]: { title, lines, quizQuestion, quizOptions, quizAnswer, quizExplain, summaryText, planItems, updatedAt, isAI } }
+        level: "L1",
+        mastered: [],
+        weak: {},
+        speakingCount: 0,
+        answered: 0,
+        correct: 0,
+        completedCourses: [],
+        customCourses: [],
+        history: [],
+        todayNews: DEFAULT_NEWS_TEXT,
+        updatedAt: Date.now(),
+        aiProvider: "gemini",
+        aiKey: "",
+        rate: 1.0
       };
     }
 
-    let profilesMap = {};
-    let activeProfileId = '';
-
-    function loadAllProfiles() {
+    function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_PROFILES);
-        profilesMap = raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        profilesMap = {};
-      }
-
-      // 检查 URL 哈希或查询参数中的分享档案邀请（例如 #profile=user_abc&name=Claire）
-      const hashQuery = window.location.hash.includes('?') ? window.location.hash.split('?')[1] : '';
-      const params = new URLSearchParams(hashQuery || window.location.search);
-      const inviteId = params.get('inviteProfile');
-      const inviteName = params.get('inviteName');
-
-      if (!Object.keys(profilesMap).length) {
-        const defaultId = 'profile_default';
-        profilesMap[defaultId] = createDefaultProfileData(defaultId, '默认学员', '🦊');
-      }
-
-      if (inviteId) {
-        const safeId = inviteId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || ('profile_' + Date.now());
-        if (!profilesMap[safeId]) {
-          profilesMap[safeId] = createDefaultProfileData(
-            safeId,
-            (inviteName && decodeURIComponent(inviteName).trim()) || '受邀好友',
-            '🌟'
-          );
-        }
-        activeProfileId = safeId;
-        saveAllProfiles();
-        return;
-      }
-
-      const savedActive = localStorage.getItem(STORAGE_KEY_ACTIVE_ID);
-      if (savedActive && profilesMap[savedActive]) {
-        activeProfileId = savedActive;
-      } else {
-        activeProfileId = Object.keys(profilesMap)[0];
-      }
-      saveAllProfiles();
-    }
-
-    function saveAllProfiles() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PROFILES, JSON.stringify(profilesMap));
-        localStorage.setItem(STORAGE_KEY_ACTIVE_ID, activeProfileId);
-      } catch (e) {
-        console.warn('LocalStorage write failed:', e);
-      }
-    }
-
-    function getCurrentProfile() {
-      if (!profilesMap[activeProfileId]) {
-        const firstKey = Object.keys(profilesMap)[0];
-        activeProfileId = firstKey;
-      }
-      return profilesMap[activeProfileId];
-    }
-
-    // ==================== 4. 通用工具与 Web Speech 朗读 ====================
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0', 'translate-y-2');
-      el.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100', 'translate-y-0');
-        el.classList.add('opacity-0', 'translate-y-2');
-      }, 2400);
-    }
-
-    function speakFrench(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('当前浏览器不支持语音合成，请查看文本与音标');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const rate = getCurrentProfile().settings.speechRate || 1.0;
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'fr-FR';
-      utter.rate = rate;
-      const voices = window.speechSynthesis.getVoices();
-      const frVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
-      if (frVoice) utter.voice = frVoice;
-      window.speechSynthesis.speak(utter);
-    }
-
-    // ==================== 5. 路由与头部档案栏 ====================
-    function navigateTo(route) {
-      const valid = ['textbook', 'practice', 'vocab', 'coach', 'settings'];
-      const target = valid.includes(route) ? route : 'textbook';
-      const currentBaseHash = (window.location.hash.split('?')[0] || '').replace('#', '');
-      if (currentBaseHash !== target) {
-        window.location.hash = target;
-      }
-      renderRoute(target);
-    }
-
-    function renderRoute(route) {
-      const views = ['textbook', 'practice', 'vocab', 'coach', 'settings'];
-      views.forEach(v => {
-        const sec = document.getElementById('view-' + v);
-        const tab = document.getElementById('nav-' + v);
-        if (v === route) {
-          sec.classList.remove('hidden');
-          tab.classList.add('bg-white', 'text-bleuFrance-800', 'shadow-2xs', 'font-semibold');
-          tab.classList.remove('text-slate-600', 'hover:text-slate-900');
-        } else {
-          sec.classList.add('hidden');
-          tab.classList.remove('bg-white', 'text-bleuFrance-800', 'shadow-2xs', 'font-semibold');
-          tab.classList.add('text-slate-600', 'hover:text-slate-900');
-        }
-      });
-
-      updateHeaderProfileBadge();
-      if (route === 'textbook') renderTextbookView();
-      else if (route === 'practice') renderQuestion();
-      else if (route === 'vocab') renderVocabView();
-      else if (route === 'coach') renderCoachView();
-      else if (route === 'settings') renderSettingsView();
-    }
-
-    function updateHeaderProfileBadge() {
-      const p = getCurrentProfile();
-      document.getElementById('header-user-avatar').textContent = p.avatar;
-      document.getElementById('header-user-name').textContent = p.name;
-      document.getElementById('header-user-day').textContent = `学习第 ${p.studyDay} 天`;
-    }
-
-    window.addEventListener('hashchange', () => {
-      const base = (window.location.hash.split('?')[0] || '').replace('#', '') || 'textbook';
-      renderRoute(base);
-    });
-
-    // ==================== 6. 图解词书 (#textbook) 逻辑 ====================
-    let textbookBlindMode = false;
-    let activeTextbookId = null;
-
-    function renderTextbookView() {
-      const fbEl = document.getElementById('tb-list-football');
-      const cpEl = document.getElementById('tb-list-competition');
-      const lpEl = document.getElementById('tb-list-leftpage');
-      fbEl.innerHTML = '';
-      cpEl.innerHTML = '';
-      lpEl.innerHTML = '';
-
-      const p = getCurrentProfile();
-
-      TEXTBOOK_DAY2_ITEMS.forEach(item => {
-        if (item.id === 'tb_football' || item.id === 'tb_competition') return;
-        const isMastered = p.masteredVocabIds.includes(item.id);
-        const isActive = activeTextbookId === item.id;
-        const card = document.createElement('div');
-        card.onclick = () => selectTextbookWord(item.id);
-        card.className = `p-3.5 rounded-2xl border transition cursor-pointer flex items-start justify-between gap-2 ${
-          isActive
-            ? 'border-bleuFrance-600 bg-blue-50/70 ring-2 ring-blue-200'
-            : 'border-slate-200/90 bg-slate-50/60 hover:bg-white hover:border-bleuFrance-600'
-        }`;
-
-        const blindClass = textbookBlindMode ? (isActive ? 'blind-revealed' : 'blind-blur') : '';
-
-        card.innerHTML = `
-          <div class="space-y-1 min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-bleuFrance-800 text-white">${item.badge}</span>
-              <span class="font-bold text-slate-900 text-sm sm:text-base">${item.word}</span>
-            </div>
-            <div class="text-[11px] font-mono text-slate-400">${item.ipa}</div>
-            <div class="flex items-center gap-1.5 pt-0.5">
-              <span class="px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-600 text-[10px] font-semibold">${item.pos}</span>
-              <span class="text-xs sm:text-sm font-medium text-slate-700 ${blindClass}">${item.meaning}</span>
-            </div>
-          </div>
-          <div class="flex flex-col items-end gap-1.5 shrink-0">
-            <button type="button" onclick="event.stopPropagation(); speakFrench('${item.word.replace(/'/g, "\\'")}')"
-              class="w-8 h-8 rounded-xl bg-white hover:bg-bleuFrance-100 border border-slate-200 text-bleuFrance-800 flex items-center justify-center text-xs transition">
-              🔊
-            </button>
-            <button type="button" onclick="event.stopPropagation(); toggleVocabMastered('${item.id}')"
-              class="px-2 py-0.5 rounded-lg text-[10px] font-semibold border transition ${
-                isMastered
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                  : 'bg-white text-slate-400 border-slate-200 hover:text-slate-700'
-              }">
-              ${isMastered ? '✓ 已掌握' : '+ 标记'}
-            </button>
-          </div>
-        `;
-
-        if (item.scene === 'football') fbEl.appendChild(card);
-        else if (item.scene === 'competition') cpEl.appendChild(card);
-        else lpEl.appendChild(card);
-      });
-
-      document.querySelectorAll('.tb-zh-meaning').forEach(el => {
-        el.classList.toggle('blind-blur', textbookBlindMode);
-      });
-    }
-
-    function selectTextbookWord(id) {
-      const item = TEXTBOOK_DAY2_ITEMS.find(i => i.id === id);
-      if (!item) return;
-      activeTextbookId = id;
-      speakFrench(item.word);
-      renderTextbookView();
-    }
-
-    function toggleTextbookBlindMode() {
-      textbookBlindMode = !textbookBlindMode;
-      const btn = document.getElementById('btn-tb-blind');
-      const icon = document.getElementById('tb-blind-icon');
-      const text = document.getElementById('tb-blind-text');
-      if (textbookBlindMode) {
-        btn.className = 'px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-50 border-amber-300 text-amber-900';
-        icon.textContent = '🙈';
-        text.textContent = '自测中：点击词条揭晓中文';
-        showToast('已开启看图自测：中文释义已遮盖');
-      } else {
-        btn.className = 'px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
-        icon.textContent = '👁️';
-        text.textContent = '看图自测：遮盖中文';
-      }
-      renderTextbookView();
-    }
-
-    function playAllTextbookWords() {
-      const seq = TEXTBOOK_DAY2_ITEMS.map(i => i.word).join(' ... ');
-      speakFrench(seq);
-      showToast('正在朗读 Day 2 本页全部词条');
-    }
-
-    // ==================== 7. 自适应刷题 (#practice) 逻辑 ====================
-    let sessionQuestions = [];
-    let currentQIndex = 0;
-    let answeredCurrent = false;
-    let sessionCorrect = 0;
-    let sessionTotal = 0;
-
-    function getAdaptiveWeight(q) {
-      const p = getCurrentProfile();
-      const stat = p.questionStats[q.id] || { attempts: 0, wrong: 0 };
-      const isWeakRelated = (q.relatedWordIds || []).some(wid => p.weakWordIds.includes(wid));
-      let weight = 1;
-      if (stat.wrong > 0) weight += stat.wrong * 3;
-      if (stat.attempts === 0) weight += 1.5;
-      if (isWeakRelated) weight += 2.5;
-      return weight;
-    }
-
-    function weightedSampleQuestions(pool, count) {
-      const remaining = [...pool];
-      const picked = [];
-      while (picked.length < count && remaining.length > 0) {
-        const weights = remaining.map(q => getAdaptiveWeight(q));
-        const totalW = weights.reduce((a, b) => a + b, 0);
-        let r = Math.random() * totalW;
-        let idx = 0;
-        for (let i = 0; i < remaining.length; i++) {
-          r -= weights[i];
-          if (r <= 0) {
-            idx = i;
-            break;
-          }
-        }
-        picked.push(remaining[idx]);
-        remaining.splice(idx, 1);
-      }
-      return picked;
-    }
-
-    function startNewSession() {
-      const cat = document.getElementById('category-filter').value;
-      const pool = cat === 'all' ? QUESTION_BANK : QUESTION_BANK.filter(q => q.category === cat);
-      sessionQuestions = weightedSampleQuestions(pool, Math.min(6, pool.length));
-      currentQIndex = 0;
-      sessionCorrect = 0;
-      sessionTotal = 0;
-      answeredCurrent = false;
-
-      document.getElementById('score-correct').textContent = '0';
-      document.getElementById('score-total').textContent = '0';
-      document.getElementById('question-card').classList.remove('hidden');
-      document.getElementById('session-summary').classList.add('hidden');
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      if (!sessionQuestions.length) return;
-      const q = sessionQuestions[currentQIndex];
-      const p = getCurrentProfile();
-      answeredCurrent = false;
-
-      document.getElementById('q-category-badge').textContent = q.category;
-      const isWeak = (q.questionStats && false) || ((p.questionStats[q.id]?.wrong || 0) > 0) || (q.relatedWordIds || []).some(w => p.weakWordIds.includes(w));
-      document.getElementById('q-weak-badge').classList.toggle('hidden', !isWeak);
-      document.getElementById('q-progress-text').textContent = `第 ${currentQIndex + 1} / ${sessionQuestions.length} 题`;
-      document.getElementById('q-context').textContent = q.context;
-      document.getElementById('q-prompt').textContent = q.prompt;
-
-      const hintEl = document.getElementById('q-hint');
-      if (p.settings.immersiveMode) {
-        hintEl.textContent = '沉浸模式已开启：中文提示已隐藏（可在“设置”中关闭）';
-        hintEl.classList.add('italic', 'text-slate-400');
-      } else {
-        hintEl.textContent = '💡 提示：' + q.hintZh;
-        hintEl.classList.remove('italic', 'text-slate-400');
-      }
-
-      const optsEl = document.getElementById('q-options');
-      optsEl.innerHTML = '';
-      const letters = ['A', 'B', 'C', 'D'];
-      q.options.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-bleuFrance-50 hover:border-bleuFrance-600 transition flex items-center gap-3 text-sm sm:text-base font-medium text-slate-800';
-        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">${letters[idx]}</span><span>${optText}</span>`;
-        btn.onclick = () => selectAnswer(idx);
-        optsEl.appendChild(btn);
-      });
-
-      document.getElementById('q-feedback').classList.add('hidden');
-      const nextBtn = document.getElementById('btn-next-question');
-      nextBtn.disabled = true;
-      nextBtn.textContent = currentQIndex === sessionQuestions.length - 1 ? '查看本轮总结 →' : '下一题 →';
-    }
-
-    function selectAnswer(choiceIdx) {
-      if (answeredCurrent) return;
-      answeredCurrent = true;
-      sessionTotal += 1;
-
-      const q = sessionQuestions[currentQIndex];
-      const p = getCurrentProfile();
-      const prevStat = p.questionStats[q.id] || { attempts: 0, wrong: 0 };
-      prevStat.attempts += 1;
-
-      const isCorrect = choiceIdx === q.answerIndex;
-      if (isCorrect) {
-        sessionCorrect += 1;
-        prevStat.wrong = Math.max(0, prevStat.wrong - 1);
-        (q.relatedWordIds || []).forEach(wid => {
-          p.weakWordIds = p.weakWordIds.filter(id => id !== wid);
-        });
-      } else {
-        prevStat.wrong += 1;
-        (q.relatedWordIds || []).forEach(wid => {
-          if (!p.weakWordIds.includes(wid)) p.weakWordIds.push(wid);
-        });
-      }
-      p.questionStats[q.id] = prevStat;
-      saveAllProfiles();
-
-      document.getElementById('score-correct').textContent = String(sessionCorrect);
-      document.getElementById('score-total').textContent = String(sessionTotal);
-
-      const optionButtons = document.querySelectorAll('#q-options button');
-      optionButtons.forEach((btn, idx) => {
-        btn.disabled = true;
-        btn.classList.remove('hover:bg-bleuFrance-50', 'hover:border-bleuFrance-600');
-        if (idx === q.answerIndex) {
-          btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-950');
-        } else if (idx === choiceIdx) {
-          btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950');
-        }
-      });
-
-      const fb = document.getElementById('q-feedback');
-      const fbTitle = document.getElementById('q-feedback-title');
-      fb.classList.remove('hidden', 'bg-emerald-50/80', 'border-emerald-200', 'bg-rose-50/80', 'border-rose-200');
-      if (isCorrect) {
-        fb.classList.add('bg-emerald-50/80', 'border-emerald-200');
-        fbTitle.className = 'font-bold text-sm sm:text-base text-emerald-800';
-        fbTitle.textContent = '✓ 回答正确！已巩固相关知识点';
-      } else {
-        fb.classList.add('bg-rose-50/80', 'border-rose-200');
-        fbTitle.className = 'font-bold text-sm sm:text-base text-rose-800';
-        fbTitle.textContent = `✕ 正确答案是 ${['A', 'B', 'C', 'D'][q.answerIndex]}（已加入薄弱项强化队列）`;
-      }
-
-      document.getElementById('q-explanation-fr').textContent = q.explanationFr;
-      document.getElementById('q-explanation-zh').textContent = q.explanationZh;
-      document.getElementById('btn-next-question').disabled = false;
-    }
-
-    function speakCurrentQuestion() {
-      const q = sessionQuestions[currentQIndex];
-      if (!q) return;
-      const spoken = q.prompt.replace(/________/g, q.options[q.answerIndex]);
-      speakFrench(spoken);
-    }
-
-    function speakFullSentence() {
-      const q = sessionQuestions[currentQIndex];
-      if (q && q.fullSentence) speakFrench(q.fullSentence);
-    }
-
-    function nextQuestion() {
-      if (!answeredCurrent) return;
-      if (currentQIndex < sessionQuestions.length - 1) {
-        currentQIndex += 1;
-        renderQuestion();
-      } else {
-        document.getElementById('question-card').classList.add('hidden');
-        document.getElementById('session-summary').classList.remove('hidden');
-        const acc = sessionTotal ? Math.round((sessionCorrect / sessionTotal) * 100) : 0;
-        document.getElementById('summary-text').textContent =
-          `本轮共完成 ${sessionTotal} 道题，答对 ${sessionCorrect} 题（准确率 ${acc}%）。系统已更新你的薄弱词条与自适应权重。`;
-      }
-    }
-
-    // ==================== 8. 词汇闪卡 (#vocab) 逻辑 ====================
-    let vocabDeck = 'all';
-    let vocabFilter = 'all';
-    let currentCardIdx = 0;
-    let isCardFlipped = false;
-
-    function getFilteredVocab() {
-      const p = getCurrentProfile();
-      let list = VOCAB_BANK;
-      if (vocabDeck !== 'all') list = list.filter(v => v.deck === vocabDeck);
-      if (vocabFilter === 'mastered') list = list.filter(v => p.masteredVocabIds.includes(v.id));
-      else if (vocabFilter === 'review') list = list.filter(v => !p.masteredVocabIds.includes(v.id));
-      return list;
-    }
-
-    function setVocabDeck(deck) {
-      vocabDeck = deck;
-      currentCardIdx = 0;
-      isCardFlipped = false;
-      renderVocabView();
-    }
-
-    function setVocabFilter(filter) {
-      vocabFilter = filter;
-      currentCardIdx = 0;
-      isCardFlipped = false;
-      renderVocabView();
-    }
-
-    function renderVocabView() {
-      const p = getCurrentProfile();
-      document.getElementById('vocab-mastered-count').textContent = String(p.masteredVocabIds.length);
-      document.getElementById('vocab-total-count').textContent = String(VOCAB_BANK.length);
-
-      ['all', 'review', 'mastered'].forEach(f => {
-        const btn = document.getElementById('filter-vocab-' + f);
-        if (f === vocabFilter) {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border bg-bleuFrance-800 text-white border-bleuFrance-800 transition';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition';
-        }
-      });
-
-      const list = getFilteredVocab();
-      const stage = document.getElementById('flashcard-stage');
-      const empty = document.getElementById('flashcard-empty');
-      const inner = document.getElementById('flashcard-inner');
-      inner.classList.toggle('is-flipped', isCardFlipped);
-
-      if (!list.length) {
-        stage.classList.add('hidden');
-        empty.classList.remove('hidden');
-        document.getElementById('flashcard-empty-text').textContent =
-          vocabFilter === 'mastered' ? '该词库下还没有已掌握的词卡。' : '该词库下词卡已全部掌握！';
-        return;
-      }
-
-      stage.classList.remove('hidden');
-      empty.classList.add('hidden');
-      if (currentCardIdx >= list.length) currentCardIdx = 0;
-
-      const card = list[currentCardIdx];
-      const isMastered = p.masteredVocabIds.includes(card.id);
-
-      document.getElementById('fc-topic').textContent = card.topic;
-      document.getElementById('fc-pos').textContent = card.pos;
-      document.getElementById('fc-word').textContent = card.word;
-      document.getElementById('fc-ipa').textContent = card.ipa;
-      document.getElementById('fc-meaning').textContent = card.meaning;
-      document.getElementById('fc-example-fr').textContent = card.exampleFr;
-      document.getElementById('fc-example-zh').textContent = card.exampleZh;
-      document.getElementById('fc-status-badge').textContent = isMastered ? '✓ 已掌握' : '待复习';
-      document.getElementById('fc-counter').textContent = `第 ${currentCardIdx + 1} / ${list.length} 张`;
-
-      const masterBtn = document.getElementById('btn-toggle-mastered');
-      if (isMastered) {
-        masterBtn.textContent = '✓ 已掌握（点击取消）';
-        masterBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border bg-emerald-50 text-emerald-700 border-emerald-200 transition';
-      } else {
-        masterBtn.textContent = '标记为已掌握';
-        masterBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition';
-      }
-    }
-
-    function flipFlashcard() {
-      isCardFlipped = !isCardFlipped;
-      document.getElementById('flashcard-inner').classList.toggle('is-flipped', isCardFlipped);
-    }
-
-    function prevFlashcard() {
-      const list = getFilteredVocab();
-      if (!list.length) return;
-      isCardFlipped = false;
-      currentCardIdx = (currentCardIdx - 1 + list.length) % list.length;
-      renderVocabView();
-    }
-
-    function nextFlashcard() {
-      const list = getFilteredVocab();
-      if (!list.length) return;
-      isCardFlipped = false;
-      currentCardIdx = (currentCardIdx + 1) % list.length;
-      renderVocabView();
-    }
-
-    function toggleVocabMastered(id) {
-      const p = getCurrentProfile();
-      const idx = p.masteredVocabIds.indexOf(id);
-      if (idx === -1) {
-        p.masteredVocabIds.push(id);
-        p.weakWordIds = p.weakWordIds.filter(w => w !== id);
-        showToast('已标记为已掌握');
-      } else {
-        p.masteredVocabIds.splice(idx, 1);
-        showToast('已移回待复习');
-      }
-      saveAllProfiles();
-      updateHeaderProfileBadge();
-      if (!document.getElementById('view-textbook').classList.contains('hidden')) renderTextbookView();
-      if (!document.getElementById('view-vocab').classList.contains('hidden')) renderVocabView();
-      if (!document.getElementById('view-coach').classList.contains('hidden')) renderCoachView();
-    }
-
-    function toggleCurrentMastered() {
-      const list = getFilteredVocab();
-      if (!list.length) return;
-      toggleVocabMastered(list[currentCardIdx].id);
-    }
-
-    function speakCurrentFlashcard() {
-      const list = getFilteredVocab();
-      if (list[currentCardIdx]) speakFrench(list[currentCardIdx].word);
-    }
-
-    function speakFlashcardExample() {
-      const list = getFilteredVocab();
-      if (list[currentCardIdx]) speakFrench(list[currentCardIdx].exampleFr);
-    }
-
-    // ==================== 9. AI 私教、每日新课与因材施教 (#coach) ====================
-    function getCurriculumForDay(day) {
-      const p = getCurrentProfile();
-      if (p.aiPackByDay && p.aiPackByDay[day]) {
-        return p.aiPackByDay[day];
-      }
-      const preset = DAILY_CURRICULUM_PACKS[(day - 1) % DAILY_CURRICULUM_PACKS.length];
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (parsed && parsed.profiles && parsed.currentProfile) return parsed;
+      } catch (e) {}
       return {
-        ...preset,
-        title: `Day ${day} · ${preset.title.replace(/^Day \d+\s*·\s*/, '')}`,
-        isAI: false
+        currentProfile: "默认学习者",
+        sync: {
+          databaseUrl: "",
+          syncCode: "",
+          autoSync: true,
+          lastSyncText: ""
+        },
+        profiles: {
+          "默认学习者": makeProfile("默认学习者")
+        }
       };
     }
 
-    function buildLocalCoachDiagnosis() {
-      const p = getCurrentProfile();
-      const statsArr = Object.values(p.questionStats || {});
-      const totalAttempts = statsArr.reduce((acc, s) => acc + (s.attempts || 0), 0);
-      const totalWrong = statsArr.reduce((acc, s) => acc + (s.wrong || 0), 0);
-      const accuracy = totalAttempts > 0 ? Math.round(((totalAttempts - totalWrong) / totalAttempts) * 100) : 0;
-      const weakWords = p.weakWordIds.map(id => VOCAB_BANK.find(v => v.id === id)).filter(Boolean);
-
-      let summaryHtml = `<p><strong>学员档案：</strong>${p.avatar} ${p.name}（当前处于第 <strong>${p.studyDay}</strong> 天学习进度）。</p>`;
-      if (totalAttempts === 0) {
-        summaryHtml += `<p>你刚刚开启本档案的学习之旅。建议先在<strong>图解词书 Day 2</strong>完成 16 个足球与竞赛词条的看图自测，再做一组自适应练习，AI 私教将根据你的答题表现生成精准诊断。</p>`;
-      } else {
-        summaryHtml += `<p>累计作答 <strong>${totalAttempts}</strong> 次，综合正确率 <strong>${accuracy}%</strong>，已掌握 <strong>${p.masteredVocabIds.length}/${VOCAB_BANK.length}</strong> 个词汇。</p>`;
-        if (weakWords.length > 0) {
-          summaryHtml += `<p class="text-amber-800"><strong>薄弱点提示：</strong>你在与 <em>${weakWords.map(w => w.word).join('、')}</em> 相关的题目上出现过失误，系统已将其设为“自适应刷题”高权重目标。</p>`;
-        } else {
-          summaryHtml += `<p class="text-emerald-700"><strong>状态良好：</strong>目前没有积压的错题薄弱项，可以尝试解锁更高难度或点击“生成今日新对话”挑战新鲜语料。</p>`;
-        }
-      }
-
-      const planItems = [
-        {
-          title: `任务 1：朗读并自测《Day 2 休闲活动》${weakWords.length ? '重点词条' : '全部 16 词'}`,
-          desc: weakWords.length
-            ? `优先复习薄弱词：${weakWords.map(w => w.word).join(' / ')}`
-            : '开启“看图自测：遮盖中文”，点击插画数字 1–10 核对法语发音与词性。',
-          actionLabel: '去图解词书',
-          route: 'textbook'
-        },
-        {
-          title: '任务 2：完成 1 轮自适应专项练习',
-          desc: totalAttempts < 6
-            ? '建议完成至少 6 道题建立初始能力画像。'
-            : `当前准确率 ${accuracy}%，重点巩固易错语法与情景表达。`,
-          actionLabel: '开始刷题',
-          route: 'practice'
-        },
-        {
-          title: `任务 3：完成第 ${p.studyDay} 天情景对话与理解微测验`,
-          desc: '听法语对话朗读并回答下方微测验，积累地道表达。',
-          actionLabel: '听今日对话',
-          fn: 'speakDailyDialogue'
-        }
-      ];
-
-      return { summaryHtml, planItems, accuracy, totalAttempts, weakWords };
+    function saveLocalOnly() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderSyncBadge();
     }
 
-    function renderCoachView() {
-      const p = getCurrentProfile();
-      const diag = buildLocalCoachDiagnosis();
-      const dayPack = getCurriculumForDay(p.studyDay);
-
-      document.getElementById('coach-user-label').textContent = `${p.avatar} ${p.name}`;
-      document.getElementById('metric-days').textContent = `Day ${p.studyDay}`;
-      document.getElementById('metric-accuracy').textContent = diag.totalAttempts ? `${diag.accuracy}%` : '待测';
-      document.getElementById('metric-vocab').textContent = `${p.masteredVocabIds.length} / ${VOCAB_BANK.length}`;
-      document.getElementById('metric-weak').textContent = `${diag.weakWords.length} 项`;
-
-      const hasKey = Boolean(p.settings.aiApiKey && p.settings.aiApiKey.trim());
-      document.getElementById('coach-mode-badge').textContent = hasKey
-        ? `已连接 ${p.settings.aiProvider.toUpperCase()} 实时接口`
-        : '内置智能私教引擎（可在“设置”填入 AI 密钥启用实时生成）';
-
-      const summaryBody = document.getElementById('coach-summary-body');
-      if (dayPack.summaryHtml) {
-        summaryBody.innerHTML = dayPack.summaryHtml;
-        document.getElementById('coach-updated-time').textContent = dayPack.updatedAt ? `更新于 ${dayPack.updatedAt}` : '';
-      } else {
-        summaryBody.innerHTML = diag.summaryHtml;
-        document.getElementById('coach-updated-time').textContent = '实时本地诊断';
+    async function persistState(triggerCloud = true) {
+      me().updatedAt = Date.now();
+      saveLocalOnly();
+      if (triggerCloud && state.sync.autoSync && state.sync.databaseUrl && state.sync.syncCode) {
+        await pushToFirebase(true);
       }
+    }
 
-      const weakListEl = document.getElementById('coach-weak-list');
-      weakListEl.innerHTML = '';
-      if (!diag.weakWords.length) {
-        weakListEl.innerHTML = '<span class="text-xs text-slate-400">暂无薄弱词条，继续保持！</span>';
-      } else {
-        diag.weakWords.forEach(w => {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.onclick = () => speakFrench(w.word);
-          chip.className = 'px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold transition';
-          chip.textContent = `🔊 ${w.word}（${w.meaning}）`;
-          weakListEl.appendChild(chip);
+    function me() {
+      return state.profiles[state.currentProfile];
+    }
+
+    function allCourses() {
+      return [...DEFAULT_COURSES, ...(me().customCourses || [])];
+    }
+
+    function speak(text, customRate) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "fr-FR";
+      u.rate = customRate || Number(me().rate) || 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    function addHistory(action, moduleTab, targetId) {
+      const u = me();
+      u.history = u.history || [];
+      u.history.unshift({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        time: new Date().toLocaleString("zh-CN", { hour12: false }),
+        action,
+        moduleTab,
+        targetId
+      });
+      if (u.history.length > 60) u.history.length = 60;
+    }
+
+    function buildFirebaseEndpoint() {
+      const base = (state.sync.databaseUrl || "").trim().replace(/\/+$/, "");
+      const code = encodeURIComponent((state.sync.syncCode || "").trim());
+      if (!base || !code) return null;
+      return `${base}/french_study_profiles/${code}.json`;
+    }
+
+    function sanitizeForCloud(profile) {
+      const { aiKey, ...safe } = profile;
+      return safe;
+    }
+
+    async function pushToFirebase(silent = false) {
+      const url = buildFirebaseEndpoint();
+      const fb = document.getElementById("syncFeedback");
+      if (!url) {
+        if (!silent && fb) {
+          fb.style.display = "block";
+          fb.textContent = "请先填写完整的 Firebase Database URL 和同步档案码。";
+        }
+        return;
+      }
+      try {
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(sanitizeForCloud(me()))
         });
-      }
-
-      const planEl = document.getElementById('coach-plan-list');
-      planEl.innerHTML = '';
-      const itemsToRender = dayPack.planItems || diag.planItems;
-      itemsToRender.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3';
-        const btnHtml = item.route
-          ? `<button type="button" onclick="navigateTo('${item.route}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-bleuFrance-50 border border-slate-200 text-bleuFrance-800 text-xs font-semibold shrink-0">${item.actionLabel}</button>`
-          : `<button type="button" onclick="${item.fn}()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-bleuFrance-50 border border-slate-200 text-bleuFrance-800 text-xs font-semibold shrink-0">${item.actionLabel}</button>`;
-        row.innerHTML = `
-          <div class="space-y-0.5">
-            <div class="text-xs sm:text-sm font-bold text-slate-900">${item.title}</div>
-            <div class="text-xs text-slate-500">${item.desc}</div>
-          </div>
-          ${btnHtml}
-        `;
-        planEl.appendChild(row);
-      });
-
-      // 渲染每日新对话
-      document.getElementById('daily-lesson-title').textContent = dayPack.title;
-      const linesEl = document.getElementById('daily-dialogue-lines');
-      linesEl.innerHTML = '';
-      (dayPack.lines || []).forEach(line => {
-        const div = document.createElement('div');
-        div.className = 'p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/70 flex items-start justify-between gap-3';
-        div.innerHTML = `
-          <div class="space-y-1">
-            <div class="text-xs font-bold text-bleuFrance-800">${line.speaker}</div>
-            <div class="text-sm sm:text-base font-semibold text-slate-900">${line.fr}</div>
-            <div class="text-xs text-slate-500">${line.zh}</div>
-          </div>
-          <button type="button" onclick="speakFrench('${line.fr.replace(/'/g, "\\'")}')"
-            class="w-8 h-8 rounded-xl bg-white hover:bg-bleuFrance-100 border border-slate-200 text-bleuFrance-800 flex items-center justify-center text-xs shrink-0">
-            🔊
-          </button>
-        `;
-        linesEl.appendChild(div);
-      });
-
-      // 渲染每日对话理解微测验
-      document.getElementById('daily-quiz-question').textContent = dayPack.quizQuestion || '';
-      const qOptsEl = document.getElementById('daily-quiz-options');
-      const qResEl = document.getElementById('daily-quiz-result');
-      qOptsEl.innerHTML = '';
-      qResEl.classList.add('hidden');
-      (dayPack.quizOptions || []).forEach((opt, idx) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-bleuFrance-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 transition';
-        b.textContent = opt;
-        b.onclick = () => {
-          qResEl.classList.remove('hidden');
-          if (idx === dayPack.quizAnswer) {
-            qResEl.className = 'text-xs sm:text-sm font-semibold text-emerald-700 pt-1';
-            qResEl.textContent = '✓ 回答正确！' + (dayPack.quizExplain || '');
-          } else {
-            qResEl.className = 'text-xs sm:text-sm font-semibold text-rose-700 pt-1';
-            qResEl.textContent = '✕ 再试一次。' + (dayPack.quizExplain || '');
-          }
-        };
-        qOptsEl.appendChild(b);
-      });
-    }
-
-    function speakDailyDialogue() {
-      const p = getCurrentProfile();
-      const pack = getCurriculumForDay(p.studyDay);
-      const full = (pack.lines || []).map(l => l.fr).join(' ... ');
-      if (full) speakFrench(full);
-    }
-
-    function advanceStudyDay() {
-      const p = getCurrentProfile();
-      p.studyDay += 1;
-      saveAllProfiles();
-      updateHeaderProfileBadge();
-      renderCoachView();
-      showToast(`已解锁第 ${p.studyDay} 天新课程！`);
-    }
-
-    async function generateDailyAIContent() {
-      const p = getCurrentProfile();
-      const btn = document.getElementById('btn-generate-ai-pack');
-      const diag = buildLocalCoachDiagnosis();
-      const weakNames = diag.weakWords.map(w => w.word).join(', ') || 'none';
-
-      if (!p.settings.aiApiKey || !p.settings.aiApiKey.trim()) {
-        // 未配置 API Key 时，使用增强版本地因材施教模板生成新的一天内容
-        const nextIdx = p.studyDay;
-        const basePreset = DAILY_CURRICULUM_PACKS[nextIdx % DAILY_CURRICULUM_PACKS.length];
-        p.aiPackByDay[p.studyDay] = {
-          title: `Day ${p.studyDay} · 私教定制对话（薄弱强化：${diag.weakWords[0]?.word || '日常交际'}）`,
-          lines: basePreset.lines,
-          quizQuestion: basePreset.quizQuestion,
-          quizOptions: basePreset.quizOptions,
-          quizAnswer: basePreset.quizAnswer,
-          quizExplain: basePreset.quizExplain,
-          summaryHtml: diag.summaryHtml + `<p class="text-bleuFrance-800"><strong>私教定制建议：</strong>今日重点围绕 <em>${weakNames}</em> 展开情景对话与跟读。</p>`,
-          planItems: diag.planItems,
-          updatedAt: new Date().toLocaleTimeString(),
-          isAI: false
-        };
-        saveAllProfiles();
-        renderCoachView();
-        showToast('已生成今日私教定制内容（如需大模型实时创作，可在“设置”填入 API Key）');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = '⏳ AI 正在生成中...';
-
-      const prompt = `你是一位专业的法语 DELF A2 私教。请根据学习者 "${p.name}"（学习第 ${p.studyDay} 天，答题正确率 ${diag.accuracy}%，已掌握 ${p.masteredVocabIds.length} 词，薄弱词条：${weakNames}）生成今天的法语新对话、理解微测验以及个性化学习总结与任务。
-请严格输出合法 JSON（不要包含 markdown 代码块标记），结构如下：
-{
-  "title": "标题（含 Day ${p.studyDay}）",
-  "lines": [
-    {"speaker": "角色A", "fr": "法语台词", "zh": "中文翻译"}
-  ],
-  "quizQuestion": "理解测验问题",
-  "quizOptions": ["选项1", "选项2", "选项3", "选项4"],
-  "quizAnswer": 0,
-  "quizExplain": "解析",
-  "summaryText": "一段针对该学员当前进度、正确率和薄弱项的中文私教总结",
-  "planTitles": ["因材施教任务1", "因材施教任务2"]
-}`;
-
-      try {
-        let rawText = '';
-        if (p.settings.aiProvider === 'gemini') {
-          const base = (p.settings.aiBaseUrl || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
-          const url = `${base}/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(p.settings.aiApiKey.trim())}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: 'application/json' }
-            })
-          });
-          const data = await res.json();
-          rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        } else {
-          const base = (p.settings.aiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '');
-          const url = `${base}/chat/completions`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${p.settings.aiApiKey.trim()}`
-            },
-            body: JSON.stringify({
-              model: 'gpt-4o-mini',
-              messages: [{ role: 'user', content: prompt }],
-              response_format: { type: 'json_object' }
-            })
-          });
-          const data = await res.json();
-          rawText = data?.choices?.[0]?.message?.content || '';
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.sync.lastSyncText = `已同步 ${new Date().toLocaleTimeString("zh-CN", { hour12: false })}`;
+        saveLocalOnly();
+        if (!silent && fb) {
+          fb.style.display = "block";
+          fb.textContent = `✓ 云端推送成功（${state.sync.lastSyncText}）。`;
         }
-
-        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-        const parsed = JSON.parse(cleaned);
-
-        const customPlan = (parsed.planTitles || []).map((t, i) => ({
-          title: t,
-          desc: '由 AI 私教根据你的当前掌握度与薄弱项定制',
-          actionLabel: i === 0 ? '去刷题' : '去闪卡',
-          route: i === 0 ? 'practice' : 'vocab'
-        }));
-
-        p.aiPackByDay[p.studyDay] = {
-          title: parsed.title || `Day ${p.studyDay} · AI 实时法语对话`,
-          lines: Array.isArray(parsed.lines) ? parsed.lines : [],
-          quizQuestion: parsed.quizQuestion || '',
-          quizOptions: Array.isArray(parsed.quizOptions) ? parsed.quizOptions : [],
-          quizAnswer: Number.isInteger(parsed.quizAnswer) ? parsed.quizAnswer : 0,
-          quizExplain: parsed.quizExplain || '',
-          summaryHtml: `<p><strong>AI 私教点评：</strong>${parsed.summaryText || ''}</p>`,
-          planItems: customPlan.length ? customPlan : diag.planItems,
-          updatedAt: new Date().toLocaleTimeString(),
-          isAI: true
-        };
-        saveAllProfiles();
-        renderCoachView();
-        showToast('✓ 已通过 AI 生成今日新对话与私教点评');
       } catch (err) {
-        console.error(err);
-        showToast('AI 请求未成功，请检查 API Key 或网络后重试');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span>✨</span><span>生成今日新对话 &amp; 私教点评</span>';
-      }
-    }
-
-    // ==================== 10. 设置与多用户档案管理 (#settings & Modal) ====================
-    function renderSettingsView() {
-      const p = getCurrentProfile();
-
-      // 语速按钮状态
-      [0.7, 1.0, 1.2].forEach(r => {
-        const btn = document.getElementById('rate-' + r);
-        if (Math.abs((p.settings.speechRate || 1.0) - r) < 0.05) {
-          btn.className = 'rate-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-bleuFrance-800 text-white shadow-2xs transition';
-        } else {
-          btn.className = 'rate-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        if (!silent && fb) {
+          fb.style.display = "block";
+          fb.textContent = `云端推送失败：${err.message}。请检查 Database URL 与 Firebase 规则。`;
         }
-      });
-
-      // 沉浸模式开关
-      const toggleBtn = document.getElementById('toggle-immersive');
-      const knob = document.getElementById('toggle-immersive-knob');
-      if (p.settings.immersiveMode) {
-        toggleBtn.classList.remove('bg-slate-300');
-        toggleBtn.classList.add('bg-bleuFrance-800');
-        knob.classList.remove('translate-x-0');
-        knob.classList.add('translate-x-5');
-      } else {
-        toggleBtn.classList.add('bg-slate-300');
-        toggleBtn.classList.remove('bg-bleuFrance-800');
-        knob.classList.add('translate-x-0');
-        knob.classList.remove('translate-x-5');
       }
-
-      // AI 表单回填
-      document.getElementById('ai-provider').value = p.settings.aiProvider || 'gemini';
-      document.getElementById('ai-base-url').value = p.settings.aiBaseUrl || '';
-      document.getElementById('ai-api-key').value = p.settings.aiApiKey || '';
-
-      // 渲染多用户档案列表
-      const listEl = document.getElementById('settings-profiles-list');
-      listEl.innerHTML = '';
-      Object.values(profilesMap).forEach(prof => {
-        const isCurrent = prof.id === activeProfileId;
-        const card = document.createElement('div');
-        card.className = `p-4 rounded-2xl border transition flex flex-col justify-between gap-3 ${
-          isCurrent ? 'border-bleuFrance-600 bg-blue-50/50' : 'border-slate-200 bg-slate-50/60'
-        }`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-2xl">${prof.avatar}</span>
-              <div class="truncate">
-                <div class="font-bold text-sm text-slate-900 truncate">${prof.name}</div>
-                <div class="text-[11px] text-slate-500">第 ${prof.studyDay} 天 · 已掌握 ${prof.masteredVocabIds.length} 词</div>
-              </div>
-            </div>
-            ${isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-bleuFrance-800 text-white text-[10px] font-bold shrink-0">当前</span>' : ''}
-          </div>
-          <div class="flex items-center gap-2">
-            ${!isCurrent ? `<button type="button" onclick="switchProfile('${prof.id}')" class="px-3 py-1 rounded-xl bg-white hover:bg-bleuFrance-50 border border-slate-200 text-bleuFrance-800 text-xs font-semibold">切换到此档案</button>` : ''}
-            <button type="button" onclick="openProfileModal('share')" class="px-3 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium">分享邀请</button>
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
     }
 
-    function setSpeechRate(rate) {
-      const p = getCurrentProfile();
-      p.settings.speechRate = rate;
-      saveAllProfiles();
-      renderSettingsView();
-      speakFrench('Bonjour, on pratique le français aujourd’hui.');
-      showToast(`法语朗读语速已设为 ${rate.toFixed(1)}x`);
-    }
-
-    function toggleImmersiveMode() {
-      const p = getCurrentProfile();
-      p.settings.immersiveMode = !p.settings.immersiveMode;
-      saveAllProfiles();
-      renderSettingsView();
-      showToast(p.settings.immersiveMode ? '已开启刷题沉浸模式（隐藏中文提示）' : '已关闭沉浸模式');
-    }
-
-    function updateAISettingsFromForm() {
-      const p = getCurrentProfile();
-      p.settings.aiProvider = document.getElementById('ai-provider').value;
-      p.settings.aiBaseUrl = document.getElementById('ai-base-url').value.trim();
-      p.settings.aiApiKey = document.getElementById('ai-api-key').value.trim();
-      saveAllProfiles();
-    }
-
-    function toggleApiKeyVisibility() {
-      const input = document.getElementById('ai-api-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function testAIConnection() {
-      updateAISettingsFromForm();
-      const p = getCurrentProfile();
-      if (!p.settings.aiApiKey) {
-        showToast('已保存设置（当前未填写 API Key，将使用内置私教引擎）');
+    async function pullAndMergeFromFirebase() {
+      const url = buildFirebaseEndpoint();
+      const fb = document.getElementById("syncFeedback");
+      if (!url) {
+        alert("请先在「设置与同步」中填写 Firebase Database URL 和同步档案码。");
         return;
       }
-      showToast(`已保存 ${p.settings.aiProvider.toUpperCase()} 密钥，可在“AI 私教与每日新课”中点击生成`);
-    }
-
-    function resetCurrentProfileProgress() {
-      const p = getCurrentProfile();
-      p.studyDay = 1;
-      p.masteredVocabIds = [];
-      p.weakWordIds = [];
-      p.questionStats = {};
-      p.aiPackByDay = {};
-      saveAllProfiles();
-      updateHeaderProfileBadge();
-      renderSettingsView();
-      startNewSession();
-      showToast(`已重置 ${p.name} 的学习进度`);
-    }
-
-    // ==================== 多用户弹窗与分享链接逻辑 ====================
-    function openProfileModal(mode) {
-      const modal = document.getElementById('profile-modal');
-      const tabSwitch = document.getElementById('modal-tab-switch');
-      const tabShare = document.getElementById('modal-tab-share');
-      const title = document.getElementById('profile-modal-title');
-
-      modal.classList.remove('hidden');
-      if (mode === 'share') {
-        title.textContent = '🔗 分享给朋友 / 家人（独立进度）';
-        tabSwitch.classList.add('hidden');
-        tabShare.classList.remove('hidden');
-        refreshInviteLink();
-      } else {
-        title.textContent = '👥 切换或新建学员档案';
-        tabSwitch.classList.remove('hidden');
-        tabShare.classList.add('hidden');
-        renderModalProfileList();
-      }
-    }
-
-    function closeProfileModal() {
-      document.getElementById('profile-modal').classList.add('hidden');
-    }
-
-    function renderModalProfileList() {
-      const container = document.getElementById('modal-profile-list');
-      container.innerHTML = '';
-      Object.values(profilesMap).forEach(prof => {
-        const isCurrent = prof.id === activeProfileId;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => {
-          switchProfile(prof.id);
-          closeProfileModal();
-        };
-        btn.className = `w-full p-3 rounded-2xl border text-left flex items-center justify-between transition ${
-          isCurrent ? 'border-bleuFrance-600 bg-blue-50/70' : 'border-slate-200 hover:bg-slate-50'
-        }`;
-        btn.innerHTML = `
-          <div class="flex items-center gap-2.5">
-            <span class="text-xl">${prof.avatar}</span>
-            <div>
-              <div class="text-sm font-bold text-slate-900">${prof.name}</div>
-              <div class="text-[11px] text-slate-500">第 ${prof.studyDay} 天 · 已掌握 ${prof.masteredVocabIds.length} 词</div>
-            </div>
-          </div>
-          <span class="text-xs font-semibold ${isCurrent ? 'text-bleuFrance-800' : 'text-slate-400'}">${isCurrent ? '使用中' : '切换 →'}</span>
-        `;
-        container.appendChild(btn);
-      });
-    }
-
-    function switchProfile(profileId) {
-      if (!profilesMap[profileId]) return;
-      activeProfileId = profileId;
-      saveAllProfiles();
-      updateHeaderProfileBadge();
-      startNewSession();
-      const currentRoute = (window.location.hash.split('?')[0] || '').replace('#', '') || 'textbook';
-      renderRoute(currentRoute);
-      showToast(`已切换到学员：${profilesMap[profileId].name}`);
-    }
-
-    function createNewProfile() {
-      const avatar = document.getElementById('new-profile-avatar').value;
-      const nameInput = document.getElementById('new-profile-name');
-      const name = nameInput.value.trim();
-      if (!name) {
-        showToast('请先输入新学员的昵称');
-        return;
-      }
-      const newId = 'profile_' + Date.now().toString(36);
-      profilesMap[newId] = createDefaultProfileData(newId, name, avatar);
-      activeProfileId = newId;
-      nameInput.value = '';
-      saveAllProfiles();
-      closeProfileModal();
-      updateHeaderProfileBadge();
-      startNewSession();
-      renderRoute('textbook');
-      showToast(`已创建并切换到新档案：${avatar} ${name}`);
-    }
-
-    function refreshInviteLink() {
-      const inviteName = (document.getElementById('share-invite-name').value || '好友').trim();
-      const inviteCode = 'friend_' + Math.random().toString(36).slice(2, 8);
-      const baseOrigin = window.location.origin && window.location.origin !== 'null'
-        ? window.location.origin + window.location.pathname
-        : 'https://<你的用户名>.github.io/french-a2/index.html';
-      const url = `${baseOrigin}#textbook?inviteProfile=${encodeURIComponent(inviteCode)}&inviteName=${encodeURIComponent(inviteName)}`;
-      document.getElementById('share-invite-url').value = url;
-    }
-
-    function copyInviteLink() {
-      const input = document.getElementById('share-invite-url');
-      input.select();
-      input.setSelectionRange(0, 99999);
       try {
-        document.execCommand('copy');
-        showToast('✓ 邀请链接已复制，可直接发给朋友或家人');
-      } catch (e) {
-        showToast('请手动长按复制邀请链接');
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const remote = await res.json();
+        if (!remote) {
+          if (fb) {
+            fb.style.display = "block";
+            fb.textContent = "云端该同步档案码下暂无记录，可先在当前设备点击“保存同步配置并推送”。";
+          }
+          return;
+        }
+        const local = me();
+        const merged = {
+          ...local,
+          level: remote.level || local.level,
+          answered: Math.max(local.answered || 0, remote.answered || 0),
+          correct: Math.max(local.correct || 0, remote.correct || 0),
+          speakingCount: Math.max(local.speakingCount || 0, remote.speakingCount || 0),
+          mastered: Array.from(new Set([...(local.mastered || []), ...(remote.mastered || [])])),
+          completedCourses: Array.from(new Set([...(local.completedCourses || []), ...(remote.completedCourses || [])])),
+          weak: { ...(local.weak || {}), ...(remote.weak || {}) },
+          todayNews: (remote.updatedAt || 0) > (local.updatedAt || 0) && remote.todayNews ? remote.todayNews : local.todayNews,
+          updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0)
+        };
+
+        const courseMap = new Map();
+        [...(local.customCourses || []), ...(remote.customCourses || [])].forEach(c => {
+          if (c && c.id) courseMap.set(c.id, c);
+        });
+        merged.customCourses = Array.from(courseMap.values());
+
+        const histMap = new Map();
+        [...(local.history || []), ...(remote.history || [])].forEach(h => {
+          if (h && h.id) histMap.set(h.id, h);
+        });
+        merged.history = Array.from(histMap.values()).slice(0, 60);
+
+        state.profiles[state.currentProfile] = merged;
+        state.sync.lastSyncText = `已合并 ${new Date().toLocaleTimeString("zh-CN", { hour12: false })}`;
+        saveLocalOnly();
+        renderAll();
+        if (fb) {
+          fb.style.display = "block";
+          fb.textContent = `✓ 已成功拉取并合并云端进度（${state.sync.lastSyncText}）。`;
+        }
+      } catch (err) {
+        if (fb) {
+          fb.style.display = "block";
+          fb.textContent = `拉取云端进度失败：${err.message}`;
+        }
       }
     }
 
-    // ==================== 11. 初始化 ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadAllProfiles();
-      updateHeaderProfileBadge();
-      startNewSession();
-      renderTextbookView();
-      renderVocabView();
-      renderCoachView();
-      renderSettingsView();
+    function renderSyncBadge() {
+      const badge = document.getElementById("headerSyncStatus");
+      if (state.sync.databaseUrl && state.sync.syncCode) {
+        badge.className = "sync-pill ok";
+        badge.textContent = state.sync.lastSyncText ? `☁️ ${state.sync.lastSyncText}` : `☁️ 已配置 (${state.sync.syncCode})`;
+      } else {
+        badge.className = "sync-pill";
+        badge.textContent = "本地存储模式";
+      }
+    }
 
-      const initialBase = (window.location.hash.split('?')[0] || '').replace('#', '') || 'textbook';
-      renderRoute(initialBase);
+    function renderProfiles() {
+      const sel = document.getElementById("userSelect");
+      sel.innerHTML = "";
+      Object.keys(state.profiles).forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        if (name === state.currentProfile) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderHome() {
+      const u = me();
+      document.getElementById("homeUserName").textContent = u.name;
+      document.getElementById("levelSelect").value = u.level || "L1";
+      document.getElementById("roadmapLevelBadge").textContent = u.level || "L1";
+      document.getElementById("statMastered").textContent = (u.mastered || []).length;
+      document.getElementById("statSpeaking").textContent = u.speakingCount || 0;
+      const acc = u.answered ? Math.round((u.correct / u.answered) * 100) : 0;
+      document.getElementById("statAccuracy").textContent = `${acc}%`;
+      document.getElementById("statCompletedCourses").textContent = (u.completedCourses || []).length;
+
+      const roadmaps = {
+        L1: [
+          { step: "第 1 步 · 认词与音标", desc: "先看「选课与场景」里的 Day 2 词书或咖啡馆点餐，听发音并遮盖中文自测。", jump: "courses" },
+          { step: "第 2 步 · 语境认生词", desc: "到「语境生词」在例句里识别目标词，把模糊词标为“不认识”反复强化。", jump: "vocab" },
+          { step: "第 3 步 · 逐词跟读", desc: "去「口语听力」点单个法语词听音，再跟读短句。", jump: "speaking" }
+        ],
+        L2: [
+          { step: "第 1 步 · 实战场景模拟", desc: "重点练习「看医生」等生活模拟课与对话跟读。", jump: "courses" },
+          { step: "第 2 步 · 语法规则与辨析", desc: "在「核心语法」掌握冠词缩合、身体疼痛表达与最近将来时。", jump: "grammar" },
+          { step: "第 3 步 · 回炉复习历史", desc: "到「学习历史」查看完成记录，一键重学薄弱课程。", jump: "history" }
+        ],
+        L3: [
+          { step: "第 1 步 · 每日时事精读", desc: "在「每日时事」阅读法语短讯并积累时事短语。", jump: "news" },
+          { step: "第 2 步 · 定制新场景", desc: "在「选课与场景」输入自定义话题，生成专属模拟课。", jump: "courses" },
+          { step: "第 3 步 · 盲听与跟读流利度", desc: "在「口语听力」挑战长句跟读与词级听辨。", jump: "speaking" }
+        ]
+      };
+
+      const box = document.getElementById("roadmapSteps");
+      box.innerHTML = "";
+      (roadmaps[u.level] || roadmaps.L1).forEach(item => {
+        const div = document.createElement("div");
+        div.className = "roadmap-step";
+        div.innerHTML = `
+          <div style="font-weight:700;margin-bottom:4px;">${item.step}</div>
+          <div class="muted">${item.desc}</div>
+          <div class="row"><button class="secondary small" type="button">前往练习</button></div>
+        `;
+        div.querySelector("button").onclick = () => switchTab(item.jump);
+        box.appendChild(div);
+      });
+    }
+
+    function renderDiagram(type) {
+      if (type === "doctor") {
+        return `
+          <svg viewBox="0 0 640 150" width="100%" style="max-height:150px;">
+            <rect x="10" y="12" width="190" height="126" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="105" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">1. le rendez-vous</text>
+            <text x="105" y="74" text-anchor="middle" font-size="13" fill="#334155">预约挂号与前台登记</text>
+            <text x="105" y="102" text-anchor="middle" font-size="12" fill="#64748b">carte d'assurance maladie</text>
+
+            <rect x="225" y="12" width="190" height="126" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+            <text x="320" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">2. le médecin</text>
+            <text x="320" y="74" text-anchor="middle" font-size="13" fill="#334155">说明症状与问诊检查</text>
+            <text x="320" y="102" text-anchor="middle" font-size="12" fill="#64748b">avoir mal à / la fièvre</text>
+
+            <rect x="440" y="12" width="190" height="126" rx="12" fill="#fefce8" stroke="#fde047"/>
+            <text x="535" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#a16207">3. l'ordonnance</text>
+            <text x="535" y="74" text-anchor="middle" font-size="13" fill="#334155">拿处方去 la pharmacie</text>
+            <text x="535" y="102" text-anchor="middle" font-size="12" fill="#64748b">médicament &amp; se reposer</text>
+          </svg>
+        `;
+      }
+      if (type === "cafe") {
+        return `
+          <svg viewBox="0 0 640 130" width="100%" style="max-height:130px;">
+            <rect x="20" y="14" width="600" height="102" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+            <text x="320" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#c2410c">Au café · 咖啡馆互动场景</text>
+            <text x="320" y="76" text-anchor="middle" font-size="13" fill="#431407">Je voudrais un café crème et un croissant → L'addition, s'il vous plaît.</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 640 130" width="100%" style="max-height:130px;">
+          <rect x="20" y="14" width="600" height="102" rx="12" fill="#eef2ff" stroke="#a5b4fc"/>
+          <text x="320" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#3730a3">Day 2 · Terrain de football（足球与竞赛场景）</text>
+          <text x="320" y="76" text-anchor="middle" font-size="13" fill="#1e293b">le gardien de but · les buts · l'équipe · le coéquipier · marquer un point</text>
+        </svg>
+      `;
+    }
+
+    function renderCourses() {
+      const list = allCourses();
+      if (!list.some(c => c.id === selectedCourseId)) {
+        selectedCourseId = list[0].id;
+      }
+      const catalog = document.getElementById("courseCatalog");
+      catalog.innerHTML = "";
+      const doneSet = new Set(me().completedCourses || []);
+
+      list.forEach(c => {
+        const card = document.createElement("div");
+        card.className = `course-card ${c.id === selectedCourseId ? "selected" : ""}`;
+        card.innerHTML = `
+          <div>
+            <div class="row" style="justify-content:space-between;margin-top:0;">
+              <span class="badge">${c.level || "场景"}</span>
+              <span class="muted">${doneSet.has(c.id) ? "✓ 已完成" : "未完成"}</span>
+            </div>
+            <div style="font-weight:700;font-size:15px;margin-top:6px;">${c.title}</div>
+            <div class="muted" style="margin-top:4px;">${c.desc}</div>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <button class="small" type="button">${c.id === selectedCourseId ? "正在学习" : "打开课程"}</button>
+          </div>
+        `;
+        card.querySelector("button").onclick = () => {
+          selectedCourseId = c.id;
+          renderCourses();
+        };
+        catalog.appendChild(card);
+      });
+
+      const cur = list.find(c => c.id === selectedCourseId) || list[0];
+      document.getElementById("activeCourseTitle").textContent = cur.title;
+      document.getElementById("activeCourseDesc").textContent = cur.desc;
+      document.getElementById("sceneDiagramBox").innerHTML = renderDiagram(cur.diagram);
+
+      const grid = document.getElementById("courseWordsGrid");
+      grid.className = courseHideZh ? "grid-words hide-zh" : "grid-words";
+      grid.innerHTML = "";
+      (cur.words || []).forEach(w => {
+        const item = document.createElement("div");
+        item.className = "word-item";
+        item.innerHTML = `
+          <div class="fr">${w.fr}</div>
+          <div class="ipa">${w.ipa || ""}</div>
+          <div class="zh">${w.zh}</div>
+          <div class="row"><button class="secondary small" type="button">🔊 朗读</button></div>
+        `;
+        item.querySelector("button").onclick = () => speak(w.fr);
+        grid.appendChild(item);
+      });
+
+      const dlg = document.getElementById("courseDialogueBox");
+      dlg.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">💬 情景对话跟读</div>`;
+      (cur.dialogue || []).forEach(line => {
+        const row = document.createElement("div");
+        row.className = "msg";
+        row.innerHTML = `
+          <div><strong>${line.speaker}：</strong><span style="color:var(--primary);font-weight:600;">${line.fr}</span></div>
+          <div class="muted" style="margin-top:3px;">${line.zh}</div>
+          <div class="row"><button class="secondary small" type="button">🔊 听这句</button></div>
+        `;
+        row.querySelector("button").onclick = () => speak(line.fr);
+        dlg.appendChild(row);
+      });
+    }
+
+    function renderSpeaking() {
+      const line = SPEAKING_LINES[speakingIdx % SPEAKING_LINES.length];
+      const box = document.getElementById("speakingTokens");
+      box.innerHTML = "";
+      line.fr.split(/\s+/).forEach(word => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "token-btn";
+        btn.textContent = word;
+        btn.onclick = () => {
+          speak(word);
+          const fb = document.getElementById("speakingFeedback");
+          fb.style.display = "block";
+          fb.textContent = `点读词：“${word}”（整句译文：${line.zh}）`;
+        };
+        box.appendChild(btn);
+      });
+      document.getElementById("speakingZh").textContent = `译文：${line.zh}`;
+    }
+
+    function buildVocabCard() {
+      const u = me();
+      const pool = [];
+      allCourses().forEach(c => (c.words || []).forEach(w => pool.push(w)));
+      const weakKeys = Object.keys(u.weak || {});
+      const candidates = weakKeys.length > 0 && Math.random() < 0.65
+        ? pool.filter(w => weakKeys.includes(w.fr))
+        : pool;
+      currentVocabCard = (candidates[Math.floor(Math.random() * candidates.length)]) || pool[0];
+
+      document.getElementById("vocabContextFr").textContent = currentVocabCard.exFr || `On dit : ${currentVocabCard.fr}.`;
+      document.getElementById("vocabContextZh").textContent = currentVocabCard.exZh || `释义：${currentVocabCard.zh}`;
+      document.getElementById("vocabTargetFr").textContent = currentVocabCard.fr;
+      document.getElementById("vocabTargetIpa").textContent = currentVocabCard.ipa || "";
+      const ans = document.getElementById("vocabAnswerArea");
+      ans.style.display = "none";
+      ans.textContent = `中文释义：${currentVocabCard.zh}`;
+    }
+
+    function renderGrammar() {
+      const tabs = document.getElementById("grammarTabs");
+      tabs.innerHTML = "";
+      GRAMMAR_MODULES.forEach(g => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `small ${g.id === activeGrammarId ? "" : "secondary"}`;
+        btn.textContent = g.title.split("（")[0];
+        btn.onclick = () => {
+          activeGrammarId = g.id;
+          renderGrammar();
+        };
+        tabs.appendChild(btn);
+      });
+
+      const mod = GRAMMAR_MODULES.find(g => g.id === activeGrammarId) || GRAMMAR_MODULES[0];
+      document.getElementById("grammarRuleBox").innerHTML = `<strong>${mod.title}</strong>
+${mod.rule}`;
+
+      const qBox = document.getElementById("grammarQuizBox");
+      qBox.innerHTML = `<div style="font-weight:600;">${mod.q}</div><div id="grammarFb" class="msg" style="display:none;"></div>`;
+      mod.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = optText;
+        btn.onclick = () => {
+          const u = me();
+          u.answered = (u.answered || 0) + 1;
+          const ok = idx === mod.ans;
+          if (ok) {
+            u.correct = (u.correct || 0) + 1;
+            btn.classList.add("right");
+          } else {
+            btn.classList.add("wrong");
+          }
+          const fb = document.getElementById("grammarFb");
+          fb.style.display = "block";
+          fb.textContent = `${ok ? "✓ 回答正确！" : "✗ 选错了。"} ${mod.explain}`;
+          addHistory(`完成语法练习：${mod.title.split("（")[0]}`, "grammar", mod.id);
+          persistState(true);
+          renderHome();
+          renderHistory();
+        };
+        qBox.appendChild(btn);
+      });
+    }
+
+    function renderNews() {
+      const u = me();
+      document.getElementById("newsSourceBadge").textContent = u.aiKey
+        ? "已配置 AI 接口 · 可随时生成最新法语时事短课"
+        : "当前使用内置时事示范 · 在「设置与同步」填入 AI Key 可实时生成";
+      document.getElementById("newsContentBox").textContent = u.todayNews || DEFAULT_NEWS_TEXT;
+    }
+
+    function renderHistory() {
+      const u = me();
+      const box = document.getElementById("historyListBox");
+      const list = u.history || [];
+      if (!list.length) {
+        box.innerHTML = `<div class="muted">还没有学习历史记录，去完成一节课程、跟读或语法练习吧。</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      list.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:600;">${item.action}</div>
+            <div class="muted">${item.time}</div>
+          </div>
+          <button class="secondary small" type="button">🔄 重新复习</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          if (item.moduleTab === "courses" && item.targetId) {
+            selectedCourseId = item.targetId;
+          }
+          switchTab(item.moduleTab || "courses");
+        };
+        box.appendChild(row);
+      });
+    }
+
+    function renderSettings() {
+      const u = me();
+      document.getElementById("firebaseUrlInput").value = state.sync.databaseUrl || "";
+      document.getElementById("syncCodeInput").value = state.sync.syncCode || "";
+      document.getElementById("autoSyncCheckbox").checked = state.sync.autoSync !== false;
+      document.getElementById("aiProviderSelect").value = u.aiProvider || "gemini";
+      document.getElementById("speechRateSelect").value = String(u.rate || 1.0);
+      document.getElementById("aiKeyInput").value = u.aiKey || "";
+      document.getElementById("aiFeedback").textContent = u.aiKey
+        ? "当前设备已保存本地 AI Key（不会上传至 Firebase）。"
+        : "当前未填入 AI Key（仍可正常使用内置课程、跟读、语法与云端进度同步）。";
+    }
+
+    function renderAll() {
+      renderSyncBadge();
+      renderProfiles();
+      renderHome();
+      renderCourses();
+      renderSpeaking();
+      buildVocabCard();
+      renderGrammar();
+      renderNews();
+      renderHistory();
+      renderSettings();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll("#navBar button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === tabName));
+      if (tabName === "courses") renderCourses();
+      if (tabName === "history") renderHistory();
+      if (tabName === "settings") renderSettings();
+    }
+
+    async function callAI(prompt) {
+      const u = me();
+      if (!u.aiKey) return null;
+      if (u.aiProvider === "openai") {
+        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${u.aiKey}`
+          },
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [{ role: "user", content: prompt }]
+          })
+        });
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || null;
+      } else {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(u.aiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || null;
+      }
+    }
+
+    document.querySelectorAll("#navBar button").forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
     });
+    document.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.jump);
+    });
+
+    document.getElementById("goRecommendedBtn").onclick = () => {
+      const lvl = me().level;
+      if (lvl === "L2") switchTab("courses");
+      else if (lvl === "L3") switchTab("news");
+      else switchTab("courses");
+    };
+
+    document.getElementById("levelSelect").onchange = async (e) => {
+      me().level = e.target.value;
+      renderHome();
+      await persistState(true);
+    };
+
+    document.getElementById("addUserBtn").onclick = async () => {
+      const name = prompt("请输入新的学习者名称：");
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!state.profiles[clean]) {
+        state.profiles[clean] = makeProfile(clean);
+      }
+      state.currentProfile = clean;
+      await persistState(false);
+      renderAll();
+    };
+
+    document.getElementById("userSelect").onchange = (e) => {
+      state.currentProfile = e.target.value;
+      saveLocalOnly();
+      renderAll();
+    };
+
+    document.getElementById("pullSyncTopBtn").onclick = pullAndMergeFromFirebase;
+    document.getElementById("pullSyncBtn").onclick = pullAndMergeFromFirebase;
+
+    document.getElementById("saveSyncBtn").onclick = async () => {
+      state.sync.databaseUrl = document.getElementById("firebaseUrlInput").value.trim();
+      state.sync.syncCode = document.getElementById("syncCodeInput").value.trim();
+      state.sync.autoSync = document.getElementById("autoSyncCheckbox").checked;
+      saveLocalOnly();
+      await pushToFirebase(false);
+    };
+
+    document.getElementById("saveAiBtn").onclick = () => {
+      const u = me();
+      u.aiProvider = document.getElementById("aiProviderSelect").value;
+      u.rate = Number(document.getElementById("speechRateSelect").value) || 1.0;
+      u.aiKey = document.getElementById("aiKeyInput").value.trim();
+      saveLocalOnly();
+      renderSettings();
+      renderNews();
+    };
+
+    document.getElementById("toggleCourseZhBtn").onclick = (e) => {
+      courseHideZh = !courseHideZh;
+      e.target.textContent = `遮盖中文：${courseHideZh ? "开" : "关"}`;
+      renderCourses();
+    };
+
+    document.getElementById("completeCourseBtn").onclick = async () => {
+      const cur = allCourses().find(c => c.id === selectedCourseId);
+      if (!cur) return;
+      const u = me();
+      u.completedCourses = Array.from(new Set([...(u.completedCourses || []), cur.id]));
+      addHistory(`完成课程：${cur.title}`, "courses", cur.id);
+      await persistState(true);
+      renderHome();
+      renderCourses();
+      renderHistory();
+      alert(`已记录完成「${cur.title}」，并加入学习历史。`);
+    };
+
+    document.getElementById("genSceneBtn").onclick = async () => {
+      const topic = document.getElementById("customSceneInput").value.trim();
+      if (!topic) return;
+      const statusEl = document.getElementById("genSceneStatus");
+      statusEl.textContent = `正在生成「${topic}」模拟课...`;
+
+      const aiText = await callAI(
+        `请为法语学习者生成“${topic}”场景模拟课。严格输出JSON，格式为：{"title":"...","desc":"...","words":[{"fr":"...","ipa":"...","zh":"...","exFr":"...","exZh":"..."}],"dialogue":[{"speaker":"...","fr":"...","zh":"..."}]}`
+      );
+
+      let newCourse = null;
+      if (aiText) {
+        try {
+          const jsonMatch = aiText.match(/\{[\s\S]*\}/);
+          if (jsonMatch) {
+            const obj = JSON.parse(jsonMatch[0]);
+            newCourse = {
+              id: `custom_${Date.now()}`,
+              level: "L2",
+              title: obj.title || `🎯 模拟课 · ${topic}`,
+              desc: obj.desc || `针对“${topic}”生成的法语实用词汇与对话。`,
+              diagram: "doctor",
+              words: Array.isArray(obj.words) && obj.words.length ? obj.words : DOCTOR_WORDS.slice(0, 4),
+              dialogue: Array.isArray(obj.dialogue) && obj.dialogue.length ? obj.dialogue : [
+                { speaker: "对方", fr: "Bonjour, comment puis-je vous aider ?", zh: "您好，请问有什么可以帮您？" },
+                { speaker: "你", fr: `Je viens pour : ${topic}.`, zh: `我是来办理：${topic}。` }
+              ]
+            };
+          }
+        } catch (e) {}
+      }
+
+      if (!newCourse) {
+        newCourse = {
+          id: `custom_${Date.now()}`,
+          level: "L2",
+          title: `🎯 模拟课 · ${topic}`,
+          desc: `离线模板生成的“${topic}”练习课（配置 AI Key 可生成更贴合该场景的词句）。`,
+          diagram: "cafe",
+          words: [
+            { fr: "avoir besoin de", ipa: "[a.vwaʁ bə.zwɛ̃ də]", zh: "需要", exFr: "J'ai besoin d'aide ici.", exZh: "我在这里需要帮助。" },
+            { fr: "pouvoir", ipa: "[pu.vwaʁ]", zh: "可以、能够", exFr: "Pouvez-vous m'expliquer cela ?", exZh: "您能给我解释一下这个吗？" },
+            { fr: "le renseignement", ipa: "[lə ʁɑ̃.sɛ.ɲə.mɑ̃]", zh: "咨询、信息", exFr: "Je cherche un renseignement.", exZh: "我想咨询一下情况。" },
+            { fr: "merci beaucoup", ipa: "[mɛʁ.si bo.ku]", zh: "非常感谢", exFr: "Merci beaucoup pour votre aide.", exZh: "非常感谢您的帮助。" }
+          ],
+          dialogue: [
+            { speaker: "工作人员", fr: "Bonjour, que puis-je faire pour vous ?", zh: "您好，我能为您做什么？" },
+            { speaker: "你", fr: "Bonjour, je voudrais des renseignements sur ce sujet.", zh: "您好，我想了解这方面的情况。" }
+          ]
+        };
+      }
+
+      me().customCourses = me().customCourses || [];
+      me().customCourses.unshift(newCourse);
+      selectedCourseId = newCourse.id;
+      addHistory(`生成并打开新场景课：${newCourse.title}`, "courses", newCourse.id);
+      await persistState(true);
+      statusEl.textContent = `✓ 已生成「${newCourse.title}」`;
+      renderCourses();
+      renderHistory();
+    };
+
+    document.getElementById("nextSpeakingBtn").onclick = () => {
+      speakingIdx += 1;
+      document.getElementById("speakingFeedback").style.display = "none";
+      renderSpeaking();
+    };
+    document.getElementById("playNormalBtn").onclick = () => speak(SPEAKING_LINES[speakingIdx % SPEAKING_LINES.length].fr, 1.0);
+    document.getElementById("playSlowBtn").onclick = () => speak(SPEAKING_LINES[speakingIdx % SPEAKING_LINES.length].fr, 0.75);
+    document.getElementById("recordShadowBtn").onclick = async () => {
+      const fb = document.getElementById("speakingFeedback");
+      fb.style.display = "block";
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        fb.textContent = "当前浏览器不支持麦克风录音，请直接听原句并大声跟读。";
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const rec = new MediaRecorder(stream);
+        const chunks = [];
+        rec.ondataavailable = e => chunks.push(e.data);
+        rec.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(chunks, { type: "audio/webm" });
+          const audioUrl = URL.createObjectURL(blob);
+          fb.innerHTML = `<div>跟读录音已录制完成，点击回放对比：</div><audio controls src="${audioUrl}" style="margin-top:6px;width:100%;"></audio>`;
+        };
+        rec.start();
+        fb.textContent = "🎙️ 正在录音跟读（3秒后自动停止），请跟读当前法语句子...";
+        setTimeout(() => rec.stop(), 3000);
+      } catch (err) {
+        fb.textContent = `无法启动麦克风：${err.message}`;
+      }
+    };
+    document.getElementById("markSpokenBtn").onclick = async () => {
+      const line = SPEAKING_LINES[speakingIdx % SPEAKING_LINES.length];
+      me().speakingCount = (me().speakingCount || 0) + 1;
+      addHistory(`口语跟读：${line.fr}`, "speaking", null);
+      await persistState(true);
+      renderHome();
+      renderHistory();
+      const fb = document.getElementById("speakingFeedback");
+      fb.style.display = "block";
+      fb.textContent = `✓ 已记录本次跟读（累计 ${me().speakingCount} 次）。`;
+    };
+
+    document.getElementById("nextVocabBtn").onclick = buildVocabCard;
+    document.getElementById("revealVocabBtn").onclick = () => {
+      document.getElementById("vocabAnswerArea").style.display = "block";
+      if (currentVocabCard) speak(currentVocabCard.fr);
+    };
+
+    async function handleVocabRating(level) {
+      if (!currentVocabCard) return;
+      const u = me();
+      const key = currentVocabCard.fr;
+      u.mastered = u.mastered || [];
+      u.weak = u.weak || {};
+      if (level === "easy") {
+        if (!u.mastered.includes(key)) u.mastered.push(key);
+        delete u.weak[key];
+      } else {
+        u.mastered = u.mastered.filter(x => x !== key);
+        u.weak[key] = (u.weak[key] || 0) + 1;
+      }
+      addHistory(`语境认词 [${key}] → ${level === "easy" ? "已熟练" : level === "fuzzy" ? "有点模糊" : "不认识"}`, "vocab", null);
+      await persistState(true);
+      renderHome();
+      renderHistory();
+      buildVocabCard();
+    }
+
+    document.getElementById("rateHardBtn").onclick = () => handleVocabRating("hard");
+    document.getElementById("rateFuzzyBtn").onclick = () => handleVocabRating("fuzzy");
+    document.getElementById("rateEasyBtn").onclick = () => handleVocabRating("easy");
+
+    document.getElementById("readNewsBtn").onclick = () => {
+      speak((me().todayNews || DEFAULT_NEWS_TEXT).split("
+")[1] || DEFAULT_NEWS_TEXT);
+    };
+    document.getElementById("refreshNewsBtn").onclick = async () => {
+      const box = document.getElementById("newsContentBox");
+      box.textContent = "正在生成今日法语时事短课...";
+      const aiText = await callAI("请写一条今天适合法语学习者（A2-B1）的法语时事短讯（2句法语），附上中文译文和2个重点时事短语。");
+      me().todayNews = aiText ||
+`【今日法语时事短课 · Actualité】
+短篇精读：Les villes européennes développent les pistes cyclables pour réduire la pollution et faciliter les déplacements quotidiens.
+中文译文：欧洲各城市正在发展自行车道，以减少污染并方便日常出行。
+
+核心时事短语：
+1. les pistes cyclables（自行车道）
+2. les déplacements quotidiens（日常出行）`;
+      addHistory("更新了今日法语时事短课", "news", null);
+      await persistState(true);
+      renderNews();
+      renderHistory();
+    };
+
+    document.getElementById("clearHistoryBtn").onclick = async () => {
+      if (!confirm("确定要清空当前学习档案的历史记录吗？")) return;
+      me().history = [];
+      await persistState(true);
+      renderHistory();
+    };
+
+    renderAll();
   </script>
 </body>
 </html>
