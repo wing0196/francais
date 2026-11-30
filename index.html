@@ -1,594 +1,568 @@
-<!-- ... existing code ... -->
-        <button id="nav-vocab" type="button" onclick="navigateTo('vocab')"
-          class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shrink-0">
-          <span>🗂️</span>
-          <span>词汇闪卡</span>
-        </button>
-        <button id="nav-news" type="button" onclick="navigateTo('news')"
-          class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shrink-0">
-          <span>📰</span>
-          <span>时事新闻学法语</span>
-        </button>
-        <button id="nav-coach" type="button" onclick="navigateTo('coach')"
-          class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shrink-0">
-          <span>🧠</span>
-          <span>AI 私教与每日新课</span>
-        </button>
-<!-- ... existing code ... -->
-        <div id="flashcard-empty-text" class="text-sm text-slate-600">当前筛选下没有词卡。</div>
-        <button type="button" onclick="setVocabFilter('all')"
-          class="px-4 py-2 rounded-xl bg-bleuFrance-800 text-white text-xs sm:text-sm font-semibold">
-          查看全部词卡
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 3.5 时事新闻学法语 (#news) ==================== -->
-    <section id="view-news" class="hidden space-y-6">
-      <!-- 新闻学习头部控制栏 -->
-      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="inline-flex flex-wrap items-center gap-2 text-xs font-semibold text-bleuFrance-800 bg-bleuFrance-50 px-2.5 py-1 rounded-lg border border-blue-100">
-              <span>📰 Actualités &amp; FLE</span>
-              <span>·</span>
-              <span>实时 RSS 抓取 + 逐句精读 + 核心词汇提取</span>
-            </div>
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900">时事新闻学法语：边看法媒热点边练听读与词汇</h1>
-            <p class="text-xs sm:text-sm text-slate-500">
-              支持抓取 RFI / franceinfo 等 RSS 快讯（网络受限或离线时自动切换内置法语新闻快报），点击任意句子听发音、展开翻译/语法解析或提取生词。
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <select id="news-rss-source" onchange="fetchLiveFrenchNews(true)"
-              class="bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-bleuFrance-600">
-              <option value="rfi_fr">RFI 法语要闻 RSS</option>
-              <option value="rfi_world">RFI 国际新闻 RSS</option>
-              <option value="franceinfo">franceinfo 快讯 RSS</option>
-              <option value="preset">内置 DELF A2/B1 新闻精读库</option>
-            </select>
-            <button id="btn-refresh-news" type="button" onclick="fetchLiveFrenchNews(true)"
-              class="px-3.5 py-2 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
-              <span>🔄</span>
-              <span>抓取最新新闻</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 精选法语新闻学习网站与方法卡片 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
-          <a href="https://francaisfacile.rfi.fr/" target="_blank" rel="noopener noreferrer"
-            class="p-3.5 rounded-2xl bg-slate-50 hover:bg-bleuFrance-50/70 border border-slate-200/80 hover:border-blue-200 transition block space-y-1">
-            <div class="flex items-center justify-between text-xs font-bold text-bleuFrance-800">
-              <span>RFI Français Facile</span>
-              <span>↗</span>
-            </div>
-            <p class="text-[11px] text-slate-600 leading-relaxed">
-              《慢速法语新闻》每日更新，附完整逐字稿与 A2–B1 听力练习，适合精听跟读。
-            </p>
-          </a>
-          <a href="https://apprendre.tv5monde.com/fr/exercices/regards-sur-lactualite" target="_blank" rel="noopener noreferrer"
-            class="p-3.5 rounded-2xl bg-slate-50 hover:bg-bleuFrance-50/70 border border-slate-200/80 hover:border-blue-200 transition block space-y-1">
-            <div class="flex items-center justify-between text-xs font-bold text-bleuFrance-800">
-              <span>TV5MONDE Actualité</span>
-              <span>↗</span>
-            </div>
-            <p class="text-[11px] text-slate-600 leading-relaxed">
-              按 A2 / B1 / B2 分级的法语电视新闻短片与互动题库，兼顾时事背景与语法点。
-            </p>
-          </a>
-          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-            <div class="text-xs font-bold text-slate-900">🎧 三遍精听法</div>
-            <p class="text-[11px] text-slate-600 leading-relaxed">
-              第 1 遍盲听抓大意；第 2 遍对照法语逐句跟读；第 3 遍打开中文释义与语法注解复盘。
-            </p>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-            <div class="text-xs font-bold text-slate-900">🧩 语境词块积累</div>
-            <p class="text-[11px] text-slate-600 leading-relaxed">
-              新闻中高频出现的动词搭配、时态切换与连接词，一键加入当前学员闪卡库循环巩固。
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 新闻列表 + 精读工作台 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- 左侧：新闻条目列表 -->
-        <div class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm sm:text-base font-bold text-slate-900">🗞️ 新闻快讯列表</h2>
-            <span id="news-status-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">
-              准备就绪
-            </span>
-          </div>
-          <div id="news-feed-list" class="space-y-2.5 max-h-[620px] overflow-y-auto pr-1">
-            <!-- 动态渲染新闻卡片 -->
-          </div>
-        </div>
-
-        <!-- 右侧：逐句精读、词汇提取与 AI 深度解析 -->
-        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-xs space-y-5">
-          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2 flex-wrap text-xs">
-                <span id="news-detail-source" class="px-2.5 py-0.5 rounded-lg bg-bleuFrance-50 text-bleuFrance-800 font-semibold">
-                  来源
-                </span>
-                <span id="news-detail-date" class="text-slate-400"></span>
-              </div>
-              <h2 id="news-detail-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button type="button" onclick="speakSelectedNewsArticle()"
-                class="px-3 py-1.5 rounded-xl bg-bleuFrance-800 hover:bg-bleuFrance-700 text-white text-xs font-semibold transition">
-                🔊 朗读全文
-              </button>
-              <button id="btn-toggle-news-trans" type="button" onclick="toggleNewsTranslationMode()"
-                class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-                🌐 切换中文翻译
-              </button>
-            </div>
-          </div>
-
-          <!-- 逐句精读列表 -->
-          <div id="news-sentences-container" class="space-y-3">
-            <!-- 动态渲染法语句子 -->
-          </div>
-
-          <!-- 新闻核心词汇提取与一键入闪卡 -->
-          <div class="pt-4 border-t border-slate-100 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-slate-900">📌 本篇核心词汇提取</h3>
-              <span class="text-[11px] text-slate-400">点击“存入闪卡”可加入当前学员词汇库</span>
-            </div>
-            <div id="news-vocab-chips" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <!-- 动态渲染新闻词条 -->
-            </div>
-          </div>
-
-          <!-- AI 新闻语法与时事精讲 -->
-          <div class="pt-4 border-t border-slate-100 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-slate-900">🧠 AI 新闻语法与要点精讲</h3>
-              <button id="btn-ai-explain-news" type="button" onclick="explainCurrentNewsWithAI()"
-                class="px-3.5 py-1.5 rounded-xl bg-bleuFrance-50 hover:bg-bleuFrance-100 text-bleuFrance-800 border border-blue-200 text-xs font-semibold transition">
-                ✨ 生成本篇语法与背景解析
-              </button>
-            </div>
-            <div id="news-ai-explanation"
-              class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
-              点击上方“生成本篇语法与背景解析”，即可查看该新闻中的高频时态、句型结构与法语表达要点（支持已配置的 Gemini / OpenAI 密钥或内置智能解析）。
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
-            <span id="news-detail-note"></span>
-            <a id="news-detail-link" href="#" target="_blank" rel="noopener noreferrer"
-              class="text-bleuFrance-700 hover:underline font-semibold">
-              打开原始新闻链接 ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. AI 私教、每日新课与因材施教 (#coach) ==================== -->
-<!-- ... existing code ... -->
-      // 渲染多用户档案列表
-      const listEl = document.getElementById('settings-profiles-list');
-      listEl.innerHTML = '';
-      Object.values(profilesMap).forEach(prof => {
-        const isCurrent = prof.id === activeProfileId;
-        const card = document.createElement('div');
-        card.className = `p-4 rounded-2xl border transition flex flex-col justify-between gap-3 ${
-          isCurrent ? 'border-bleuFrance-600 bg-blue-50/50' : 'border-slate-200 bg-slate-50/60'
-        }`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-2xl">${prof.avatar}</span>
-              <div class="truncate">
-                <div class="font-bold text-sm text-slate-900 truncate">${prof.name}</div>
-                <div class="text-[11px] text-slate-500">第 ${prof.studyDay} 天 · 已掌握 ${prof.masteredVocabIds.length} 词</div>
-              </div>
-            </div>
-            ${isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-bleuFrance-800 text-white text-[10px] font-bold shrink-0">当前</span>' : ''}
-          </div>
-          <div class="flex items-center gap-2">
-            ${!isCurrent ? `<button type="button" onclick="switchProfile('${prof.id}')" class="px-3 py-1 rounded-xl bg-white hover:bg-bleuFrance-50 border border-slate-200 text-bleuFrance-800 text-xs font-semibold">切换到此档案</button>` : ''}
-            <button type="button" onclick="openProfileModal('share')" class="px-3 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium">分享邀请</button>
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>法语学习工作台 · 稳定版</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5c687a;
+      --primary: #2563eb;
+      --primary-soft: #e8f0fe;
+      --ok: #15803d;
+      --warn: #b45309;
+      --border: #e2e8f0;
+      --radius: 12px;
     }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    select, input, button, textarea {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      background: #fff;
+      color: var(--text);
+    }
+    button {
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    button.secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    button.small {
+      padding: 5px 9px;
+      font-size: 13px;
+    }
+    nav {
+      max-width: 960px;
+      margin: 8px auto 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    nav button {
+      white-space: nowrap;
+      background: var(--bg);
+      color: var(--muted);
+      border-color: transparent;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+    nav button.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    main {
+      max-width: 960px;
+      margin: 16px auto 40px;
+      padding: 0 14px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .word-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafcff;
+    }
+    .fr { font-weight: 700; font-size: 16px; color: var(--primary); }
+    .ipa { font-size: 13px; color: var(--muted); }
+    .zh { margin-top: 4px; font-size: 14px; }
+    .hidden-zh .zh { visibility: hidden; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .option-btn.right { border-color: var(--ok); background: #f0fdf4; }
+    .option-btn.wrong { border-color: #dc2626; background: #fef2f2; }
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">🇫🇷 法语学习工作台</div>
+      <div class="user-bar">
+        <select id="userSelect" aria-label="切换学习者"></select>
+        <button class="secondary small" id="addUserBtn">+ 新建档案</button>
+      </div>
+    </div>
+    <nav id="navBar">
+      <button data-tab="textbook" class="active">Day 2 词书</button>
+      <button data-tab="practice">自适应刷题</button>
+      <button data-tab="news">每日法语短讯</button>
+      <button data-tab="coach">AI 私教与进度</button>
+      <button data-tab="settings">设置</button>
+    </nav>
+  </header>
 
-    // ==================== 9.5 时事新闻学法语 (#news) 逻辑 ====================
-    const RSS_SOURCE_CONFIG = {
-      rfi_fr: {
-        label: 'RFI 法语要闻',
-        rssUrl: 'https://www.rfi.fr/fr/france/rss'
-      },
-      rfi_world: {
-        label: 'RFI 国际新闻',
-        rssUrl: 'https://www.rfi.fr/general/rss'
-      },
-      franceinfo: {
-        label: 'franceinfo 快讯',
-        rssUrl: 'https://www.francetvinfo.fr/titres.rss'
-      }
-    };
+  <main>
+    <section id="textbook" class="panel active">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-top:0;">
+          <div>
+            <h2 style="margin:0;font-size:18px;">Day 2 休闲活动 · 足球与竞赛（第 27 页核心词）</h2>
+            <div class="ipa">点击“朗读”听法语发音；开启“遮盖中文”可自测。</div>
+          </div>
+          <button class="secondary small" id="toggleZhBtn">遮盖中文：关</button>
+        </div>
+        <div class="grid" id="wordGrid" style="margin-top:14px;"></div>
+      </div>
+    </section>
 
-    const PRESET_FRENCH_NEWS = [
-      {
-        id: 'news_preset_1',
-        source: 'RFI Français Facile（精选）',
-        date: '时事精读 · A2–B1',
-        title: 'Les transports verts séduisent de plus en plus de villes européennes',
-        url: 'https://francaisfacile.rfi.fr/',
-        sentences: [
-          {
-            fr: 'De nombreuses villes en Europe développent les pistes cyclables et les transports en commun électriques.',
-            zh: '欧洲许多城市正在大力发展自行车道和电动公共交通。',
-            grammarNote: '« développer + 名词 » 表示“发展/推进”；« de plus en plus de + 名词 » 表示“越来越多的……”。'
-          },
-          {
-            fr: 'L’objectif est de réduire la pollution en ville et de faciliter les déplacements quotidiens des habitants.',
-            zh: '其目标是减少城市污染，并方便居民的日常出行。',
-            grammarNote: '« L’objectif est de + 动词原形 » 是新闻报道中表达“目的是……”的高频句式。'
-          },
-          {
-            fr: 'Selon les municipalités, les usagers apprécient la rapidité et le coût modéré de ces solutions.',
-            zh: '据各市政部门称，使用者对这些方案的速度和适中的费用表示认可。',
-            grammarNote: '« Selon + 机构/人物 » 表示“据……所说”；« le coût » 为阳性名词，意为“费用/成本”。'
-          }
-        ],
-        vocab: [
-          { id: 'nw_piste', word: 'une piste cyclable', meaning: '自行车道', exampleFr: 'La piste cyclable longe le fleuve.' },
-          { id: 'nw_reduire', word: 'réduire', meaning: '减少、降低', exampleFr: 'Il faut réduire la consommation d’énergie.' },
-          { id: 'nw_deplacement', word: 'un déplacement', meaning: '出行、移动', exampleFr: 'Les déplacements urbains changent vite.' },
-          { id: 'nw_usager', word: 'un usager', meaning: '使用者、乘客', exampleFr: 'Les usagers demandent plus de trains.' }
-        ],
-        aiSummary: '<strong>时态与句式亮点：</strong>全文以现在时（Présent de l’indicatif）陈述客观事实与趋势，使用 <em>de plus en plus de</em> 表达渐进变化，用 <em>Selon...</em> 引出权威来源，非常适合 DELF A2/B1 书面与口头表达借鉴。'
-      },
-      {
-        id: 'news_preset_2',
-        source: 'TV5MONDE Actualité（精选）',
-        date: '文化与体育 · A2',
-        title: 'Les clubs sportifs locaux ouvrent leurs portes aux jeunes débutants',
-        url: 'https://apprendre.tv5monde.com/fr/exercices/regards-sur-lactualite',
-        sentences: [
-          {
-            fr: 'À la rentrée sportive, plusieurs clubs proposent des séances gratuites pour découvrir le football ou l’athlétisme.',
-            zh: '在运动季开学之际，多家俱乐部推出免费体验课，让青少年了解足球或田径。',
-            grammarNote: '« proposer + 名词 » 表示“提供/推出”；注意与《Day 2 休闲活动》中的 le football 联动记忆。'
-          },
-          {
-            fr: 'Les entraîneurs insistent sur le plaisir de jouer en équipe plutôt que sur la compétition.',
-            zh: '教练们强调团队踢球的乐趣，而不是单纯追求竞赛成绩。',
-            grammarNote: '« insister sur + 名词 » 表示“强调/坚持某事”；« plutôt que » 表示“而不是”。'
-          }
-        ],
-        vocab: [
-          { id: 'nw_seance', word: 'une séance', meaning: '一场/节（训练课、放映场）', exampleFr: 'La séance d’entraînement commence à 18 h.' },
-          { id: 'nw_entraineur', word: 'un entraîneur', meaning: '教练', exampleFr: 'L’entraîneur encourage toute l’équipe.' },
-          { id: 'nw_plutot_que', word: 'plutôt que', meaning: '而不是', exampleFr: 'Je préfère marcher plutôt que prendre la voiture.' }
-        ],
-        aiSummary: '<strong>词汇与场景关联：</strong>本篇自然串联了 Day 2 词书中的 <em>football</em>、<em>équipe</em>、<em>compétition</em>，并补充了 <em>entraîneur</em>（教练）与 <em>plutôt que</em>（而不是）这一对比连词。'
-      }
+    <section id="practice" class="panel">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px;">错题优先自适应练习</h2>
+        <div id="quizQuestion" style="font-weight:600;font-size:16px;"></div>
+        <div id="quizOptions"></div>
+        <div id="quizFeedback" class="msg" style="display:none;"></div>
+        <div class="row">
+          <button id="nextQuizBtn" class="secondary small">下一题</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="panel">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-top:0;">
+          <h2 style="margin:0;font-size:18px;">每日法语短讯（内置 + AI 实时生成）</h2>
+          <button class="small" id="genNewsBtn">AI 生成今日短讯</button>
+        </div>
+        <div id="newsBox" class="msg"></div>
+      </div>
+    </section>
+
+    <section id="coach" class="panel">
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:18px;">学习进度与私教总结</h2>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-num" id="statAnswered">0</div>
+            <div class="ipa">累计答题</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statAccuracy">0%</div>
+            <div class="ipa">正确率</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statWeak">0</div>
+            <div class="ipa">待强化词汇</div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="small" id="coachSummaryBtn">生成学习总结与今日任务</button>
+          <button class="secondary small" id="copyShareBtn">复制好友分享提示</button>
+        </div>
+        <div id="coachOutput" class="msg">点击上方按钮，查看当前学习档案的进度诊断与学习建议。</div>
+      </div>
+    </section>
+
+    <section id="settings" class="panel">
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:18px;">AI 接口与语速设置</h2>
+        <div class="row">
+          <label>接口类型：
+            <select id="apiProvider">
+              <option value="gemini">Gemini</option>
+              <option value="openai">OpenAI 兼容接口</option>
+            </select>
+          </label>
+          <label>朗读语速：
+            <select id="speechRate">
+              <option value="0.8">0.8x 慢速</option>
+              <option value="1.0" selected>1.0x 标准</option>
+              <option value="1.15">1.15x 较快</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <input id="apiKeyInput" type="password" placeholder="输入 API Key（可留空使用内置离线内容）" style="flex:1;min-width:220px;" />
+          <button class="small" id="saveSettingsBtn">保存设置</button>
+        </div>
+        <div id="settingsStatus" class="ipa" style="margin-top:8px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const WORDS = [
+      { fr: "le football", ipa: "[lə futbol]", zh: "足球运动" },
+      { fr: "le gardien de but", ipa: "[lə ɡaʁ.djɛ̃ də byt]", zh: "守门员" },
+      { fr: "les buts", ipa: "[le byt]", zh: "球门" },
+      { fr: "marquer un point", ipa: "[maʁ.ke œ̃ pwɛ̃]", zh: "得分" },
+      { fr: "le joueur / la joueuse", ipa: "[lə ʒwaʁ / la ʒøz]", zh: "球员、选手" },
+      { fr: "le coup de pied", ipa: "[lə ku də pje]", zh: "踢" },
+      { fr: "la compétition", ipa: "[la kɔ̃.pe.ti.sjɔ̃]", zh: "竞赛" },
+      { fr: "l'équipe", ipa: "[le.kip]", zh: "团队、队伍" },
+      { fr: "le coéquipier", ipa: "[lə ko.e.ki.pje]", zh: "队友" },
+      { fr: "le numéro", ipa: "[lə ny.me.ʁo]", zh: "背号、数字" },
+      { fr: "le sport", ipa: "[lə spɔʁ]", zh: "运动" },
+      { fr: "lancer", ipa: "[lɑ̃.se]", zh: "投、扔" },
+      { fr: "la balle au prisonnier", ipa: "[la bal o pʁi.zɔ.nje]", zh: "躲避球运动" },
+      { fr: "le participant", ipa: "[lə paʁ.ti.si.pɑ̃]", zh: "参赛者" },
+      { fr: "les chaussettes", ipa: "[le ʃo.sɛt]", zh: "袜子" },
+      { fr: "le ballon de football", ipa: "[lə ba.lɔ̃ də futbol]", zh: "足球" }
     ];
 
-    let newsArticles = [...PRESET_FRENCH_NEWS];
-    let selectedNewsId = PRESET_FRENCH_NEWS[0].id;
-    let showNewsTranslation = true;
+    const DEFAULT_NEWS =
+`【法语短讯】Aujourd'hui, les clubs locaux organisent un tournoi de football pour les jeunes.
+译文：今天，当地俱乐部为青少年组织了一场足球锦标赛。
+重点词汇：le tournoi（锦标赛）、les jeunes（年轻人）。`;
 
-    function stripHtmlToText(htmlStr) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = htmlStr || '';
-      return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    const STORAGE_KEY = "fr_workbench_v1";
+    let state = loadState();
+    let hideZh = false;
+    let currentQuiz = null;
+
+    function defaultUser(name) {
+      return {
+        name,
+        answered: 0,
+        correct: 0,
+        wrongWords: {},
+        provider: "gemini",
+        apiKey: "",
+        rate: 1.0,
+        todayNews: DEFAULT_NEWS
+      };
     }
 
-    function splitFrenchIntoSentences(text) {
-      const clean = stripHtmlToText(text);
-      if (!clean) return [];
-      const parts = clean.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [clean];
-      return parts
-        .map(s => s.trim())
-        .filter(s => s.length > 2)
-        .slice(0, 5)
-        .map(fr => ({
-          fr,
-          zh: '（点击“切换中文翻译”或使用右侧“生成本篇语法与背景解析”查看释义）',
-          grammarNote: '点击右侧句末“🔊”可单句跟读法语新闻语调。'
-        }));
-    }
-
-    function extractAutoVocabFromText(text, articleId) {
-      const words = (stripHtmlToText(text).match(/[A-Za-zÀ-ÿœæ]{5,}/g) || []);
-      const unique = [];
-      for (const w of words) {
-        const lower = w.toLowerCase();
-        if (!unique.some(u => u.toLowerCase() === lower)) {
-          unique.push(w);
-        }
-        if (unique.length >= 4) break;
-      }
-      return unique.map((word, idx) => ({
-        id: `${articleId}_w_${idx}`,
-        word,
-        meaning: '新闻高频词（点击入闪卡后可在卡片背面补充/复习）',
-        exampleFr: word
-      }));
-    }
-
-    async function fetchLiveFrenchNews(notifyUser = false) {
-      const sourceKey = document.getElementById('news-rss-source').value;
-      const badge = document.getElementById('news-status-badge');
-      const btn = document.getElementById('btn-refresh-news');
-
-      if (sourceKey === 'preset') {
-        newsArticles = [...PRESET_FRENCH_NEWS];
-        selectedNewsId = newsArticles[0].id;
-        badge.textContent = '内置精选库';
-        renderNewsView();
-        if (notifyUser) showToast('已加载内置 DELF A2/B1 新闻精读库');
-        return;
-      }
-
-      const cfg = RSS_SOURCE_CONFIG[sourceKey] || RSS_SOURCE_CONFIG.rfi_fr;
-      btn.disabled = true;
-      badge.textContent = '正在抓取 RSS...';
-
+    function loadState() {
       try {
-        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(cfg.rssUrl)}`;
-        const res = await fetch(apiUrl);
-        if (!res.ok) throw new Error('RSS fetch failed');
-        const data = await res.json();
-        const items = Array.isArray(data.items) ? data.items.slice(0, 6) : [];
-        if (!items.length) throw new Error('Empty RSS items');
-
-        newsArticles = items.map((item, idx) => {
-          const id = `rss_${sourceKey}_${idx}`;
-          const bodyText = `${item.description || ''} ${item.content || ''}`;
-          const sentences = splitFrenchIntoSentences(bodyText);
-          const safeSentences = sentences.length
-            ? sentences
-            : [{ fr: item.title, zh: '新闻标题快讯', grammarNote: '点击“🔊”听法语新闻标题发音。' }];
-          return {
-            id,
-            source: cfg.label,
-            date: (item.pubDate || '').slice(0, 16) || '最新抓取',
-            title: stripHtmlToText(item.title),
-            url: item.link || cfg.rssUrl,
-            sentences: safeSentences,
-            vocab: extractAutoVocabFromText(`${item.title} ${bodyText}`, id),
-            aiSummary: null
-          };
-        });
-
-        selectedNewsId = newsArticles[0].id;
-        badge.textContent = `已更新 · ${cfg.label}`;
-        renderNewsView();
-        if (notifyUser) showToast(`✓ 已抓取 ${cfg.label} 最新 ${newsArticles.length} 条新闻`);
-      } catch (err) {
-        console.warn('RSS live fetch fallback to preset news:', err);
-        newsArticles = [...PRESET_FRENCH_NEWS];
-        selectedNewsId = newsArticles[0].id;
-        badge.textContent = '离线/备用精读库';
-        renderNewsView();
-        if (notifyUser) showToast('当前网络无法直连 RSS 源，已自动切换至内置法语新闻精读库');
-      } finally {
-        btn.disabled = false;
-      }
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && raw.users && raw.currentUser) return raw;
+      } catch (e) {}
+      return {
+        currentUser: "默认学习者",
+        users: { "默认学习者": defaultUser("默认学习者") }
+      };
     }
 
-    function renderNewsView() {
-      const listEl = document.getElementById('news-feed-list');
-      listEl.innerHTML = '';
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-      newsArticles.forEach(art => {
-        const isSel = art.id === selectedNewsId;
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.onclick = () => {
-          selectedNewsId = art.id;
-          renderNewsDetail();
-          renderNewsView();
+    function me() {
+      return state.users[state.currentUser];
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "fr-FR";
+      u.rate = Number(me().rate) || 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderUsers() {
+      const sel = document.getElementById("userSelect");
+      sel.innerHTML = "";
+      Object.keys(state.users).forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        if (name === state.currentUser) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderWords() {
+      const grid = document.getElementById("wordGrid");
+      grid.className = hideZh ? "grid hidden-zh" : "grid";
+      grid.innerHTML = "";
+      WORDS.forEach(w => {
+        const div = document.createElement("div");
+        div.className = "word-item";
+        div.innerHTML = `
+          <div class="fr">${w.fr}</div>
+          <div class="ipa">${w.ipa}</div>
+          <div class="zh">${w.zh}</div>
+          <div class="row"><button class="secondary small" type="button">🔊 朗读</button></div>
+        `;
+        div.querySelector("button").onclick = () => speak(w.fr);
+        grid.appendChild(div);
+      });
+    }
+
+    function buildQuiz() {
+      const u = me();
+      const weakList = Object.keys(u.wrongWords);
+      const targetPool = weakList.length > 0 && Math.random() < 0.6
+        ? WORDS.filter(w => weakList.includes(w.fr))
+        : WORDS;
+      const target = targetPool[Math.floor(Math.random() * targetPool.length)] || WORDS[0];
+      const choices = [target];
+      while (choices.length < 4) {
+        const cand = WORDS[Math.floor(Math.random() * WORDS.length)];
+        if (!choices.some(c => c.fr === cand.fr)) choices.push(cand);
+      }
+      choices.sort(() => Math.random() - 0.5);
+      currentQuiz = { target, choices };
+
+      document.getElementById("quizQuestion").textContent = `“${target.zh}” 对应的法语是？`;
+      const fb = document.getElementById("quizFeedback");
+      fb.style.display = "none";
+      const box = document.getElementById("quizOptions");
+      box.innerHTML = "";
+
+      choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${c.fr}  ${c.ipa}`;
+        btn.onclick = () => {
+          u.answered += 1;
+          const ok = c.fr === target.fr;
+          if (ok) {
+            u.correct += 1;
+            delete u.wrongWords[target.fr];
+            btn.classList.add("right");
+            fb.textContent = `回答正确！${target.fr} = ${target.zh}`;
+          } else {
+            u.wrongWords[target.fr] = (u.wrongWords[target.fr] || 0) + 1;
+            btn.classList.add("wrong");
+            fb.textContent = `再接再厉：正确选项是 ${target.fr}（${target.zh}），已加入错题优先库。`;
+          }
+          fb.style.display = "block";
+          speak(target.fr);
+          saveState();
+          renderStats();
         };
-        card.className = `w-full text-left p-3.5 rounded-2xl border transition space-y-1 ${
-          isSel
-            ? 'border-bleuFrance-600 bg-blue-50/70 ring-2 ring-blue-100'
-            : 'border-slate-200/80 bg-slate-50/60 hover:bg-white hover:border-slate-300'
-        }`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2 text-[11px]">
-            <span class="font-semibold text-bleuFrance-800">${art.source}</span>
-            <span class="text-slate-400">${art.date}</span>
-          </div>
-          <div class="text-xs sm:text-sm font-bold text-slate-900 line-clamp-2">${art.title}</div>
-        `;
-        listEl.appendChild(card);
+        box.appendChild(btn);
       });
-
-      renderNewsDetail();
     }
 
-    function renderNewsDetail() {
-      const art = newsArticles.find(a => a.id === selectedNewsId) || newsArticles[0];
-      if (!art) return;
-      const p = getCurrentProfile();
+    function renderStats() {
+      const u = me();
+      const acc = u.answered ? Math.round((u.correct / u.answered) * 100) : 0;
+      document.getElementById("statAnswered").textContent = u.answered;
+      document.getElementById("statAccuracy").textContent = `${acc}%`;
+      document.getElementById("statWeak").textContent = Object.keys(u.wrongWords).length;
+      document.getElementById("newsBox").textContent = u.todayNews || DEFAULT_NEWS;
+      document.getElementById("apiProvider").value = u.provider || "gemini";
+      document.getElementById("apiKeyInput").value = u.apiKey || "";
+      document.getElementById("speechRate").value = String(u.rate || 1.0);
+    }
 
-      document.getElementById('news-detail-source').textContent = art.source;
-      document.getElementById('news-detail-date').textContent = art.date;
-      document.getElementById('news-detail-title').textContent = art.title;
-      document.getElementById('news-detail-note').textContent = `共 ${art.sentences.length} 句精读 · 提取 ${art.vocab.length} 个词条`;
-      const linkEl = document.getElementById('news-detail-link');
-      linkEl.href = art.url || '#';
-
-      const transBtn = document.getElementById('btn-toggle-news-trans');
-      transBtn.textContent = showNewsTranslation ? '🌐 隐藏中文翻译' : '🌐 显示中文翻译';
-
-      const sContainer = document.getElementById('news-sentences-container');
-      sContainer.innerHTML = '';
-      art.sentences.forEach((s, idx) => {
-        const row = document.createElement('div');
-        row.className = 'p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/75 space-y-1.5';
-        row.innerHTML = `
-          <div class="flex items-start justify-between gap-3">
-            <div class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
-              <span class="text-xs font-mono text-bleuFrance-700 mr-1.5">[${idx + 1}]</span>${s.fr}
-            </div>
-            <button type="button" onclick="speakFrench('${s.fr.replace(/'/g, "\\'")}')"
-              class="w-8 h-8 rounded-xl bg-white hover:bg-bleuFrance-100 border border-slate-200 text-bleuFrance-800 flex items-center justify-center text-xs shrink-0">
-              🔊
-            </button>
-          </div>
-          ${showNewsTranslation ? `<div class="text-xs sm:text-sm text-slate-600 pl-5">${s.zh}</div>` : ''}
-          <div class="text-[11px] text-slate-400 pl-5">${s.grammarNote || ''}</div>
-        `;
-        sContainer.appendChild(row);
-      });
-
-      const chipsEl = document.getElementById('news-vocab-chips');
-      chipsEl.innerHTML = '';
-      art.vocab.forEach(v => {
-        const saved = p.masteredVocabIds.includes(v.id);
-        const box = document.createElement('div');
-        box.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2';
-        box.innerHTML = `
-          <div class="min-w-0">
-            <button type="button" onclick="speakFrench('${v.word.replace(/'/g, "\\'")}')"
-              class="text-xs sm:text-sm font-bold text-bleuFrance-800 hover:underline text-left">
-              🔊 ${v.word}
-            </button>
-            <div class="text-[11px] text-slate-500 truncate">${v.meaning}</div>
-          </div>
-          <button type="button" onclick="saveNewsVocabToProfile('${v.id}', '${v.word.replace(/'/g, "\\'")}', '${v.meaning.replace(/'/g, "\\'")}')"
-            class="px-2.5 py-1 rounded-xl text-[11px] font-semibold border shrink-0 transition ${
-              saved
-                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                : 'bg-white hover:bg-bleuFrance-50 text-slate-700 border-slate-200'
-            }">
-            ${saved ? '✓ 已记录' : '+ 存生词'}
-          </button>
-        `;
-        chipsEl.appendChild(box);
-      });
-
-      const aiBox = document.getElementById('news-ai-explanation');
-      if (art.aiSummary) {
-        aiBox.innerHTML = art.aiSummary;
+    async function callAI(prompt) {
+      const u = me();
+      if (!u.apiKey) return null;
+      if (u.provider === "openai") {
+        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${u.apiKey}`
+          },
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [{ role: "user", content: prompt }]
+          })
+        });
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || null;
       } else {
-        aiBox.innerHTML = '点击上方“生成本篇语法与背景解析”，即可查看该新闻中的高频时态、句型结构与法语表达要点（支持已配置的 Gemini / OpenAI 密钥或内置智能解析）。';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(u.apiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          })
+        });
+        const data = await res.json();
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || null;
       }
     }
 
-    function toggleNewsTranslationMode() {
-      showNewsTranslation = !showNewsTranslation;
-      renderNewsDetail();
-    }
-
-    function speakSelectedNewsArticle() {
-      const art = newsArticles.find(a => a.id === selectedNewsId) || newsArticles[0];
-      if (!art) return;
-      const text = `${art.title}. ${art.sentences.map(s => s.fr).join(' ')}`;
-      speakFrench(text);
-    }
-
-    function saveNewsVocabToProfile(id, word, meaning) {
-      const p = getCurrentProfile();
-      if (!p.masteredVocabIds.includes(id)) {
-        p.masteredVocabIds.push(id);
-      }
-      if (!p.weakWordIds.includes(id)) {
-        p.weakWordIds.push(id);
-      }
-      saveAllProfiles();
-      updateHeaderProfileBadge();
-      renderNewsDetail();
-      showToast(`已将“${word}（${meaning}）”加入当前学员学习记录`);
-    }
-
-    async function explainCurrentNewsWithAI() {
-      const art = newsArticles.find(a => a.id === selectedNewsId) || newsArticles[0];
-      if (!art) return;
-      const p = getCurrentProfile();
-      const btn = document.getElementById('btn-ai-explain-news');
-
-      if (!p.settings.aiApiKey || !p.settings.aiApiKey.trim()) {
-        art.aiSummary = `
-          <p><strong>新闻精读要点（内置智能解析）：</strong></p>
-          <p>1. <strong>标题结构</strong>：<em>${art.title}</em> 体现了法语新闻标题精炼、动词/名词化表达清晰的风格。</p>
-          <p>2. <strong>跟读建议</strong>：建议先逐句点击“🔊”模仿重音与连读（liaison），再合上中文提示复述每句核心信息。</p>
-          <p class="text-xs text-slate-500">提示：如需针对该篇新闻逐句生成定制语法与中文翻译，可在“设置”中填入 Gemini 或 OpenAI API Key 后再次点击本按钮。</p>
-        `;
-        renderNewsDetail();
-        showToast('已生成本篇内置新闻精读解析');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = '⏳ AI 正在解析...';
-
-      const prompt = `你是一位法语 DELF A2/B1 老师。请分析下面这篇法语新闻，输出简洁清晰的中文语法、句型和词汇学习要点（可用 HTML 标签 <p>、<strong>、<em> 排版，不要用 markdown 代码块）：
-标题：${art.title}
-内容：${art.sentences.map(s => s.fr).join(' ')}`;
-
-      try {
-        let rawText = '';
-        if (p.settings.aiProvider === 'gemini') {
-          const base = (p.settings.aiBaseUrl || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
-          const url = `${base}/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(p.settings.aiApiKey.trim())}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-          });
-          const data = await res.json();
-          rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        } else {
-          const base = (p.settings.aiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '');
-          const url = `${base}/chat/completions`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${p.settings.aiApiKey.trim()}`
-            },
-            body: JSON.stringify({
-              model: 'gpt-4o-mini',
-              messages: [{ role: 'user', content: prompt }]
-            })
-          });
-          const data = await res.json();
-          rawText = data?.choices?.[0]?.message?.content || '';
-        }
-
-        art.aiSummary = rawText.replace(/^```html\s*/i, '').replace(/```$/i, '').trim() || '<p>暂无解析内容</p>';
-        renderNewsDetail();
-        showToast('✓ 已生成 AI 新闻语法与要点精讲');
-      } catch (err) {
-        console.error(err);
-        showToast('AI 新闻解析请求失败，请检查密钥或网络');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '✨ 生成本篇语法与背景解析';
-      }
-    }
-
-    // ==================== 10. 设置与多用户档案管理 (#settings & Modal) ====================
-<!-- ... existing code ... -->
-      const initialBase = (window.location.hash.split('?')[0] || '').replace('#', '') || 'textbook';
-      renderRoute(initialBase);
-      if (initialBase === 'news') {
-        fetchLiveFrenchNews(false);
+    document.getElementById("genNewsBtn").onclick = async () => {
+      const box = document.getElementById("newsBox");
+      box.textContent = "正在生成今日法语短讯...";
+      const aiText = await callAI("请用简短的法语（A2水平）写一条今天的生活或体育短讯（2-3句话），附上中文翻译和2个重点词汇。");
+      if (aiText) {
+        me().todayNews = aiText;
       } else {
-        renderNewsView();
+        me().todayNews =
+`【今日离线短讯】L'équipe nationale s'entraîne chaque matin avant le match.
+译文：国家队每天早上在比赛前训练。
+重点词汇：s'entraîne（训练）、le match（比赛）。
+（提示：在“设置”中填入 API Key 可实时生成全新短讯）`;
       }
+      saveState();
+      renderStats();
+    };
+
+    document.getElementById("coachSummaryBtn").onclick = async () => {
+      const u = me();
+      const acc = u.answered ? Math.round((u.correct / u.answered) * 100) : 0;
+      const weak = Object.keys(u.wrongWords);
+      const out = document.getElementById("coachOutput");
+      out.textContent = "正在生成私教诊断...";
+      const aiReply = await callAI(
+        `你是法语私教。学习者“${u.name}”累计答题${u.answered}题，正确率${acc}%，待强化词汇：${weak.join("、") || "无"}。请给出简明总结和今天3步学习任务。`
+      );
+      out.textContent = aiReply ||
+`【学习总结 · ${u.name}】
+• 累计答题：${u.answered} 题 | 正确率：${acc}%
+• 待强化词汇：${weak.length ? weak.join("、") : "暂无明显薄弱词"}
+
+【今日因材施教任务】
+1. 在“Day 2 词书”开启遮盖中文，自测 10 个运动与竞赛词汇并跟读。
+2. 在“自适应刷题”完成 8 道题，重点消灭易错词。
+3. 朗读一遍“每日法语短讯”，积累新表达。`;
+    };
+
+    document.getElementById("saveSettingsBtn").onclick = () => {
+      const u = me();
+      u.provider = document.getElementById("apiProvider").value;
+      u.apiKey = document.getElementById("apiKeyInput").value.trim();
+      u.rate = Number(document.getElementById("speechRate").value) || 1.0;
+      saveState();
+      document.getElementById("settingsStatus").textContent = "已保存当前学习者的设置。";
+    };
+
+    document.getElementById("addUserBtn").onclick = () => {
+      const name = prompt("请输入新的学习者名称（例如：妈妈、小明）：");
+      if (!name) return;
+      const clean = name.trim();
+      if (!clean) return;
+      if (!state.users[clean]) state.users[clean] = defaultUser(clean);
+      state.currentUser = clean;
+      saveState();
+      renderUsers();
+      renderStats();
+      buildQuiz();
+    };
+
+    document.getElementById("userSelect").onchange = (e) => {
+      state.currentUser = e.target.value;
+      saveState();
+      renderStats();
+      buildQuiz();
+    };
+
+    document.getElementById("toggleZhBtn").onclick = (e) => {
+      hideZh = !hideZh;
+      e.target.textContent = `遮盖中文：${hideZh ? "开" : "关"}`;
+      renderWords();
+    };
+
+    document.getElementById("nextQuizBtn").onclick = buildQuiz;
+
+    document.getElementById("copyShareBtn").onclick = () => {
+      const tip = `打开网页链接后，点击右上角“+ 新建档案”输入你的名字，就能独立记录自己的法语学习进度与错题：${location.href}`;
+      navigator.clipboard?.writeText(tip);
+      document.getElementById("coachOutput").textContent = "已复制分享说明：\n" + tip;
+    };
+
+    document.querySelectorAll("#navBar button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#navBar button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      };
     });
+
+    renderUsers();
+    renderWords();
+    renderStats();
+    buildQuiz();
   </script>
 </body>
 </html>
