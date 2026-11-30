@@ -1403,8 +1403,7 @@ ${mod.rule}`;
     document.getElementById("rateEasyBtn").onclick = () => handleVocabRating("easy");
 
     document.getElementById("readNewsBtn").onclick = () => {
-      speak((me().todayNews || DEFAULT_NEWS_TEXT).split("
-")[1] || DEFAULT_NEWS_TEXT);
+      speak((me().todayNews || DEFAULT_NEWS_TEXT).split("\n")[1] || DEFAULT_NEWS_TEXT);
     };
     document.getElementById("refreshNewsBtn").onclick = async () => {
       const box = document.getElementById("newsContentBox");
