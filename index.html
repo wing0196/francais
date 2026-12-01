@@ -173,6 +173,9 @@
     <h1 class="page-title" id="topPageTitle">今日实战</h1>
     <div class="row">
       <span class="muted" id="dataSyncBadge" style="font-size:12px;">今日题库同步中</span>
+      <button class="btn-outline" id="multiUserBtn" type="button" style="padding:4px 10px;font-size:12px;border-radius:999px;">
+        👤 <span id="currentUserLabel">默认学习者</span>
+      </button>
       <button class="deeptutor-pill" id="topTutorPill" type="button">
         <span class="dot-green"></span> DeepTutor
       </button>
@@ -676,6 +679,34 @@
     <button class="nav-btn" data-nav="settings" type="button"><span class="nav-icon">⚙️</span><span>设置</span></button>
   </nav>
 
+  <div id="multiUserModal" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(15,23,42,0.45);align-items:center;justify-content:center;padding:16px;">
+    <div class="card" style="max-width:440px;width:100%;margin:0;">
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="margin:0;font-size:17px;">多用户档案切换与注册</h3>
+        <button class="btn-outline" id="closeMultiUserBtn" type="button" style="padding:4px 10px;font-size:12px;">✕</button>
+      </div>
+      <div class="muted" style="margin-top:4px;">每位用户的进度、卡点与本地设置独立保存；也可在此注册新用户并切换。</div>
+
+      <div style="margin-top:12px;">
+        <div class="muted" style="font-weight:600;color:var(--text);margin-bottom:4px;">选择已有用户</div>
+        <select id="userSelectList"></select>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn-primary" id="switchUserConfirmBtn" type="button" style="flex:1;">切换到所选用户</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+
+      <div>
+        <div class="muted" style="font-weight:600;color:var(--text);margin-bottom:4px;">注册新用户</div>
+        <input id="newUserNameInput" type="text" placeholder="输入新用户名（如：Marie / 小明）" />
+        <input id="newUserPinInput" type="password" placeholder="可选：设置同步口令 / 备注码" style="margin-top:8px;" />
+        <button class="btn-green" id="registerUserBtn" type="button" style="width:100%;margin-top:10px;">+ 注册新用户并立即切换</button>
+      </div>
+      <div id="multiUserMsg" class="muted" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
   <script>
     const LOOP_SCENES = {
       today: {
@@ -937,7 +968,34 @@
       }
     ];
 
-    const STORAGE_KEY = "fr_dele_clone_state_v2";
+    const USERS_LIST_KEY = "fr_dele_clone_users_v2";
+    const ACTIVE_USER_KEY = "fr_dele_clone_active_user_v2";
+    const STORAGE_KEY_BASE = "fr_dele_clone_state_v2";
+
+    function getUsersList() {
+      try {
+        const list = JSON.parse(localStorage.getItem(USERS_LIST_KEY) || "null");
+        if (Array.isArray(list) && list.length) return list;
+      } catch (e) {}
+      return [{ id: "default", name: "默认学习者", syncCode: "" }];
+    }
+
+    function saveUsersList(list) {
+      localStorage.setItem(USERS_LIST_KEY, JSON.stringify(list));
+    }
+
+    function getActiveUser() {
+      const list = getUsersList();
+      const activeId = localStorage.getItem(ACTIVE_USER_KEY) || list[0].id;
+      return list.find(u => u.id === activeId) || list[0];
+    }
+
+    function getStorageKeyForUser(userId) {
+      return userId && userId !== "default" ? `${STORAGE_KEY_BASE}__${userId}` : STORAGE_KEY_BASE;
+    }
+
+    let currentUser = getActiveUser();
+    let STORAGE_KEY = getStorageKeyForUser(currentUser.id);
     let appState = loadAppState();
     let selectedDeckId = "b1-idioms";
     let flashIndex = 0;
@@ -1784,6 +1842,82 @@
       renderAll();
     }
 
+    function refreshUserBadge() {
+      currentUser = getActiveUser();
+      const labelEl = document.getElementById("currentUserLabel");
+      if (labelEl) labelEl.textContent = currentUser.name || "默认学习者";
+    }
+
+    function openMultiUserModal() {
+      const list = getUsersList();
+      const active = getActiveUser();
+      const sel = document.getElementById("userSelectList");
+      sel.innerHTML = "";
+      list.forEach(u => {
+        const opt = document.createElement("option");
+        opt.value = u.id;
+        opt.textContent = u.name + (u.syncCode ? ` (${u.syncCode})` : "");
+        if (u.id === active.id) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      document.getElementById("multiUserMsg").textContent = "";
+      document.getElementById("multiUserModal").style.display = "flex";
+    }
+
+    function switchToUser(userId) {
+      const list = getUsersList();
+      const target = list.find(u => u.id === userId);
+      if (!target) return;
+      localStorage.setItem(ACTIVE_USER_KEY, target.id);
+      currentUser = target;
+      STORAGE_KEY = getStorageKeyForUser(target.id);
+      appState = loadAppState();
+      if (target.syncCode && !appState.settings.cloudToken) {
+        appState.settings.cloudToken = target.syncCode;
+      }
+      refreshUserBadge();
+      initSettingsInputs();
+      renderAll();
+      document.getElementById("multiUserModal").style.display = "none";
+    }
+
+    document.getElementById("multiUserBtn").onclick = openMultiUserModal;
+    document.getElementById("closeMultiUserBtn").onclick = () => {
+      document.getElementById("multiUserModal").style.display = "none";
+    };
+    document.getElementById("switchUserConfirmBtn").onclick = () => {
+      switchToUser(document.getElementById("userSelectList").value);
+    };
+    document.getElementById("registerUserBtn").onclick = () => {
+      const nameInput = document.getElementById("newUserNameInput");
+      const pinInput = document.getElementById("newUserPinInput");
+      const name = (nameInput.value || "").trim();
+      const pin = (pinInput.value || "").trim();
+      const msgEl = document.getElementById("multiUserMsg");
+      if (!name) {
+        msgEl.textContent = "请输入用户名后再注册。";
+        return;
+      }
+      const list = getUsersList();
+      const slug = "u_" + Date.now().toString(36) + "_" + encodeURIComponent(name).slice(0, 12);
+      const newUser = { id: slug, name, syncCode: pin };
+      list.push(newUser);
+      saveUsersList(list);
+      localStorage.setItem(ACTIVE_USER_KEY, newUser.id);
+      currentUser = newUser;
+      STORAGE_KEY = getStorageKeyForUser(newUser.id);
+      appState = defaultState();
+      if (pin) appState.settings.cloudToken = pin;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      nameInput.value = "";
+      pinInput.value = "";
+      refreshUserBadge();
+      initSettingsInputs();
+      renderAll();
+      document.getElementById("multiUserModal").style.display = "none";
+    };
+
+    refreshUserBadge();
     loadExternalDailyData();
   </script>
 </body>
