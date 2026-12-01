@@ -35,8 +35,6 @@
       line-height: 1.55;
       padding-bottom: 76px;
     }
-
-    /* 顶部栏 */
     .topbar {
       position: sticky;
       top: 0;
@@ -50,62 +48,23 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .page-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .page-title { font-size: 16px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px; }
     .deeptutor-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #eef6ff;
-      color: #0284c7;
-      border: 1px solid #bae6fd;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #eef6ff; color: #0284c7; border: 1px solid #bae6fd;
+      padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .dot-green {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
-    }
-
-    /* 容器与卡片 */
-    .container {
-      max-width: 1180px;
-      margin: 16px auto 0;
-      padding: 0 16px;
-    }
+    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; }
+    .container { max-width: 1180px; margin: 16px auto 0; padding: 0 16px; }
     .view { display: none; }
     .view.active { display: block; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
     }
-
-    /* 按钮与徽章 */
     button {
-      font: inherit;
-      cursor: pointer;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      padding: 8px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.15s ease;
+      font: inherit; cursor: pointer; border-radius: 9px; border: 1px solid transparent;
+      padding: 8px 14px; font-size: 14px; font-weight: 600; transition: all 0.15s ease;
     }
     button:hover { opacity: 0.94; }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -115,279 +74,94 @@
     .btn-outline:hover { background: var(--surface-2); }
     .btn-soft-blue { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
     .btn-pill {
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12px;
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 12px;
+      background: #f1f5f9; color: var(--text); border: 1px solid var(--border);
     }
-    .btn-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-    }
+    .btn-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; }
     .b-green { background: var(--green-soft); color: #15803d; }
     .b-blue { background: var(--primary-soft); color: var(--primary); }
     .b-amber { background: var(--amber-soft); color: #b45309; }
     .b-purple { background: var(--purple-soft); color: #6d28d9; }
     .b-red { background: var(--red-soft); color: #b91c1c; }
-
     .muted { color: var(--muted); font-size: 13px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-
-    /* 今日实战 15 分钟循环卡 */
-    .loop-card {
-      border-left: 4px solid #22c55e;
-    }
-    .sub-box {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-      background: #fcfdff;
-      margin-top: 12px;
-    }
-    .clue-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .clue-box {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px;
-      background: #fff;
-      cursor: pointer;
-    }
+    .loop-card { border-left: 4px solid #22c55e; }
+    .sub-box { border: 1px solid var(--border); border-radius: 11px; padding: 14px; background: #fcfdff; margin-top: 12px; }
+    .clue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .clue-box { border: 1px solid var(--border); border-radius: 9px; padding: 10px; background: #fff; cursor: pointer; }
     .clue-box:hover { border-color: #93c5fd; }
-
-    /* 伴学状态条 */
-    .tutor-card {
-      border-left: 4px solid var(--primary);
-    }
-    .metric-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-    }
-
-    /* 今日词卡 3 格 */
-    .stat-card {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-      text-align: center;
-      background: #fff;
-    }
+    .tutor-card { border-left: 4px solid var(--primary); }
+    .metric-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+    .stat-card { border: 1px solid var(--border); border-radius: 11px; padding: 14px; text-align: center; background: #fff; }
     .stat-num { font-size: 20px; font-weight: 700; margin-bottom: 2px; }
-
-    /* 横向模块条 */
     .module-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 10px;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 10px; cursor: pointer;
       transition: border-color 0.15s ease, transform 0.12s ease;
     }
-    .module-strip:hover {
-      border-color: #93c5fd;
-      transform: translateY(-1px);
-    }
+    .module-strip:hover { border-color: #93c5fd; transform: translateY(-1px); }
     .strip-left { border-left: 4px solid var(--primary); }
     .strip-green { border-left: 4px solid #22c55e; }
     .strip-purple { border-left: 4px solid var(--purple); }
     .strip-amber { border-left: 4px solid var(--amber); }
-
-    /* 已通关归档折叠 */
-    .archive-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      padding: 14px;
-      margin-top: 14px;
-    }
-    .archive-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
+    .archive-box { border: 1px solid var(--border); border-radius: 12px; background: #fff; padding: 14px; margin-top: 14px; }
+    .archive-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
     .archive-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      background: #fcfdff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 10px;
+      background: #fcfdff; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    /* 开口页计时器与麦克风 */
-    .timer-box {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-      text-align: center;
-      background: #fff;
-    }
+    .timer-box { border: 1px solid var(--border); border-radius: 11px; padding: 14px; text-align: center; background: #fff; }
     .timer-num { font-size: 26px; font-weight: 700; margin: 4px 0 8px; }
     .mic-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-size: 22px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin: 8px auto;
+      width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: #fff;
+      font-size: 22px; display: inline-flex; align-items: center; justify-content: center; margin: 8px auto;
     }
     textarea, input, select {
-      font: inherit;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 12px;
-      background: #fff;
-      color: var(--text);
-      width: 100%;
+      font: inherit; border: 1px solid var(--border); border-radius: 9px;
+      padding: 9px 12px; background: #fff; color: var(--text); width: 100%;
     }
     textarea { min-height: 92px; resize: vertical; }
-
-    /* 伴学雷达卡片 */
-    .radar-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: #fff;
-    }
-    .progress-track {
-      height: 6px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
+    .radar-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fff; }
+    .progress-track { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
     .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; }
-
-    /* 语法卡片 */
     .tense-card {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 12px;
-      background: #fff;
+      border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #fff;
     }
     .ex-row {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 8px;
-      background: #fcfdff;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 8px;
+      background: #fcfdff; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
     }
-
-    /* 闪卡牌组与遗忘曲线 */
     .deck-chip {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: #fff;
-      cursor: pointer;
-      min-width: 120px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      background: #fff; cursor: pointer; min-width: 120px;
     }
-    .deck-chip.active {
-      border-color: var(--primary);
-      background: #f0f7ff;
-    }
-    .curve-bar {
-      height: 22px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #1d4ed8, #60a5fa);
-      margin-top: 10px;
-    }
-
-    /* 场景句条 */
+    .deck-chip.active { border-color: var(--primary); background: #f0f7ff; }
+    .curve-bar { height: 22px; border-radius: 6px; background: linear-gradient(90deg, #1d4ed8, #60a5fa); margin-top: 10px; }
     .line-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 8px;
-      background: #fff;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 8px;
+      background: #fff; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
     }
     .hint-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
-      margin-top: 7px;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      border-radius: 8px; padding: 7px 10px; font-size: 12px; margin-top: 7px;
     }
-
-    /* 底部 7 导航栏 */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      padding: 4px 2px;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: #fff;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(7, 1fr); padding: 4px 2px;
     }
     .nav-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      border-radius: 8px;
-      padding: 4px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 11px;
-      font-weight: 500;
+      background: transparent; color: var(--muted); border: none; border-radius: 8px;
+      padding: 4px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 500;
     }
-    .nav-btn.active {
-      color: var(--primary);
-      font-weight: 700;
-      background: #f0f7ff;
-    }
+    .nav-btn.active { color: var(--primary); font-weight: 700; background: #f0f7ff; }
     .nav-icon { font-size: 16px; line-height: 1.1; }
-
     @media (max-width: 820px) {
       .grid-2, .grid-3, .grid-4, .clue-grid { grid-template-columns: 1fr; }
       .nav-btn { font-size: 10px; }
@@ -397,9 +171,12 @@
 <body>
   <header class="topbar">
     <h1 class="page-title" id="topPageTitle">今日实战</h1>
-    <button class="deeptutor-pill" id="topTutorPill" type="button">
-      <span class="dot-green"></span> DeepTutor
-    </button>
+    <div class="row">
+      <span class="muted" id="dataSyncBadge" style="font-size:12px;">今日题库同步中</span>
+      <button class="deeptutor-pill" id="topTutorPill" type="button">
+        <span class="dot-green"></span> DeepTutor
+      </button>
+    </div>
   </header>
 
   <main class="container">
@@ -421,17 +198,16 @@
 
         <div class="sub-box">
           <div class="row" style="justify-content:space-between;">
-            <span class="badge b-blue">餐馆 / 咖啡馆 · B1</span>
+            <span class="badge b-blue" id="loopSceneBadge">餐馆 / 咖啡馆 · B1</span>
             <select id="loopSceneSelect" style="width:auto;padding:4px 10px;font-size:12px;">
+              <option value="today">今日自动推荐场景</option>
               <option value="cafe">3. 餐馆 / 咖啡馆</option>
               <option value="boulangerie">1. 面包店与点餐</option>
               <option value="medecin">2. 看医生与药店</option>
             </select>
           </div>
           <div style="font-weight:700;font-size:15px;margin-top:8px;" id="loopTitle">咖啡馆吧台：快语速点单与买单</div>
-          <div class="muted" style="margin-top:3px;" id="loopLiaisonTip">
-            语流与连读提示：法国咖啡馆/吧台语速快，店员常连读：“C'est pour ici ou à emporter?”、“Un café crème, ça ira?”、“Je vous encaisse là.”。
-          </div>
+          <div class="muted" style="margin-top:3px;" id="loopLiaisonTip"></div>
 
           <div class="grid-2" style="margin-top:10px;">
             <button class="btn-primary" id="blindListenNormalBtn" type="button">盲听整段（常速 1.0x）</button>
@@ -459,7 +235,7 @@
             <button class="btn-soft-blue" id="revealScriptBtn" type="button">第二步：展开原文做声音校准</button>
           </div>
 
-          <div id="loopScriptBox" style="display:none;margin-top:10px;background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:10px;font-size:13px;"></div>
+          <pre id="loopScriptBox" style="display:none;margin-top:10px;background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:10px;font-size:13px;white-space:pre-wrap;font-family:inherit;"></pre>
 
           <div class="row" style="margin-top:10px;">
             <button class="btn-primary" style="flex:1;" id="completeLoopBtn" type="button">完成今日耳朵脱敏（约 5 分钟）</button>
@@ -547,17 +323,9 @@
       <div class="module-strip strip-left" data-nav="flashcards">
         <div>
           <div style="font-weight:700;">SRS 语块与词卡库</div>
-          <div class="muted">高频连词、惯用语、搭配介词及同义替换记忆，支持导入 Anki / CSV 牌组。</div>
+          <div class="muted">高频连词、惯用语、搭配介词及同义替换记忆，支持导入 Anki / CSV 牌组与外部 data.json 自动更新。</div>
         </div>
         <span class="badge b-blue">SM-2 算法</span>
-      </div>
-
-      <div class="module-strip strip-green" data-nav="course">
-        <div>
-          <div style="font-weight:700;">多源公开进阶资源库</div>
-          <div class="muted">整合法语标准发音语料、TV5MONDE / RFI 慢速新闻与 DELF A2–B2 口语训练结构。</div>
-        </div>
-        <span class="badge b-green">RFI · DELF · GitHub</span>
       </div>
 
       <div class="archive-box">
@@ -653,7 +421,6 @@
           <option value="doctor">Chez le médecin : décrire ses symptômes（看医生：描述症状与就诊）</option>
           <option value="work">Le télétravail et l'équilibre vie pro / vie perso（远程办公与工作生活平衡）</option>
         </select>
-
         <div class="sub-box" id="oralPromptBox"></div>
       </div>
 
@@ -690,24 +457,20 @@
       </div>
 
       <div id="tutorSubRadar" class="grid-2"></div>
-
       <div id="tutorSubDrill" class="card" style="display:none;">
         <h3 style="margin:0 0 8px;">自适应弱项攻坚微测</h3>
         <div id="drillQuestionArea"></div>
       </div>
-
       <div id="tutorSubSocratic" class="card" style="display:none;">
         <h3 style="margin:0 0 8px;">苏格拉底式法语引导对练</h3>
         <div class="muted">先看提示再自己尝试拼出法语句子，点“查看引导提示”逐层拆解。</div>
         <div class="sub-box" id="socraticBox"></div>
       </div>
-
       <div id="tutorSubKnowledge" class="card" style="display:none;">
         <h3 style="margin:0 0 8px;">法语核心知识图谱速查</h3>
         <div class="muted">涵盖时态切换、代词 y / en 位置、介词搭配与地道连词惯用语。</div>
         <div id="knowledgeList" style="margin-top:10px;"></div>
       </div>
-
       <div id="tutorSubMemory" class="card" style="display:none;">
         <h3 style="margin:0 0 8px;">三层记忆状态（瞬时听辨 → 语境理解 → 主动输出）</h3>
         <div class="grid-3" style="margin-top:10px;">
@@ -730,7 +493,6 @@
           <button class="btn-pill" data-ctab="listening">磨耳朵听力流</button>
         </div>
       </div>
-
       <div id="courseContentArea"></div>
     </section>
 
@@ -742,7 +504,7 @@
           <button class="btn-outline" style="padding:4px 10px;font-size:12px;" id="importCsvBtn">导入 Anki / CSV 牌组</button>
         </div>
         <h2 style="margin:8px 0 4px;font-size:20px;">B1+ 日常语块与记忆闪卡</h2>
-        <div class="muted">精选 B1–B2 日常法语用语、高频连词（如 d'ailleurs、du coup、en fait）与带完整例句的语境词卡，兼容你的卡点转化卡。</div>
+        <div class="muted">支持与同目录下的 <code>data.json</code> 自动同步更新，也可随时手动导入词条或从场景库转入卡点。</div>
 
         <div class="row" id="deckChipsRow" style="margin-top:12px;"></div>
 
@@ -847,7 +609,7 @@
         <div style="margin-bottom:12px;">
           <div class="muted" style="font-weight:600;color:var(--text);margin-bottom:4px;">考官/跟读语音语速 (Français · fr-FR)</div>
           <select id="voiceRateSelect">
-            <option value="0.85">0.85x（适中沉稳，跟读与听辨推荐）</option>
+            <option value="0.88">0.88x（适中沉稳，跟读与听辨推荐）</option>
             <option value="0.95">0.95x（自然偏缓）</option>
             <option value="1.0">1.0x（标准语速）</option>
           </select>
@@ -864,6 +626,35 @@
 
         <div class="row" style="margin-bottom:10px;">
           <button class="btn-primary" id="saveSettingsBtn" type="button">保存设置</button>
+        </div>
+
+        <div class="sub-box" id="cloudSyncBox" style="margin-top:14px;">
+          <div class="row" style="justify-content:space-between;">
+            <strong style="font-size:14px;">云端进度同步（自动推送 / 合并拉取）</strong>
+            <span class="badge b-blue" id="cloudSyncStatusBadge">本机缓存模式</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">支持对接自定义云端 JSON 接口（GET 拉取 / POST 推送）；未配置接口时自动同步至本机云端镜像槽，并在做题或完成学习时自动推送。</div>
+
+          <label class="row" style="margin-top:10px;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="autoSyncCloudCheck" style="width:auto;" checked />
+            <span style="font-size:13px;font-weight:600;">做题 / 学完课程时自动推送到云端</span>
+          </label>
+
+          <div style="margin-top:10px;">
+            <div class="muted" style="font-weight:600;color:var(--text);margin-bottom:4px;">云端同步接口地址（可选，支持 GET/POST JSON）</div>
+            <input id="cloudEndpointInput" type="url" placeholder="例如：https://your-worker.example.com/sync/french-progress" />
+          </div>
+
+          <div style="margin-top:10px;">
+            <div class="muted" style="font-weight:600;color:var(--text);margin-bottom:4px;">同步令牌 / 用户标识（可选）</div>
+            <input id="cloudTokenInput" type="password" placeholder="输入 Bearer Token 或个人同步码" />
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <button class="btn-primary" id="saveAndPushCloudBtn" type="button">保存同步配置并推送</button>
+            <button class="btn-outline" id="pullAndMergeCloudBtn" type="button">立即拉取并合并云端进度</button>
+          </div>
+          <div id="cloudSyncMsg" class="muted" style="margin-top:8px;"></div>
         </div>
 
         <button class="btn-outline" style="width:100%;margin-top:8px;" id="exportBackupBtn" type="button">导出本地进度备份</button>
@@ -887,13 +678,22 @@
 
   <script>
     const LOOP_SCENES = {
+      today: {
+        badge: "餐馆 / 咖啡馆 · B1",
+        title: "咖啡馆吧台：快语速点单与买单",
+        tip: "语流与连读提示：法国咖啡馆/吧台语速快，店员常连读：“C'est pour ici ou à emporter?”、“Un café crème, ça ira?”、“Je vous encaisse là.”。",
+        script: "Serveur : Bonjour, c'est pour ici ou à emporter ?\nClient : Sur place, s'il vous plaît. Je prendrais un café allongé et un croissant.\nServeur : Très bien, ça fera cinq euros vingt.",
+        clues: [
+          "店员与在吧台点餐的顾客",
+          "街角咖啡馆 / 吧台",
+          "点咖啡与可颂并确认堂食/外带与结账金额"
+        ]
+      },
       cafe: {
         badge: "餐馆 / 咖啡馆 · B1",
         title: "咖啡馆吧台：快语速点单与买单",
         tip: "语流与连读提示：法国咖啡馆/吧台语速快，店员常连读：“C'est pour ici ou à emporter?”、“Un café crème, ça ira?”、“Je vous encaisse là.”。",
-        script: "Serveur : Bonjour, c'est pour ici ou à emporter ?
-Client : Sur place, s'il vous plaît. Je prendrais un café allongé et un croissant.
-Serveur : Très bien, ça fera cinq euros vingt.",
+        script: "Serveur : Bonjour, c'est pour ici ou à emporter ?\nClient : Sur place, s'il vous plaît. Je prendrais un café allongé et un croissant.\nServeur : Très bien, ça fera cinq euros vingt.",
         clues: [
           "店员与在吧台点餐的顾客",
           "街角咖啡馆 / 吧台",
@@ -904,9 +704,7 @@ Serveur : Très bien, ça fera cinq euros vingt.",
         badge: "面包店与点餐 · A2–B1",
         title: "法式面包店：选面包、切片与问价",
         tip: "语流与连读提示：法语日常点单常用 je prendrais 代替 je voudrais，问“还要别的吗”常说 Et avec ça ?。",
-        script: "Boulangère : Bonjour ! Et avec ça ?
-Client : Donnez-moi une baguette de tradition bien cuite et deux pains au chocolat.
-Boulangère : C'est tout ? Ça fait quatre euros cinquante.",
+        script: "Boulangère : Bonjour ! Et avec ça ?\nClient : Donnez-moi une baguette de tradition bien cuite et deux pains au chocolat.\nBoulangère : C'est tout ? Ça fait quatre euros cinquante.",
         clues: [
           "面包店店员与买面包的顾客",
           "街区 Boulangerie 面包店",
@@ -917,9 +715,7 @@ Boulangère : C'est tout ? Ça fait quatre euros cinquante.",
         badge: "看医生与药店 · B1",
         title: "诊所问诊：说明症状、持续时间与拿处方",
         tip: "语流与连读提示：描述不适常用 J'ai mal à + 部位，问持续多久常说 Ça fait combien de jours que... ?",
-        script: "Médecin : Qu'est-ce qui vous amène aujourd'hui ?
-Patient : J'ai mal à la gorge et un peu de fièvre depuis deux jours.
-Médecin : Je vous fais une ordonnance, reposez-vous bien.",
+        script: "Médecin : Qu'est-ce qui vous amène aujourd'hui ?\nPatient : J'ai mal à la gorge et un peu de fièvre depuis deux jours.\nMédecin : Je vous fais une ordonnance, reposez-vous bien.",
         clues: [
           "全科医生与就诊患者",
           "医疗诊所 / 问诊室",
@@ -1031,13 +827,7 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
           { tag: "实用表达", fr: "avoir besoin de", ipa: "[a.vwaʁ bə.zwɛ̃ də]", zh: "需要……", exFr: "J'ai besoin d'un peu de temps pour réfléchir.", exZh: "我需要一点时间考虑一下。" }
         ]
       },
-      {
-        id: "friction-deck",
-        name: "个人卡点转化卡",
-        count: 0,
-        due: 0,
-        cards: []
-      },
+      { id: "friction-deck", name: "个人卡点转化卡", count: 0, due: 0, cards: [] },
       {
         id: "all-cards",
         name: "全部卡片",
@@ -1097,11 +887,7 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
 
     const SCENES_DATA = [
       {
-        id: "market",
-        cat: "market",
-        badge: "菜市场 · B1",
-        title: "买菜与熟食柜台",
-        sub: "称重、切片、排队叫号与挑新鲜食材",
+        id: "market", cat: "market", badge: "菜市场 · B1", title: "买菜与熟食柜台", sub: "称重、切片、排队叫号与挑新鲜食材",
         fastLines: [
           { fr: "C'est à qui le tour ? Vous voulez quoi, aujourd'hui ?", zh: "轮到谁了？今天想要点什么？", hint: "听辨提示：口语中 C'est à qui 语速较快，Vous voulez quoi 属于直接口语问法。" },
           { fr: "Ça fait un petit peu plus, je vous laisse comme ça ou j'enlève ?", zh: "稍微重了一点点，就这样给您包起来还是拿掉一点？", hint: "听辨提示：un petit peu 常连读听起来较紧凑，j'enlève 表示“我拿掉/减掉”。" },
@@ -1117,97 +903,46 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
         ]
       },
       {
-        id: "supermarket",
-        cat: "supermarket",
-        badge: "超市 · B1",
-        title: "超市收银与退换货",
-        sub: "购物袋、会员卡、刷卡支付与小票退换",
+        id: "supermarket", cat: "supermarket", badge: "超市 · B1", title: "超市收银与退换货", sub: "购物袋、会员卡、刷卡支付与小票退换",
         fastLines: [
           { fr: "Vous avez besoin d'un sac ? Vous avez la carte fidélité ?", zh: "您需要购物袋吗？有会员卡吗？", hint: "听辨提示：la carte fidélité 即超市积分/会员卡。" },
           { fr: "Sans contact ou vous tapez votre code ?", zh: "免密刷卡还是输入密码？", hint: "听辨提示：sans contact 指银行卡非接触式支付。" }
         ],
-        rescueLines: [
-          { fr: "Excusez-moi, j'ai un souci avec cet article, je peux l'échanger ?", zh: "不好意思，这件商品有点问题，我可以换货吗？" }
-        ],
-        usefulLines: [
-          { fr: "Je peux payer par carte, s'il vous plaît ?", zh: "请问我可以刷卡吗？", tip: "语法点拨：payer par carte / en espèces（刷卡/付现金）。" }
-        ]
+        rescueLines: [{ fr: "Excusez-moi, j'ai un souci avec cet article, je peux l'échanger ?", zh: "不好意思，这件商品有点问题，我可以换货吗？" }],
+        usefulLines: [{ fr: "Je peux payer par carte, s'il vous plaît ?", zh: "请问我可以刷卡吗？", tip: "语法点拨：payer par carte / en espèces（刷卡/付现金）。" }]
       },
       {
-        id: "transit",
-        cat: "transit",
-        badge: "公交出行 · A2–B1",
-        title: "地铁、公交与问路换乘",
-        sub: "买票检票、换乘线路与确认是否经过某站",
-        fastLines: [
-          { fr: "Ce bus va bien jusqu'à la gare du Nord ?", zh: "这趟公交车一直到巴黎北站吗？", hint: "听辨提示：jusqu'à 表示“直到……为止”。" }
-        ],
-        rescueLines: [
-          { fr: "Pardon, il faut descendre à quel arrêt pour aller au musée ?", zh: "不好意思，去博物馆要在哪站下车？" }
-        ],
-        usefulLines: [
-          { fr: "Est-ce que je dois changer de ligne en chemin ?", zh: "请问中途需要换乘线路吗？", tip: "语法点拨：changer de ligne 表示换乘线路。" }
-        ]
+        id: "transit", cat: "transit", badge: "公交出行 · A2–B1", title: "地铁、公交与问路换乘", sub: "买票检票、换乘线路与确认是否经过某站",
+        fastLines: [{ fr: "Ce bus va bien jusqu'à la gare du Nord ?", zh: "这趟公交车一直到巴黎北站吗？", hint: "听辨提示：jusqu'à 表示“直到……为止”。" }],
+        rescueLines: [{ fr: "Pardon, il faut descendre à quel arrêt pour aller au musée ?", zh: "不好意思，去博物馆要在哪站下车？" }],
+        usefulLines: [{ fr: "Est-ce que je dois changer de ligne en chemin ?", zh: "请问中途需要换乘线路吗？", tip: "语法点拨：changer de ligne 表示换乘线路。" }]
       },
       {
-        id: "cafe",
-        cat: "cafe",
-        badge: "咖啡餐饮 · B1",
-        title: "咖啡馆与餐馆点餐结账",
-        sub: "点饮品、询问推荐菜与结账",
-        fastLines: [
-          { fr: "Vous avez choisi ? On commence par les boissons ?", zh: "选好了吗？我们先从饮料开始？", hint: "听辨提示：commencer par + 名词，表示“先从……开始”。" }
-        ],
-        rescueLines: [
-          { fr: "Qu'est-ce que vous me conseillez aujourd'hui ?", zh: "您今天向我推荐哪道菜？" }
-        ],
-        usefulLines: [
-          { fr: "L'addition, s'il vous plaît. On peut payer séparément ?", zh: "请结账。我们可以分开付吗？", tip: "语法点拨：payer séparément / chacun sa part（AA/分开付）。" }
-        ]
+        id: "cafe", cat: "cafe", badge: "咖啡餐饮 · B1", title: "咖啡馆与餐馆点餐结账", sub: "点饮品、询问推荐菜与结账",
+        fastLines: [{ fr: "Vous avez choisi ? On commence par les boissons ?", zh: "选好了吗？我们先从饮料开始？", hint: "听辨提示：commencer par + 名词，表示“先从……开始”。" }],
+        rescueLines: [{ fr: "Qu'est-ce que vous me conseillez aujourd'hui ?", zh: "您今天向我推荐哪道菜？" }],
+        usefulLines: [{ fr: "L'addition, s'il vous plaît. On peut payer séparément ?", zh: "请结账。我们可以分开付吗？", tip: "语法点拨：payer séparément / chacun sa part（AA/分开付）。" }]
       },
       {
-        id: "doctor",
-        cat: "doctor",
-        badge: "看病办事 · B1",
-        title: "看医生与药店拿药",
-        sub: "描述不适、听懂医嘱与沟通服药方式",
-        fastLines: [
-          { fr: "Vous avez de la fièvre ? Vous prenez un traitement en ce moment ?", zh: "您发烧了吗？目前有在吃什么药吗？", hint: "听辨提示：en ce moment 表示“目前、现在”。" }
-        ],
-        rescueLines: [
-          { fr: "Est-ce qu'il faut prendre ce médicament avant ou après le repas ?", zh: "这种药是饭前吃还是饭后吃？" }
-        ],
-        usefulLines: [
-          { fr: "J'ai mal à la tête et je suis très fatigué depuis deux jours.", zh: "我头痛而且很累已经两天了。", tip: "语法点拨：depuis + 时长，表示“持续……了”。" }
-        ]
+        id: "doctor", cat: "doctor", badge: "看病办事 · B1", title: "看医生与药店拿药", sub: "描述不适、听懂医嘱与沟通服药方式",
+        fastLines: [{ fr: "Vous avez de la fièvre ? Vous prenez un traitement en ce moment ?", zh: "您发烧了吗？目前有在吃什么药吗？", hint: "听辨提示：en ce moment 表示“目前、现在”。" }],
+        rescueLines: [{ fr: "Est-ce qu'il faut prendre ce médicament avant ou après le repas ?", zh: "这种药是饭前吃还是饭后吃？" }],
+        usefulLines: [{ fr: "J'ai mal à la tête et je suis très fatigué depuis deux jours.", zh: "我头痛而且很累已经两天了。", tip: "语法点拨：depuis + 时长，表示“持续……了”。" }]
       },
       {
-        id: "admin",
-        cat: "admin",
-        badge: "看病办事 · B1",
-        title: "邮局、银行与窗口办事",
-        sub: "预约办理、补充材料与确认办理进度",
-        fastLines: [
-          { fr: "Il manque un justificatif de domicile sur votre dossier.", zh: "您的材料里还缺一份住址证明。", hint: "听辨提示：justificatif de domicile 是法国办事高频词。" }
-        ],
-        rescueLines: [
-          { fr: "De quels documents ai-je besoin pour finaliser ma demande ?", zh: "完成申请还需要哪些材料？" }
-        ],
-        usefulLines: [
-          { fr: "Merci pour votre aide, je reviens dès que j'ai le document.", zh: "谢谢您的帮忙，我拿到材料就回来。", tip: "语法点拨：dès que 后接直陈式现在时/将来时表达“一……就”。" }
-        ]
+        id: "admin", cat: "admin", badge: "看病办事 · B1", title: "邮局、银行与窗口办事", sub: "预约办理、补充材料与确认办理进度",
+        fastLines: [{ fr: "Il manque un justificatif de domicile sur votre dossier.", zh: "您的材料里还缺一份住址证明。", hint: "听辨提示：justificatif de domicile 是法国办事高频词。" }],
+        rescueLines: [{ fr: "De quels documents ai-je besoin pour finaliser ma demande ?", zh: "完成申请还需要哪些材料？" }],
+        usefulLines: [{ fr: "Merci pour votre aide, je reviens dès que j'ai le document.", zh: "谢谢您的帮忙，我拿到材料就回来。", tip: "语法点拨：dès que 后接直陈式现在时/将来时表达“一……就”。" }]
       }
     ];
 
-    const STORAGE_KEY = "fr_dele_clone_state_v1";
+    const STORAGE_KEY = "fr_dele_clone_state_v2";
     let appState = loadAppState();
-    let currentNav = "today";
     let selectedDeckId = "b1-idioms";
     let flashIndex = 0;
     let flashRevealed = false;
     let sceneFilter = "all";
-
-    // 计时器状态
     let prepSec = 720, prepRunning = false, prepTimer = null;
     let examSec = 720, examRunning = false, examTimer = null;
 
@@ -1222,11 +957,15 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
         notesDraft: "",
         frictionList: [],
         wrongCount: 0,
+        updatedAt: "",
         settings: {
           theme: "system",
           geminiKey: "",
           rate: 0.88,
-          dailyNew: 8
+          dailyNew: 8,
+          autoSyncCloud: true,
+          cloudEndpoint: "",
+          cloudToken: ""
         }
       };
     }
@@ -1239,9 +978,139 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       return defaultState();
     }
 
-    function saveState() {
+    const CLOUD_MIRROR_KEY = "fr_dele_clone_cloud_mirror_v2";
+    let autoPushTimer = null;
+
+    function buildProgressPayload() {
+      return {
+        updatedAt: new Date().toISOString(),
+        loopDoneCount: appState.loopDoneCount,
+        traceCount: appState.traceCount,
+        streak: appState.streak,
+        dueCards: appState.dueCards,
+        masteredCards: appState.masteredCards,
+        notesDraft: appState.notesDraft,
+        frictionList: appState.frictionList,
+        wrongCount: appState.wrongCount
+      };
+    }
+
+    async function pushToCloud(isAuto = false) {
+      appState.updatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      const payload = buildProgressPayload();
+      localStorage.setItem(CLOUD_MIRROR_KEY, JSON.stringify(payload));
+
+      const endpoint = (appState.settings.cloudEndpoint || "").trim();
+      const token = (appState.settings.cloudToken || "").trim();
+      const msgEl = document.getElementById("cloudSyncMsg");
+      const badgeEl = document.getElementById("cloudSyncStatusBadge");
+
+      if (!endpoint) {
+        if (badgeEl) badgeEl.textContent = "本机镜像已同步";
+        if (msgEl && !isAuto) {
+          msgEl.textContent = `✓ 已将最新进度（轨迹 ${payload.traceCount} 条、卡点 ${payload.frictionList.length} 条）推送至本机云端镜像槽（${new Date().toLocaleTimeString("zh-CN")}）。`;
+        }
+        return { ok: true, mode: "local-mirror" };
+      }
+
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (token) headers["Authorization"] = `Bearer ${token}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (badgeEl) badgeEl.textContent = "云端已同步";
+        if (msgEl) {
+          msgEl.textContent = `✓ ${isAuto ? "自动推送成功" : "已保存同步配置并推送到云端"}（${new Date().toLocaleTimeString("zh-CN")}）。`;
+        }
+        return { ok: true, mode: "remote" };
+      } catch (err) {
+        if (badgeEl) badgeEl.textContent = "推送待重试";
+        if (msgEl) {
+          msgEl.textContent = `⚠ 远端推送失败（${err.message}），已先保存在本机与云端镜像槽中。`;
+        }
+        return { ok: false, error: err.message };
+      }
+    }
+
+    function mergeCloudPayload(remote) {
+      if (!remote || typeof remote !== "object") return;
+      appState.loopDoneCount = Math.max(Number(appState.loopDoneCount) || 0, Number(remote.loopDoneCount) || 0);
+      appState.traceCount = Math.max(Number(appState.traceCount) || 0, Number(remote.traceCount) || 0);
+      appState.streak = Math.max(Number(appState.streak) || 0, Number(remote.streak) || 0);
+      appState.dueCards = Math.max(Number(appState.dueCards) || 0, Number(remote.dueCards) || 0);
+      appState.masteredCards = Math.max(Number(appState.masteredCards) || 0, Number(remote.masteredCards) || 0);
+      appState.wrongCount = Math.max(Number(appState.wrongCount) || 0, Number(remote.wrongCount) || 0);
+      if (typeof remote.notesDraft === "string" && remote.notesDraft.length > (appState.notesDraft || "").length) {
+        appState.notesDraft = remote.notesDraft;
+      }
+      const seen = new Set((appState.frictionList || []).map(x => `${x.fr}::${x.note || ""}`));
+      const mergedList = [...(appState.frictionList || [])];
+      if (Array.isArray(remote.frictionList)) {
+        remote.frictionList.forEach(item => {
+          if (!item || !item.fr) return;
+          const key = `${item.fr}::${item.note || ""}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            mergedList.push(item);
+          }
+        });
+      }
+      appState.frictionList = mergedList;
+      appState.updatedAt = new Date().toISOString();
+    }
+
+    async function pullAndMergeCloud() {
+      const endpoint = (appState.settings.cloudEndpoint || "").trim();
+      const token = (appState.settings.cloudToken || "").trim();
+      const msgEl = document.getElementById("cloudSyncMsg");
+      let remoteData = null;
+
+      if (endpoint) {
+        try {
+          const headers = {};
+          if (token) headers["Authorization"] = `Bearer ${token}`;
+          const res = await fetch(endpoint, { method: "GET", headers, cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          remoteData = await res.json();
+        } catch (err) {
+          if (msgEl) msgEl.textContent = `⚠ 拉取远端进度失败（${err.message}），尝试合并本机云端镜像槽...`;
+        }
+      }
+
+      if (!remoteData) {
+        try {
+          remoteData = JSON.parse(localStorage.getItem(CLOUD_MIRROR_KEY) || "null");
+        } catch (e) {
+          remoteData = null;
+        }
+      }
+
+      if (!remoteData) {
+        if (msgEl) msgEl.textContent = "ℹ 暂无可合并的云端进度记录。";
+        return;
+      }
+
+      mergeCloudPayload(remoteData);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      initSettingsInputs();
+      renderAll();
+      if (msgEl) {
+        msgEl.textContent = `✓ 已拉取并合并云端进度（累计轨迹 ${appState.traceCount} 条、卡点 ${appState.frictionList.length} 条）。`;
+      }
+    }
+
+    function saveState(skipAutoPush = false) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       refreshCounts();
+      if (!skipAutoPush && appState.settings && appState.settings.autoSyncCloud !== false) {
+        clearTimeout(autoPushTimer);
+        autoPushTimer = setTimeout(() => { pushToCloud(true); }, 300);
+      }
     }
 
     function speakFr(text, rateOverride) {
@@ -1254,21 +1123,13 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
     }
 
     function navigateTo(navId) {
-      currentNav = navId;
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       const target = document.getElementById(`view-${navId}`);
       if (target) target.classList.add("active");
-
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === navId));
-
       const titles = {
-        today: "今日实战",
-        "oral-ai": "开口情境对练",
-        deeptutor: "DeepTutor 伴学中枢",
-        course: "语法与课程体系",
-        flashcards: "SRS 语块与词卡",
-        scenes: "生活场景库与卡点本",
-        settings: "系统设置"
+        today: "今日实战", "oral-ai": "开口情境对练", deeptutor: "DeepTutor 伴学中枢",
+        course: "语法与课程体系", flashcards: "SRS 语块与词卡", scenes: "生活场景库与卡点本", settings: "系统设置"
       };
       document.getElementById("topPageTitle").textContent = titles[navId] || "今日实战";
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1293,39 +1154,36 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       document.getElementById("fcCurveBar").style.width = `${ratio}%`;
     }
 
-    // 今日实战循环交互
     function renderLoopScene() {
       const key = document.getElementById("loopSceneSelect").value;
-      const sc = LOOP_SCENES[key] || LOOP_SCENES.cafe;
-      document.querySelector("#view-today .sub-box .badge").textContent = sc.badge;
+      const sc = LOOP_SCENES[key] || LOOP_SCENES.today;
+      document.getElementById("loopSceneBadge").textContent = sc.badge;
       document.getElementById("loopTitle").textContent = sc.title;
       document.getElementById("loopLiaisonTip").textContent = sc.tip;
-      document.getElementById("loopScriptBox").style.display = "none";
-      document.getElementById("loopScriptBox").textContent = sc.script;
-      sc.clues.forEach((c, idx) => {
+      const sb = document.getElementById("loopScriptBox");
+      sb.style.display = "none";
+      sb.textContent = sc.script;
+      sc.clues.forEach((_, idx) => {
         const el = document.getElementById(`clueAns${idx}`);
         el.textContent = "盲听后点击核对";
         el.style.color = "";
+        el.style.fontWeight = "400";
       });
     }
 
     function revealClue(idx) {
       const key = document.getElementById("loopSceneSelect").value;
-      const sc = LOOP_SCENES[key] || LOOP_SCENES.cafe;
+      const sc = LOOP_SCENES[key] || LOOP_SCENES.today;
       const el = document.getElementById(`clueAns${idx}`);
       el.textContent = sc.clues[idx];
       el.style.color = "#0f172a";
       el.style.fontWeight = "600";
     }
 
-    // 计时器逻辑
     function fmtSec(s) {
-      const m = String(Math.floor(s / 60)).padStart(2, "0");
-      const r = String(s % 60).padStart(2, "0");
-      return `${m}:${r}`;
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
-    // 伴学雷达渲染
     function renderTutorRadar() {
       const wrap = document.getElementById("tutorSubRadar");
       wrap.innerHTML = "";
@@ -1345,7 +1203,6 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
           <button class="btn-outline" style="width:100%;font-size:13px;" type="button">定向攻坚训练</button>
         `;
         card.querySelector("button").onclick = () => {
-          document.querySelectorAll('[data-tutor-sub]').forEach(b => b.classList.toggle("active", b.dataset.tutorSub === "drill"));
           switchTutorSub("drill");
           renderDrillQuestion(idx);
         };
@@ -1374,10 +1231,7 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       item.opts.forEach((op, i) => {
         const btn = document.createElement("button");
         btn.className = "btn-outline";
-        btn.style.display = "block";
-        btn.style.width = "100%";
-        btn.style.textAlign = "left";
-        btn.style.marginTop = "6px";
+        btn.style.cssText = "display:block;width:100%;text-align:left;margin-top:6px;";
         btn.textContent = op;
         btn.onclick = () => {
           appState.traceCount += 1;
@@ -1405,12 +1259,8 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
           Je voudrais venir essayer ce manteau demain après-midi, s'il vous plaît.
         </div>
       `;
-      document.getElementById("showSocraticAnsBtn").onclick = () => {
-        document.getElementById("socraticAns").style.display = "block";
-      };
-      document.getElementById("speakSocraticBtn").onclick = () => {
-        speakFr("Je voudrais venir essayer ce manteau demain après-midi, s'il vous plaît.");
-      };
+      document.getElementById("showSocraticAnsBtn").onclick = () => { document.getElementById("socraticAns").style.display = "block"; };
+      document.getElementById("speakSocraticBtn").onclick = () => speakFr("Je voudrais venir essayer ce manteau demain après-midi, s'il vous plaît.");
     }
 
     function renderKnowledge() {
@@ -1428,11 +1278,9 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       });
     }
 
-    // 语法与课程体系渲染
     function renderCourseTab(tabName) {
       document.querySelectorAll('[data-ctab]').forEach(b => b.classList.toggle("active", b.dataset.ctab === tabName));
       const area = document.getElementById("courseContentArea");
-
       if (tabName === "tenses") {
         area.innerHTML = `
           <div class="card">
@@ -1451,10 +1299,7 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
               <span class="badge b-green">${t.level}</span>
             </div>
             <div style="font-weight:700;font-size:16px;margin-top:6px;">${t.name}</div>
-            <div class="sub-box">
-              <div style="font-weight:600;font-size:13px;">何时使用：</div>
-              <div class="muted">${t.when}</div>
-            </div>
+            <div class="sub-box"><div style="font-weight:600;font-size:13px;">何时使用：</div><div class="muted">${t.when}</div></div>
             <div class="sub-box" style="background:#fffbeb;border-color:#fde68a;">
               <div style="font-weight:600;font-size:13px;color:#92400e;">变位与规则口诀：</div>
               <div style="font-size:13px;color:#78350f;">${t.rule}</div>
@@ -1487,7 +1332,6 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
         });
         return;
       }
-
       const tabInfo = {
         pronouns: { title: "代词位置专题 (6)", desc: "宾语代词 me/te/nous/vous、直接宾语 le/la/les、间接宾语 lui/leur 与 y / en 的语序与连读规则。" },
         b1c1: { title: "B1–C1 语法库 (24)", desc: "关系代词 qui/que/où/dont、条件式现在时表达委婉请求、比较级与最高级。" },
@@ -1495,7 +1339,6 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
         a2: { title: "A2 进阶 (12课)", desc: "复合过去时与未完成过去时对比、命令式、频率副词与日常购物看病句型。" },
         listening: { title: "磨耳朵听力流", desc: "按主题连续播放地道法语例句，训练连音、省音与自然语调。" }
       }[tabName] || { title: "语法课程", desc: "" };
-
       area.innerHTML = `
         <div class="card">
           <h3 style="margin:0 0 6px;">${tabInfo.title}</h3>
@@ -1512,7 +1355,6 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       document.getElementById("sampleCourseAudioBtn").onclick = () => speakFr("Pouvez-vous me parler de votre projet en français ?");
     }
 
-    // 闪卡牌组与复习
     function renderFlashcardsUI() {
       const chipRow = document.getElementById("deckChipsRow");
       chipRow.innerHTML = "";
@@ -1534,14 +1376,9 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
     }
 
     function getActiveDeckCards() {
-      if (selectedDeckId === "friction-deck") {
+      if (selectedDeckId === "friction-deck" && appState.frictionList.length) {
         return appState.frictionList.map(item => ({
-          tag: "卡点转化",
-          fr: item.fr,
-          ipa: "",
-          zh: item.note || "个人卡点",
-          exFr: item.fr,
-          exZh: item.note || ""
+          tag: "卡点转化", fr: item.fr, ipa: "", zh: item.note || "个人卡点", exFr: item.fr, exZh: item.note || ""
         }));
       }
       const d = DECKS.find(x => x.id === selectedDeckId) || DECKS[0];
@@ -1560,7 +1397,6 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       document.getElementById("fcBackBox").style.display = flashRevealed ? "block" : "none";
     }
 
-    // 场景库与卡点本渲染
     function renderSceneChips() {
       const row = document.getElementById("sceneCategoryChips");
       row.innerHTML = "";
@@ -1568,11 +1404,7 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
         const btn = document.createElement("button");
         btn.className = `btn-pill ${sceneFilter === cat.id ? "active" : ""}`;
         btn.textContent = cat.label;
-        btn.onclick = () => {
-          sceneFilter = cat.id;
-          renderSceneChips();
-          renderScenesList();
-        };
+        btn.onclick = () => { sceneFilter = cat.id; renderSceneChips(); renderScenesList(); };
         row.appendChild(btn);
       });
     }
@@ -1581,7 +1413,6 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       const area = document.getElementById("sceneListArea");
       area.innerHTML = "";
       const filtered = sceneFilter === "all" ? SCENES_DATA : SCENES_DATA.filter(s => s.cat === sceneFilter);
-
       filtered.forEach(sc => {
         const card = document.createElement("div");
         card.className = "card";
@@ -1610,28 +1441,21 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
           bSlow.onclick = () => speakFr(l.fr, 0.8);
           card.appendChild(box);
         });
-
         const resTitle = document.createElement("div");
         resTitle.style.cssText = "font-weight:700;font-size:13px;color:var(--green);margin-top:12px;";
         resTitle.textContent = "2. 听不懂时怎么接话（礼貌救场）";
         card.appendChild(resTitle);
-
         sc.rescueLines.forEach(l => {
           const box = document.createElement("div");
           box.className = "line-box";
-          box.innerHTML = `
-            <div><div style="font-weight:700;">${l.fr}</div><div class="muted">${l.zh}</div></div>
-            <button class="btn-outline" style="padding:4px 9px;font-size:12px;" type="button">听读</button>
-          `;
+          box.innerHTML = `<div><div style="font-weight:700;">${l.fr}</div><div class="muted">${l.zh}</div></div><button class="btn-outline" style="padding:4px 9px;font-size:12px;" type="button">听读</button>`;
           box.querySelector("button").onclick = () => speakFr(l.fr);
           card.appendChild(box);
         });
-
         const useTitle = document.createElement("div");
         useTitle.style.cssText = "font-weight:700;font-size:13px;color:var(--purple);margin-top:12px;";
         useTitle.textContent = "3. 我能立刻套用的地道短句（含连读/惯用语）";
         card.appendChild(useTitle);
-
         sc.usefulLines.forEach(l => {
           const box = document.createElement("div");
           box.className = "line-box";
@@ -1656,7 +1480,6 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
           };
           card.appendChild(box);
         });
-
         area.appendChild(card);
       });
     }
@@ -1671,50 +1494,30 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       appState.frictionList.forEach(item => {
         const div = document.createElement("div");
         div.className = "line-box";
-        div.innerHTML = `
-          <div>
-            <div style="font-weight:700;color:var(--primary);">${item.fr}</div>
-            <div class="muted">${item.note || ""} · ${item.time || ""}</div>
-          </div>
-          <button class="btn-outline" style="padding:4px 9px;font-size:12px;" type="button">听读</button>
-        `;
+        div.innerHTML = `<div><div style="font-weight:700;color:var(--primary);">${item.fr}</div><div class="muted">${item.note || ""} · ${item.time || ""}</div></div><button class="btn-outline" style="padding:4px 9px;font-size:12px;" type="button">听读</button>`;
         div.querySelector("button").onclick = () => speakFr(item.fr);
         box.appendChild(div);
       });
     }
 
-    // 事件绑定
-    document.querySelectorAll("#bottomNav .nav-btn").forEach(btn => {
-      btn.onclick = () => navigateTo(btn.dataset.nav);
-    });
+    document.querySelectorAll("#bottomNav .nav-btn").forEach(btn => { btn.onclick = () => navigateTo(btn.dataset.nav); });
     document.querySelectorAll("[data-nav]").forEach(el => {
-      el.addEventListener("click", (e) => {
-        e.stopPropagation();
-        navigateTo(el.dataset.nav);
-      });
+      el.addEventListener("click", (e) => { e.stopPropagation(); navigateTo(el.dataset.nav); });
     });
     document.getElementById("topTutorPill").onclick = () => navigateTo("deeptutor");
     document.getElementById("jumpTutorBtn").onclick = () => navigateTo("deeptutor");
-    document.getElementById("quickDrillBtn").onclick = () => {
-      navigateTo("deeptutor");
-      switchTutorSub("drill");
-      renderDrillQuestion(2);
-    };
+    document.getElementById("quickDrillBtn").onclick = () => { navigateTo("deeptutor"); switchTutorSub("drill"); renderDrillQuestion(2); };
 
     document.getElementById("loopSceneSelect").onchange = renderLoopScene;
     document.getElementById("blindListenNormalBtn").onclick = () => {
-      const sc = LOOP_SCENES[document.getElementById("loopSceneSelect").value] || LOOP_SCENES.cafe;
-      speakFr(sc.script.replace(/
-/g, " "), 1.0);
+      const sc = LOOP_SCENES[document.getElementById("loopSceneSelect").value] || LOOP_SCENES.today;
+      speakFr(sc.script.replace(/\n/g, " "), 1.0);
     };
     document.getElementById("blindListenSlowBtn").onclick = () => {
-      const sc = LOOP_SCENES[document.getElementById("loopSceneSelect").value] || LOOP_SCENES.cafe;
-      speakFr(sc.script.replace(/
-/g, " "), 0.85);
+      const sc = LOOP_SCENES[document.getElementById("loopSceneSelect").value] || LOOP_SCENES.today;
+      speakFr(sc.script.replace(/\n/g, " "), 0.85);
     };
-    document.querySelectorAll(".clue-box").forEach(box => {
-      box.onclick = () => revealClue(Number(box.dataset.clue));
-    });
+    document.querySelectorAll(".clue-box").forEach(box => { box.onclick = () => revealClue(Number(box.dataset.clue)); });
     document.getElementById("checkAllCluesBtn").onclick = () => [0, 1, 2].forEach(revealClue);
     document.getElementById("revealScriptBtn").onclick = () => {
       const sb = document.getElementById("loopScriptBox");
@@ -1732,7 +1535,7 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
     document.getElementById("playChainAudioBtn").onclick = () => {
       const box = document.getElementById("chainPlayerBox");
       box.style.display = "block";
-      const phrase = "Du coup, en fait, d'ailleurs, je voudrais un café et j'ai besoin d'un peu de temps.";
+      const phrase = window.__DAILY_CHAIN_PHRASE__ || "Du coup, en fait, d'ailleurs, je voudrais un café et j'ai besoin d'un peu de temps.";
       box.innerHTML = `<strong>正在播放今日语音串记：</strong><div style="margin-top:4px;color:var(--primary);">${phrase}</div>`;
       speakFr(phrase, 0.92);
     };
@@ -1749,63 +1552,26 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       saveState();
     };
 
-    // 开口页事件
     document.getElementById("prepToggleBtn").onclick = function () {
-      prepRunning = !prepRunning;
-      this.textContent = prepRunning ? "暂停" : "开始";
-      clearInterval(prepTimer);
-      if (prepRunning) {
-        prepTimer = setInterval(() => {
-          if (prepSec > 0) {
-            prepSec -= 1;
-            document.getElementById("prepTimerDisplay").textContent = fmtSec(prepSec);
-          }
-        }, 1000);
-      }
+      prepRunning = !prepRunning; this.textContent = prepRunning ? "暂停" : "开始"; clearInterval(prepTimer);
+      if (prepRunning) prepTimer = setInterval(() => { if (prepSec > 0) { prepSec -= 1; document.getElementById("prepTimerDisplay").textContent = fmtSec(prepSec); } }, 1000);
     };
-    document.getElementById("prepResetBtn").onclick = () => {
-      prepRunning = false;
-      clearInterval(prepTimer);
-      prepSec = 720;
-      document.getElementById("prepTimerDisplay").textContent = fmtSec(prepSec);
-      document.getElementById("prepToggleBtn").textContent = "开始";
-    };
+    document.getElementById("prepResetBtn").onclick = () => { prepRunning = false; clearInterval(prepTimer); prepSec = 720; document.getElementById("prepTimerDisplay").textContent = fmtSec(prepSec); document.getElementById("prepToggleBtn").textContent = "开始"; };
     document.getElementById("examToggleBtn").onclick = function () {
-      examRunning = !examRunning;
-      this.textContent = examRunning ? "暂停" : "开始";
-      clearInterval(examTimer);
-      if (examRunning) {
-        examTimer = setInterval(() => {
-          if (examSec > 0) {
-            examSec -= 1;
-            document.getElementById("examTimerDisplay").textContent = fmtSec(examSec);
-          }
-        }, 1000);
-      }
+      examRunning = !examRunning; this.textContent = examRunning ? "暂停" : "开始"; clearInterval(examTimer);
+      if (examRunning) examTimer = setInterval(() => { if (examSec > 0) { examSec -= 1; document.getElementById("examTimerDisplay").textContent = fmtSec(examSec); } }, 1000);
     };
-    document.getElementById("examResetBtn").onclick = () => {
-      examRunning = false;
-      clearInterval(examTimer);
-      examSec = 720;
-      document.getElementById("examTimerDisplay").textContent = fmtSec(examSec);
-      document.getElementById("examToggleBtn").textContent = "开始";
-    };
+    document.getElementById("examResetBtn").onclick = () => { examRunning = false; clearInterval(examTimer); examSec = 720; document.getElementById("examTimerDisplay").textContent = fmtSec(examSec); document.getElementById("examToggleBtn").textContent = "开始"; };
 
     document.getElementById("toggleNotesBtn").onclick = () => {
       const ta = document.getElementById("notesDraftArea");
       ta.style.display = ta.style.display === "none" ? "block" : "none";
     };
-    document.getElementById("notesDraftArea").oninput = (e) => {
-      appState.notesDraft = e.target.value;
-      saveState();
-    };
+    document.getElementById("notesDraftArea").oninput = (e) => { appState.notesDraft = e.target.value; saveState(); };
 
     function renderOralTopic() {
       const t = ORAL_TOPICS[document.getElementById("oralTopicSelect").value] || ORAL_TOPICS.city;
-      document.getElementById("oralPromptBox").innerHTML = `
-        <div style="font-weight:700;margin-bottom:6px;">陈述要点 (Points à aborder) :</div>
-        ${t.points.map(p => `<div style="font-size:13px;margin:3px 0;">• ${p}</div>`).join("")}
-      `;
+      document.getElementById("oralPromptBox").innerHTML = `<div style="font-weight:700;margin-bottom:6px;">陈述要点 (Points à aborder) :</div>` + t.points.map(p => `<div style="font-size:13px;margin:3px 0;">• ${p}</div>`).join("");
     }
     document.getElementById("oralTopicSelect").onchange = renderOralTopic;
     document.querySelectorAll('[data-tarea]').forEach(btn => {
@@ -1817,19 +1583,14 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
         document.getElementById("tareaDuration").textContent = n === "1" ? "Monologue (2–3 分钟)" : n === "2" ? "Description (2 分钟)" : "Dialogue (3 分钟)";
       };
     });
-
     document.getElementById("speakSampleBtn").onclick = () => {
       const t = ORAL_TOPICS[document.getElementById("oralTopicSelect").value] || ORAL_TOPICS.city;
       speakFr(t.sample);
     };
-
     document.getElementById("micRecordBtn").onclick = () => {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const statusEl = document.getElementById("micStatusText");
-      if (!SpeechRec) {
-        statusEl.textContent = "当前浏览器不支持实时语音转写，请直接在下方文本框输入或编辑法语作答。";
-        return;
-      }
+      if (!SpeechRec) { statusEl.textContent = "当前浏览器不支持实时语音转写，请直接在下方文本框输入或编辑法语作答。"; return; }
       const rec = new SpeechRec();
       rec.lang = "fr-FR";
       rec.interimResults = true;
@@ -1839,12 +1600,9 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
         for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
         document.getElementById("oralAnswerInput").value = txt;
       };
-      rec.onend = () => {
-        statusEl.textContent = "已结束本次录音，可核对文字后点击下方按钮获取反馈。";
-      };
+      rec.onend = () => { statusEl.textContent = "已结束本次录音，可核对文字后点击下方按钮获取反馈。"; };
       rec.start();
     };
-
     document.getElementById("submitOralBtn").onclick = () => {
       const val = document.getElementById("oralAnswerInput").value.trim();
       const t = ORAL_TOPICS[document.getElementById("oralTopicSelect").value] || ORAL_TOPICS.city;
@@ -1852,45 +1610,23 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       saveState();
       const fb = document.getElementById("oralFeedbackCard");
       fb.style.display = "block";
-      fb.innerHTML = `
-        <div style="font-weight:700;color:var(--primary);">即时口语反馈卡</div>
-        <div style="margin-top:6px;font-size:13px;">你的作答字数：${val.length} 字符。建议围绕时间起止、地点细节与原因解释补充 1–2 个连接词（如 parce que、de plus、du coup）。</div>
-        <div style="margin-top:8px;font-size:13px;"><strong>参考示范：</strong>${t.sample}</div>
-      `;
+      fb.innerHTML = `<div style="font-weight:700;color:var(--primary);">即时口语反馈卡</div><div style="margin-top:6px;font-size:13px;">你的作答字数：${val.length} 字符。建议围绕时间起止、地点细节与原因解释补充 1–2 个连接词（如 parce que、de plus、du coup）。</div><div style="margin-top:8px;font-size:13px;"><strong>参考示范：</strong>${t.sample}</div>`;
     };
 
-    // 伴学子标签事件
-    document.querySelectorAll('[data-tutor-sub]').forEach(btn => {
-      btn.onclick = () => switchTutorSub(btn.dataset.tutorSub);
-    });
+    document.querySelectorAll('[data-tutor-sub]').forEach(btn => { btn.onclick = () => switchTutorSub(btn.dataset.tutorSub); });
+    document.querySelectorAll('[data-ctab]').forEach(btn => { btn.onclick = () => renderCourseTab(btn.dataset.ctab); });
 
-    // 语法标签事件
-    document.querySelectorAll('[data-ctab]').forEach(btn => {
-      btn.onclick = () => renderCourseTab(btn.dataset.ctab);
-    });
-
-    // 闪卡事件
     document.getElementById("toggleFlashSessionBtn").onclick = () => {
       const stage = document.getElementById("flashcardStage");
       stage.style.display = stage.style.display === "none" ? "block" : "none";
       renderFlashStage();
     };
-    document.getElementById("fcRevealBtn").onclick = () => {
-      flashRevealed = true;
-      renderFlashStage();
-    };
-    document.getElementById("fcSpeakBtn").onclick = () => {
-      const cards = getActiveDeckCards();
-      speakFr(cards[flashIndex % cards.length].fr);
-    };
+    document.getElementById("fcRevealBtn").onclick = () => { flashRevealed = true; renderFlashStage(); };
+    document.getElementById("fcSpeakBtn").onclick = () => { const cards = getActiveDeckCards(); speakFr(cards[flashIndex % cards.length].fr); };
     function rateFlash(isGood) {
       appState.traceCount += 1;
-      if (isGood) appState.masteredCards += 1;
-      else appState.dueCards += 1;
-      flashIndex += 1;
-      flashRevealed = false;
-      saveState();
-      renderFlashStage();
+      if (isGood) appState.masteredCards += 1; else appState.dueCards += 1;
+      flashIndex += 1; flashRevealed = false; saveState(); renderFlashStage();
     }
     document.getElementById("fcRateAgainBtn").onclick = () => rateFlash(false);
     document.getElementById("fcRateHardBtn").onclick = () => rateFlash(false);
@@ -1902,13 +1638,10 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       if (fr && zh) {
         DECKS[0].cards.unshift({ tag: "自定义导入", fr, ipa: "", zh, exFr: fr, exZh: zh });
         DECKS[0].count += 1;
-        refreshCounts();
-        renderFlashStage();
-        alert(`已添加词卡：${fr}`);
+        refreshCounts(); renderFlashStage(); alert(`已添加词卡：${fr}`);
       }
     };
 
-    // 场景与卡点本切换
     document.getElementById("sceneModeBtn").onclick = () => {
       document.getElementById("sceneModeBtn").classList.add("active");
       document.getElementById("frictionModeBtn").classList.remove("active");
@@ -1930,18 +1663,35 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       appState.dueCards += 1;
       document.getElementById("frictionFrInput").value = "";
       document.getElementById("frictionNoteInput").value = "";
-      saveState();
-      renderFrictionList();
+      saveState(); renderFrictionList();
     };
 
-    // 设置页事件
-    document.getElementById("saveSettingsBtn").onclick = () => {
+    function readSyncFormIntoState() {
       appState.settings.theme = document.getElementById("themeSelect").value;
       appState.settings.geminiKey = document.getElementById("geminiKeyInput").value.trim();
       appState.settings.rate = Number(document.getElementById("voiceRateSelect").value) || 0.88;
       appState.settings.dailyNew = Number(document.getElementById("dailyNewLimitSelect").value) || 8;
+      appState.settings.autoSyncCloud = document.getElementById("autoSyncCloudCheck").checked;
+      appState.settings.cloudEndpoint = document.getElementById("cloudEndpointInput").value.trim();
+      appState.settings.cloudToken = document.getElementById("cloudTokenInput").value.trim();
+    }
+
+    document.getElementById("saveSettingsBtn").onclick = () => {
+      readSyncFormIntoState();
       saveState();
       document.getElementById("settingsStatusMsg").textContent = "✓ 设置已保存到本机浏览器。";
+    };
+
+    document.getElementById("saveAndPushCloudBtn").onclick = async () => {
+      readSyncFormIntoState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      refreshCounts();
+      await pushToCloud(false);
+    };
+
+    document.getElementById("pullAndMergeCloudBtn").onclick = async () => {
+      readSyncFormIntoState();
+      await pullAndMergeCloud();
     };
     document.getElementById("exportBackupBtn").onclick = () => {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
@@ -1959,22 +1709,14 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
         try {
           const parsed = JSON.parse(reader.result);
           appState = { ...defaultState(), ...parsed, settings: { ...defaultState().settings, ...(parsed.settings || {}) } };
-          saveState();
-          initSettingsInputs();
-          renderAll();
-          alert("进度备份导入成功！");
-        } catch (err) {
-          alert("备份文件格式无效。");
-        }
+          saveState(); initSettingsInputs(); renderAll(); alert("进度备份导入成功！");
+        } catch (err) { alert("备份文件格式无效。"); }
       };
       reader.readAsText(file);
     };
     document.getElementById("clearWrongBookBtn").onclick = () => {
       if (!confirm("确定要清空错题与卡点记录吗？")) return;
-      appState.wrongCount = 0;
-      appState.frictionList = [];
-      saveState();
-      renderFrictionList();
+      appState.wrongCount = 0; appState.frictionList = []; saveState(); renderFrictionList();
       document.getElementById("settingsStatusMsg").textContent = "✓ 已清空错题与卡点记录。";
     };
 
@@ -1983,6 +1725,13 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       document.getElementById("geminiKeyInput").value = appState.settings.geminiKey || "";
       document.getElementById("voiceRateSelect").value = String(appState.settings.rate || 0.88);
       document.getElementById("dailyNewLimitSelect").value = String(appState.settings.dailyNew || 8);
+      document.getElementById("autoSyncCloudCheck").checked = appState.settings.autoSyncCloud !== false;
+      document.getElementById("cloudEndpointInput").value = appState.settings.cloudEndpoint || "";
+      document.getElementById("cloudTokenInput").value = appState.settings.cloudToken || "";
+      const badgeEl = document.getElementById("cloudSyncStatusBadge");
+      if (badgeEl) {
+        badgeEl.textContent = (appState.settings.cloudEndpoint || "").trim() ? "远端接口已配置" : "本机镜像模式";
+      }
       document.getElementById("notesDraftArea").value = appState.notesDraft || "";
       document.getElementById("archiveBody").style.display = appState.archiveOpen ? "block" : "none";
       document.getElementById("archiveChevron").textContent = appState.archiveOpen ? "▲" : "▼";
@@ -2003,8 +1752,39 @@ Médecin : Je vous fais une ordonnance, reposez-vous bien.",
       renderFrictionList();
     }
 
-    initSettingsInputs();
-    renderAll();
+    async function loadExternalDailyData() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const daySeed = Number(todayStr.replace(/-/g, "")) || 1;
+      const syncBadge = document.getElementById("dataSyncBadge");
+      try {
+        const res = await fetch("./data.json?v=" + todayStr, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const ext = await res.json();
+        if (Array.isArray(ext.decks) && ext.decks.length) {
+          DECKS.splice(0, DECKS.length, ...ext.decks);
+        }
+        if (Array.isArray(ext.dailyPool) && ext.dailyPool.length) {
+          const pick = ext.dailyPool[daySeed % ext.dailyPool.length];
+          LOOP_SCENES.today = {
+            badge: pick.badge,
+            title: pick.title,
+            tip: pick.tip,
+            script: pick.script,
+            clues: pick.clues
+          };
+          window.__DAILY_CHAIN_PHRASE__ = pick.chainPhrase;
+        }
+        syncBadge.textContent = `已同步 data.json (${ext.meta?.updatedAt || todayStr})`;
+      } catch (e) {
+        const fallbackKeys = ["cafe", "boulangerie", "medecin"];
+        LOOP_SCENES.today = LOOP_SCENES[fallbackKeys[daySeed % fallbackKeys.length]];
+        syncBadge.textContent = `离线按日轮换 (${todayStr})`;
+      }
+      initSettingsInputs();
+      renderAll();
+    }
+
+    loadExternalDailyData();
   </script>
 </body>
 </html>

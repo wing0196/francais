@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-01",
+    "version": "1.0.0",
+    "language": "fr-FR"
+  },
+  "dailyPool": [
+    {
+      "dateTag": "day-1",
+      "badge": "餐馆 / 咖啡馆 · B1",
+      "title": "咖啡馆吧台：快语速点单与买单",
+      "tip": "语流与连读提示：法国咖啡馆/吧台语速快，店员常连读：“C'est pour ici ou à emporter?”、“Un café crème, ça ira?”、“Je vous encaisse là.”。",
+      "script": "Serveur : Bonjour, c'est pour ici ou à emporter ?\nClient : Sur place, s'il vous plaît. Je prendrais un café allongé et un croissant.\nServeur : Très bien, ça fera cinq euros vingt.",
+      "clues": [
+        "店员与在吧台点餐的顾客",
+        "街角咖啡馆 / 吧台",
+        "点咖啡与可颂并确认堂食/外带与结账金额"
+      ],
+      "chainPhrase": "Du coup, en fait, d'ailleurs, je voudrais un café et j'ai besoin d'un peu de temps."
+    },
+    {
+      "dateTag": "day-2",
+      "badge": "面包店与点餐 · A2–B1",
+      "title": "法式面包店：选面包、切片与问价",
+      "tip": "语流与连读提示：法语日常点单常用 je prendrais 代替 je voudrais，问“还要别的吗”常说 Et avec ça ?。",
+      "script": "Boulangère : Bonjour ! Et avec ça ?\nClient : Donnez-moi une baguette de tradition bien cuite et deux pains au chocolat.\nBoulangère : C'est tout ? Ça fait quatre euros cinquante.",
+      "clues": [
+        "面包店店员与买面包的顾客",
+        "街区 Boulangerie 面包店",
+        "买传统法棍与巧克力面包并询问总价"
+      ],
+      "chainPhrase": "Et avec ça ? Je prendrais une baguette bien cuite, s'il vous plaît."
+    },
+    {
+      "dateTag": "day-3",
+      "badge": "看医生与药店 · B1",
+      "title": "诊所问诊：说明症状、持续时间与拿处方",
+      "tip": "语流与连读提示：描述不适常用 J'ai mal à + 部位，问持续多久常说 Ça fait combien de jours que... ?",
+      "script": "Médecin : Qu'est-ce qui vous amène aujourd'hui ?\nPatient : J'ai mal à la gorge et un peu de fièvre depuis deux jours.\nMédecin : Je vous fais une ordonnance, reposez-vous bien.",
+      "clues": [
+        "全科医生与就诊患者",
+        "医疗诊所 / 问诊室",
+        "说明喉咙痛与发烧症状，医生开具处方并建议休息"
+      ],
+      "chainPhrase": "J'ai mal à la gorge depuis deux jours, il me faut une ordonnance."
+    }
+  ],
+  "decks": [
+    {
+      "id": "b1-idioms",
+      "name": "B1+ 日常与惯用语",
+      "count": 48,
+      "due": 6,
+      "cards": [
+        {
+          "tag": "高频连词",
+          "fr": "du coup",
+          "ipa": "[dy ku]",
+          "zh": "因此；结果就；顺便说",
+          "exFr": "Il pleuvait beaucoup, du coup on est restés à la maison.",
+          "exZh": "雨下得很大，结果我们就待在家里了。"
+        },
+        {
+          "tag": "补充说明",
+          "fr": "d'ailleurs",
+          "ipa": "[da.jœʁ]",
+          "zh": "顺便一提；而且；再说",
+          "exFr": "Je n'ai pas faim ; d'ailleurs, j'ai déjà mangé.",
+          "exZh": "我不饿；再说我也已经吃过了。"
+        },
+        {
+          "tag": "口语确认",
+          "fr": "en fait",
+          "ipa": "[ɑ̃ fɛt]",
+          "zh": "其实；实际上",
+          "exFr": "En fait, je préfère prendre un café sans sucre.",
+          "exZh": "其实，我更喜欢喝不加糖的咖啡。"
+        },
+        {
+          "tag": "实用表达",
+          "fr": "avoir besoin de",
+          "ipa": "[a.vwaʁ bə.zwɛ̃ də]",
+          "zh": "需要……",
+          "exFr": "J'ai besoin d'un peu de temps pour réfléchir.",
+          "exZh": "我需要一点时间考虑一下。"
+        }
+      ]
+    },
+    {
+      "id": "friction-deck",
+      "name": "个人卡点转化卡",
+      "count": 0,
+      "due": 0,
+      "cards": []
+    },
+    {
+      "id": "all-cards",
+      "name": "全部卡片",
+      "count": 377,
+      "due": 14,
+      "cards": [
+        {
+          "tag": "出行交通",
+          "fr": "avoir une correspondance",
+          "ipa": "[a.vwaʁ yn kɔ.ʁɛs.pɔ̃.dɑ̃s]",
+          "zh": "换乘（地铁/公交/火车）",
+          "exFr": "Il faut avoir une correspondance à Châtelet.",
+          "exZh": "需要在夏特莱换乘。"
+        },
+        {
+          "tag": "看病就医",
+          "fr": "avoir mal à la gorge",
+          "ipa": "[a.vwaʁ mal a la ɡɔʁʒ]",
+          "zh": "喉咙痛",
+          "exFr": "J'ai mal à la gorge depuis ce matin.",
+          "exZh": "我从今天早上起就喉咙痛。"
+        }
+      ]
+    },
+    {
+      "id": "deck-a",
+      "name": "Deck A: 同义替换与陷阱",
+      "count": 20,
+      "due": 4,
+      "cards": [
+        {
+          "tag": "同义替换",
+          "fr": "avoir lieu",
+          "ipa": "[a.vwaʁ ljø]",
+          "zh": "举行、发生（= se passer）",
+          "exFr": "La réunion aura lieu demain à dix heures.",
+          "exZh": "会议将于明天十点举行。"
+        }
+      ]
+    },
+    {
+      "id": "deck-b",
+      "name": "Deck B: 词形与介词搭配",
+      "count": 20,
+      "due": 3,
+      "cards": [
+        {
+          "tag": "介词搭配",
+          "fr": "s'intéresser à",
+          "ipa": "[sɛ̃.te.ʁe.se a]",
+          "zh": "对……感兴趣",
+          "exFr": "Elle s'intéresse beaucoup à la culture française.",
+          "exZh": "她对法国文化很感兴趣。"
+        }
+      ]
+    },
+    {
+      "id": "deck-c",
+      "name": "Deck C: 考场黄金句",
+      "count": 20,
+      "due": 2,
+      "cards": [
+        {
+          "tag": "表达观点",
+          "fr": "À mon avis,",
+          "ipa": "[a mɔ̃.n‿a.vi]",
+          "zh": "依我看 / 我认为",
+          "exFr": "À mon avis, c'est une solution très pratique.",
+          "exZh": "依我看，这是一个非常实用的办法。"
+        }
+      ]
+    },
+    {
+      "id": "a1-a2",
+      "name": "A1/A2 基础与课文生词",
+      "count": 269,
+      "due": 9,
+      "cards": [
+        {
+          "tag": "日常问候",
+          "fr": "Excusez-moi de vous déranger",
+          "ipa": "[ɛk.sky.ze mwa də vu de.ʁɑ̃.ʒe]",
+          "zh": "打扰一下",
+          "exFr": "Excusez-moi de vous déranger, où est la gare ?",
+          "exZh": "打扰一下，请问火车站在哪里？"
+        }
+      ]
+    }
+  ]
+}
