@@ -1053,18 +1053,34 @@
       };
     }
 
+    function resolveFirebaseRestUrl(rawEndpoint, rawToken) {
+      let base = (rawEndpoint || "").trim().replace(/\/+$/, "");
+      if (!base) return "";
+      const token = (rawToken || "").trim();
+      const isFirebase = base.includes("firebasedatabase.app") || base.includes("firebaseio.com");
+      if (isFirebase) {
+        const cleanNode = (token || (currentUser && currentUser.id) || "default")
+          .replace(/[^a-zA-Z0-9_-]/g, "_");
+        if (!base.endsWith(".json")) {
+          const hasNodePath = /\/[a-zA-Z0-9_-]+$/.test(new URL(base).pathname);
+          base = hasNodePath ? `${base}.json` : `${base}/users/${cleanNode}.json`;
+        }
+      }
+      return base;
+    }
+
     async function pushToCloud(isAuto = false) {
       appState.updatedAt = new Date().toISOString();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       const payload = buildProgressPayload();
       localStorage.setItem(CLOUD_MIRROR_KEY, JSON.stringify(payload));
 
-      const endpoint = (appState.settings.cloudEndpoint || "").trim();
+      const rawEndpoint = (appState.settings.cloudEndpoint || "").trim();
       const token = (appState.settings.cloudToken || "").trim();
       const msgEl = document.getElementById("cloudSyncMsg");
       const badgeEl = document.getElementById("cloudSyncStatusBadge");
 
-      if (!endpoint) {
+      if (!rawEndpoint) {
         if (badgeEl) badgeEl.textContent = "本机镜像已同步";
         if (msgEl && !isAuto) {
           msgEl.textContent = `✓ 已将最新进度（轨迹 ${payload.traceCount} 条、卡点 ${payload.frictionList.length} 条）推送至本机云端镜像槽（${new Date().toLocaleTimeString("zh-CN")}）。`;
@@ -1072,18 +1088,21 @@
         return { ok: true, mode: "local-mirror" };
       }
 
+      const targetUrl = resolveFirebaseRestUrl(rawEndpoint, token);
+      const isFirebase = rawEndpoint.includes("firebasedatabase.app") || rawEndpoint.includes("firebaseio.com");
+
       try {
         const headers = { "Content-Type": "application/json" };
-        if (token) headers["Authorization"] = `Bearer ${token}`;
-        const res = await fetch(endpoint, {
-          method: "POST",
+        if (token && !isFirebase) headers["Authorization"] = `Bearer ${token}`;
+        const res = await fetch(targetUrl, {
+          method: isFirebase ? "PUT" : "POST",
           headers,
           body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
         if (badgeEl) badgeEl.textContent = "云端已同步";
         if (msgEl) {
-          msgEl.textContent = `✓ ${isAuto ? "自动推送成功" : "已保存同步配置并推送到云端"}（${new Date().toLocaleTimeString("zh-CN")}）。`;
+          msgEl.textContent = `✓ ${isAuto ? "自动推送成功" : "已保存同步配置并推送到云端"}（${isFirebase ? "PUT .json" : "POST"} · ${new Date().toLocaleTimeString("zh-CN")}）。`;
         }
         return { ok: true, mode: "remote" };
       } catch (err) {
@@ -1123,16 +1142,18 @@
     }
 
     async function pullAndMergeCloud() {
-      const endpoint = (appState.settings.cloudEndpoint || "").trim();
+      const rawEndpoint = (appState.settings.cloudEndpoint || "").trim();
       const token = (appState.settings.cloudToken || "").trim();
       const msgEl = document.getElementById("cloudSyncMsg");
       let remoteData = null;
 
-      if (endpoint) {
+      if (rawEndpoint) {
+        const targetUrl = resolveFirebaseRestUrl(rawEndpoint, token);
+        const isFirebase = rawEndpoint.includes("firebasedatabase.app") || rawEndpoint.includes("firebaseio.com");
         try {
           const headers = {};
-          if (token) headers["Authorization"] = `Bearer ${token}`;
-          const res = await fetch(endpoint, { method: "GET", headers, cache: "no-store" });
+          if (token && !isFirebase) headers["Authorization"] = `Bearer ${token}`;
+          const res = await fetch(targetUrl, { method: "GET", headers, cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           remoteData = await res.json();
         } catch (err) {
